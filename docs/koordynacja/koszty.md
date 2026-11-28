@@ -93,3 +93,4 @@ Przegląd przepływu 2026-11-28 (14:00 UTC): sesje podrzędne BP 1,43 + BQ 7,56 
 | BQ3 | 09 build | 8 | 3,28 | 23 | 13:33 → ~13:50 → d22f69b → 4f08073 (czerwony strażnik) → 58ae378 success → przekazanie 15:13 | 3 czerwone przebiegi straznik-terminy (sprzeczny słownik) | scalenie, ui 33 jęz., przegląd ui, ramka |
 | BS | 09 audit (opus) | 6 | 3,62 | 18 | 15:22 → raport 15:30 | — | Z-35 przegląd lokalizacji |
 | BQ4 | 09 build | 5 | 5,71 | 35 | 15:22 → da21659 15:34 → CI success 16:04 → zamknięcie 16:11 | pułap przekroczony o 0,71 (kontekst 35%: duże pliki src/ui w kontekście mimo WG-22) | ramka-terminy, wyjątki strażnika |
+| BT | 08 build | 5 | 2,77 | 20 | 15:33 → pełny npm test lokalnie ~1 h (WG-24) → STOP z31 17:15 → KO-153 → 6b66b2e 17:18 | WG-24; STOP zmiana testu (zgoda właściciela) | Z-35 tempo/nazwy/tytuły |
