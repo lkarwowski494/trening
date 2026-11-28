@@ -95,3 +95,4 @@ Przegląd przepływu 2026-11-28 (14:00 UTC): sesje podrzędne BP 1,43 + BQ 7,56 
 | BQ4 | 09 build | 5 | 5,71 | 35 | 15:22 → da21659 15:34 → CI success 16:04 → zamknięcie 16:11 | pułap przekroczony o 0,71 (kontekst 35%: duże pliki src/ui w kontekście mimo WG-22) | ramka-terminy, wyjątki strażnika |
 | BT | 08 build | 5 | 2,77 | 20 | 15:33 → pełny npm test lokalnie ~1 h (WG-24) → STOP z31 17:15 → KO-153 → 6b66b2e 17:18 | WG-24; STOP zmiana testu (zgoda właściciela) | Z-35 tempo/nazwy/tytuły |
 | BU | 07 audit (opus/high) | 10 | 3,55 | 17 | 17:56 → raport 18:44 | add_repo prompts odmówione (WG-25); lokalny npm test SIGKILL (pamięć) | Z-41 audyt gotowości |
+| BV | 08 build | 4 | 4,12 | 27 | 18:55 → 14fc0bb → STOP c) → 3abf5f8 (CI czerwony z34, WG-26) → eb4ef3f success 20:48 | 2 STOP-y na założeniach testów (KO-154), 1 czerwony CI | przed publikacją |
