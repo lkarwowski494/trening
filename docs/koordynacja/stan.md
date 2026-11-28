@@ -774,3 +774,4 @@ Straight Raises on Incline Bench (delt: kolana do tyłu, siedzisko przenika 6 cm
 - 16:13 UTC 28.11: tests.yml 46160557060 na da21659 SUCCESS → ff strona/integracja-start 58ae378 → da21659 (merge-base OK). BQ4 zarchiwizowana (5,71 USD). BT (z35-poprawki) w toku — scalenie próbne z da21659 po przekazaniu.
 - 16:28 UTC 28.11: BT nadal w toku (pełne npm test), bez pushu. Przygotowane polecenie BU (Z-41, 07 audit opus/high) — start po ff integracji z BT.
 - 17:10 UTC 28.11: BT wciąż bez pushu — kończy pełny npm test lokalnie (WG-24); wiadomość 16:48 „push po testach celowanych”. Kontrola 17:30.
+- 17:20 UTC 28.11: BT STOP — z31-wyglad zamrażał błąd tempa; właściciel wybrał „Test pilnuje braku” (KO-153); cytat zgody przekazany BT. BT: commit lokalny 9d16ea5 (z35-poprawki 7/7, pełny zestaw 535/536 przed zmianą z31), 22 karty bez paska.
