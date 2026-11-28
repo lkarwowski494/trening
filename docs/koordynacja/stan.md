@@ -773,3 +773,4 @@ Straight Raises on Incline Bench (delt: kolana do tyłu, siedzisko przenika 6 cm
 - 15:45 UTC 28.11: recenzja BQ4 da21659 „przyjąć z uwagami” (0 KRYT/WYS/ŚR; warunek: zielony tests.yml 46160557060 — strażnik terminów na danych aplikacji). BS zarchiwizowana (3,62 USD). Backlog strony 1.x: 8 średnich + 9 niskich poprawek API (lista w STAN-AGENTA.md BQ4).
 - 16:13 UTC 28.11: tests.yml 46160557060 na da21659 SUCCESS → ff strona/integracja-start 58ae378 → da21659 (merge-base OK). BQ4 zarchiwizowana (5,71 USD). BT (z35-poprawki) w toku — scalenie próbne z da21659 po przekazaniu.
 - 16:28 UTC 28.11: BT nadal w toku (pełne npm test), bez pushu. Przygotowane polecenie BU (Z-41, 07 audit opus/high) — start po ff integracji z BT.
+- 17:10 UTC 28.11: BT wciąż bez pushu — kończy pełny npm test lokalnie (WG-24); wiadomość 16:48 „push po testach celowanych”. Kontrola 17:30.
