@@ -775,3 +775,4 @@ Straight Raises on Incline Bench (delt: kolana do tyłu, siedzisko przenika 6 cm
 - 16:28 UTC 28.11: BT nadal w toku (pełne npm test), bez pushu. Przygotowane polecenie BU (Z-41, 07 audit opus/high) — start po ff integracji z BT.
 - 17:10 UTC 28.11: BT wciąż bez pushu — kończy pełny npm test lokalnie (WG-24); wiadomość 16:48 „push po testach celowanych”. Kontrola 17:30.
 - 17:20 UTC 28.11: BT STOP — z31-wyglad zamrażał błąd tempa; właściciel wybrał „Test pilnuje braku” (KO-153); cytat zgody przekazany BT. BT: commit lokalny 9d16ea5 (z35-poprawki 7/7, pełny zestaw 535/536 przed zmianą z31), 22 karty bez paska.
+- 17:25 UTC 28.11: BT PRZEKAZANIE 6b66b2e (z31 zmieniony wg KO-153; 22 karty bez paska; 7 nowych testów; 2,77 USD). Scalenie próbne z integracją da21659 → strona/scalenie-z35 @ 3787b15 (konflikt tylko STAN-AGENTA, obie sekcje); tests.yml 46169855092 w toku. Run 46169793767 (6b66b2e) anulowany jako zdublowany sygnał. Recenzja niezależna 58ae378..6b66b2e w toku.
