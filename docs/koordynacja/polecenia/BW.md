@@ -1,0 +1,13 @@
+# Sesja BW: Z-52 — niezależne sprawdzenie żywej strony techniqueatlas.com (przed włączeniem Google)
+Koordynator: session_01T66VBzThnXikLhgMY71EzY (raport tylko przez send_message do tego ID).
+
+1. Rola: 07-jakosc, tryb reaudit (sprawdzenie po wdrożeniu). Bez promptu roli z biblioteki (WG-25: transport > 60 KB zawodzi); działaj wg tego polecenia. Niczego nie zmieniasz w repo, nie pushujesz, nie uruchamiasz workflowów, bez kosztów API, bez pytań do właściciela.
+2. Stan: strona opublikowana 28.11.2026 ~21:30 UTC z main 09934b1 (pages.yml run 46188305434), z blokadą Google (indeksowanie=false). Następny krok to włączenie Google dla pl i en (zgoda właściciela warunkowa: „A, działaj” = najpierw niezależne sprawdzenie, potem włączenie). Twój werdykt decyduje, czy włączamy.
+3. Sprawdź na ŻYWEJ stronie https://www.techniqueatlas.com (curl + Playwright; Chromium jest w kontenerze, `require('playwright')`), nie w repo:
+   a) Przekierowania: http→https (www i apex), apex→www, https://lkarwowski494.github.io/techniqueatlas/… → domena (ta sama ścieżka), adres bez końcowego „/” → z „/”. Używaj `curl -s -o /dev/null -w '%{http_code} %{redirect_url}'` (proxy dodaje własną linię 200 przy -I).
+   b) 20 stron: po 10 pl i en — strona główna, lista ćwiczeń, 2 strony kategorii (partia, sprzęt), 4 karty ćwiczeń (losowe, w tym 1 na czas np. plank i 1 z powtórzeniami), prywatność, warunki. Każda: 200, `<meta name="robots" content="noindex,nofollow">` (dziś), canonical bezwzględny na www i ten sam język, hreflang zgodny, `<html lang>`, title/description w języku strony, meta apple-itunes-app (app-id=6819977165), link App Store działa (https://apps.apple.com/…/id6819977165 → 200/30x), brak surowych kluczy/„undefined”, strony prawne z datą 2026-11-28.
+   c) Przeglądarka (Playwright, 1280 i 390 szerokości): na 4 kartach figura się rysuje i animuje (przycisk pauzy działa), 0 błędów konsoli, brak żądań do obcych domen (sieć: tylko www.techniqueatlas.com; zapisz listę hostów), brak poziomego przewijania na 390 px; plank bez paska „Tempo”.
+   d) robots.txt „Allow” bez Disallow; sitemap.xml 404 (dziś poprawne); brak pliku klucza IndexNow.
+   e) Wydajność orientacyjnie: rozmiar HTML karty i łączny transfer 1 karty (Playwright), czas odpowiedzi 3 stron.
+4. Próg: każde znalezisko z URL, krokami, oceną realny/brzegowy/teoretyczny i progiem KRYTYCZNE/WYSOKIE (blokuje włączenie Google) albo ŚREDNIE/NISKIE (backlog). Zrzuty kluczowych miejsc zapisz w scratchpadzie (ścieżki w raporcie).
+5. Pułap 6 USD (STOP 8). Raport (send_message, ≤ 25 linii): werdykt (włączać / włączać z uwagami / nie włączać), tabela a–e, znaleziska, czego nie sprawdzono.

@@ -1,0 +1,14 @@
+# Sesja BX: Z-60 — przygotowanie zmiany włączającej Google (pl, en) — techniqueatlas
+Koordynator: session_01T66VBzThnXikLhgMY71EzY (raporty i PRZEKAZANIE tylko przez send_message do tego ID).
+
+1. Rola: 08-programista, tryb build. Bez promptu roli z biblioteki (WG-25); działaj wg tego polecenia i CLAUDE.md repo. Tożsamość commitów jak w historii, trailery Co-Authored-By i Claude-Session.
+2. Start: gałąź `strona/wlaczenie-google` od `main` @ 09934b1 (płytki klon: `git fetch origin refs/heads/main`, sprawdź `git rev-parse FETCH_HEAD` = 09934b19…). `npm ci && npm run dane`. Przeczytaj docs/55-plan-startu.md (zasady odhaczania) i src/plan-startu.mjs, src/straznicy.mjs (S4, S8, S11).
+3. Zgoda właściciela (Z-61): 28.11.2026 ~21:45 UTC odpowiedź „A, działaj” na pytanie koordynatora z opcją „A (polecam): najpierw niezależne sprawdzenie, potem włączenie” — zgoda na włączenie Google po niezależnym sprawdzeniu żywej strony (Z-52, sesja BW w toku). KO-155.
+4. Zadania:
+   a) config.json: `indeksowanie: true`, `indeksowanieOd: "2026-11-29"` (koordynator poprawi datę, jeśli scalenie wypadnie innego dnia); `indeksujJezyki` bez zmian (pl, en). Nic innego w config.
+   b) .github/workflows/pages.yml: dopisz wyzwalacz `push: branches: [main]` obok `workflow_dispatch` (komentarz w pliku mówi „Po włączeniu Pages dopisać wyzwalacz push na main w tym samym PR”); zaktualizuj ten komentarz. JEŚLI edycja workflowu jest zablokowana (klasyfikator) — nie obchodź, zgłoś koordynatorowi, on dopisze 2 linie sam.
+   c) docs/55-plan-startu.md: Z-51 → zrobione, 2026-11-28, dowód „pages.yml run 46188305434 na main 09934b1, success; sprawdzenie na żywo koordynatora 21:30 UTC”. Z-60 → zrobione (dowód: ta gałąź, SHA i tests.yml — uzupełnisz po pushu albo wpisz gałąź), Z-61 → zrobione z cytatem zgody z pkt 3. Z-52 ZOSTAW otwarte — koordynator przekaże wynik BW (dowód) i wtedy dopiszesz; do tego czasu build z indeksowanie=true ma się zatrzymywać na S11 (to oczekiwane).
+   d) Lokalnie: testy dobrane grepem po `indeksowanie|indeksowanieOd|sitemap|IndexNow|robots|plan-startu|S8|S11` (WG-26) + build. Oczekiwane: sitemap-*.xml i sitemap.xml w dist tylko dla pl/en, robots.txt z linią Sitemap, plik klucza IndexNow, pl/en bez noindex, pozostałe 33 języki `noindex,follow` (D3). Jeśli któryś test zakłada indeksowanie=false jako stan stały — STOP i raport z cytatem asercji (nie zmieniaj założeń bez zgody).
+   e) Commit lokalnie (nie pushuj przed wynikiem BW, bo CI będzie czerwony na S11). PRZEKAZANIE częściowe: co zrobione, lista testów, wynik builda, czy workflow zmieniony. Po wiadomości koordynatora z dowodem Z-52: dopisz Z-52 zrobione, testy celowane, jeden push, zielony tests.yml, PRZEKAZANIE końcowe.
+5. Zakazy: nie scalasz do main, nie otwierasz PR (zrobi koordynator), nie uruchamiasz workflowów, nigdy --no-verify ani force-push, bez kosztów API, bez pytań do właściciela.
+6. Pułap 4 USD (STOP 5,2). Od 30% okna: stan, PRZEKAZANIE.
