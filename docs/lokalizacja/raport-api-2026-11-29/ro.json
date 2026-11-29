@@ -1,0 +1,116 @@
+{
+ "jezyk": "ro",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1091,
+ "uzycie": {
+  "we": 147564,
+  "wy": 14287
+ },
+ "uwagi": [
+  {
+   "klucz": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "rodzaj": "nowe",
+   "pl": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "tlumaczenie": "Serii pe grupă musculară pe săptămână (auxiliară = {h} serie): {list}",
+   "poprawka": "Serii pe grupă musculară pe săptămână (auxiliară = {h} serii): {list}",
+   "powod": "{h} to wartość ułamkowa (0,5); po liczbach dziesiętnych rumuński wymaga liczby mnogiej „serii”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Wysiłek: do chwili, gdy kolejne powtórzenie byłoby trudne — zmęczenie, ale nie wyczerpanie. Do upadku nie trzeba.",
+   "rodzaj": "nowe",
+   "pl": "Wysiłek: do chwili, gdy kolejne powtórzenie byłoby trudne — zmęczenie, ale nie wyczerpanie. Do upadku nie trzeba.",
+   "tlumaczenie": "Efort: până când încă o repetare ar fi grea — oboseală, dar nu la limită. Nu e nevoie să mergeți până la epuizare.",
+   "poprawka": "Efort: până când încă o repetare ar fi grea — oboseală, dar nu epuizare. Nu e nevoie să mergeți până la eșec muscular.",
+   "powod": "„Upadek” (failure) przełożono jako „epuizare”, a „wyczerpanie” jako „la limită”. Zatarło to rozróżnienie ze źródła; właściwy termin to „eșec muscular”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Wysiłek: zwykle {a}–{b} powtórzenia w zapasie — blisko upadku albo {c}–{d}; dokładna liczba nie jest ustalona. Do upadku nie trzeba.",
+   "rodzaj": "nowe",
+   "pl": "Wysiłek: zwykle {a}–{b} powtórzenia w zapasie — blisko upadku albo {c}–{d}; dokładna liczba nie jest ustalona. Do upadku nie trzeba.",
+   "tlumaczenie": "Efort: de obicei {a}–{b} repetări în rezervă — aproape de epuizare sau {c}–{d}; numărul exact nu este stabilit. Nu e nevoie să mergeți până la epuizare.",
+   "poprawka": "Efort: de obicei {a}–{b} repetări în rezervă — aproape de eșecul muscular sau {c}–{d}; numărul exact nu este stabilit. Nu e nevoie să mergeți până la eșec muscular.",
+   "powod": "„Upadek” (failure) to „eșec muscular”, nie „epuizare” (wyczerpanie). Poprawka zachowuje też spójność terminologii.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zakresy powtórzeń (masa {a}–{b}, w domu i bez obciążenia {c}–{d}; przy sile dodatkowe {e}–{f}): mięśnie rosną przy szerokim zakresie ciężarów, gdy serie są blisko upadku.",
+   "rodzaj": "nowe",
+   "pl": "Zakresy powtórzeń (masa {a}–{b}, w domu i bez obciążenia {c}–{d}; przy sile dodatkowe {e}–{f}): mięśnie rosną przy szerokim zakresie ciężarów, gdy serie są blisko upadku.",
+   "tlumaczenie": "Intervale de repetări (masă {a}–{b}, acasă și fără greutate externă {c}–{d}; la forță, exercițiile suplimentare {e}–{f}): mușchii cresc într-un interval larg de greutăți când seriile sunt aproape de epuizare.",
+   "poprawka": "Intervale de repetări (masă {a}–{b}, acasă și fără greutate externă {c}–{d}; la forță, exercițiile suplimentare {e}–{f}): mușchii cresc într-un interval larg de greutăți când seriile sunt aproape de eșecul muscular.",
+   "powod": "„Upadek” (failure) to „eșec muscular”, nie „epuizare”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Bujanie się i wymachy nogami.",
+   "rodzaj": "nowe",
+   "pl": "Bujanie się i wymachy nogami.",
+   "tlumaczenie": "Balansarea corpului și a picioarelor.",
+   "poprawka": "Balansarea corpului și azvârlirea picioarelor.",
+   "powod": "Pominięto „wymachy nogami”. Tekst jest też niespójny z identycznym zdaniem nr 572.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Nie usuwaj aplikacji — razem z nią znikną dane i kopie. Najpierw stuknij „Wyślij dane” i zapisz plik poza telefonem.",
+   "rodzaj": "nowe",
+   "pl": "Nie usuwaj aplikacji — razem z nią znikną dane i kopie. Najpierw stuknij „Wyślij dane” i zapisz plik poza telefonem.",
+   "tlumaczenie": "Nu ștergeți aplicația — odată cu ea dispar datele și copiile. Mai întâi apăsați „Trimite datele” și salvați fișierul în afara telefonului.",
+   "poprawka": "Nu ștergeți aplicația — odată cu ea dispar datele și copiile. Mai întâi atingeți „Trimite datele” și salvați fișierul în afara telefonului.",
+   "powod": "Niespójna terminologia: w pozostałych tekstach „stuknij” tłumaczone jest jako „atingeți”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Rzut",
+   "rodzaj": "nowe",
+   "pl": "Rzut",
+   "tlumaczenie": "Lansare",
+   "poprawka": "Aruncare",
+   "powod": "Dla fazy rzutu piłką naturalniejsze jest „Aruncare” niż „Lansare”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zmniejsz powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zmniejsz powtórzenia o 1",
+   "tlumaczenie": "O repetare în minus",
+   "poprawka": "Micșorează repetările cu 1",
+   "powod": "Niespójność z pozostałymi etykietami dostępności, które mają formę rozkazującą („Micșorează … cu {n}”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zwiększ powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zwiększ powtórzenia o 1",
+   "tlumaczenie": "O repetare în plus",
+   "poprawka": "Mărește repetările cu 1",
+   "powod": "Niespójność z pozostałymi etykietami dostępności, które mają formę rozkazującą („Mărește … cu {n}”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Sprijină partea din spate a brațului pe pernuța băncii pentru flexii, axila aproape de margine.",
+   "poprawka": "Sprijină partea din spate a brațului pe pernița băncii Scott, cu axila aproape de margine.",
+   "powod": "Niespójna nazwa sprzętu: w zdaniu nr 876 jest „banca Scott”, a tu „banca pentru flexii” i „pernuța”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "rotator_cuff.cubanStand",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto z hantlami w dłoniach.",
+   "tlumaczenie": "Stai drept, cu câte o gantera în fiecare mână.",
+   "poprawka": "Stai drept, cu câte o ganteră în fiecare mână.",
+   "powod": "Literówka: brak diakrytyku, poprawnie „ganteră”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

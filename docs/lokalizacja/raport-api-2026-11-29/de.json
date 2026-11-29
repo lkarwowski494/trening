@@ -1,0 +1,80 @@
+{
+ "jezyk": "de",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1095,
+ "uzycie": {
+  "we": 152769,
+  "wy": 13780
+ },
+ "uwagi": [
+  {
+   "klucz": "Nowa osoba zaczyna na ekranie Trening od przycisku „Zacznij pierwszy trening” i tablicy „Pierwszy trening”.",
+   "rodzaj": "nowe",
+   "pl": "Nowa osoba zaczyna na ekranie Trening od przycisku „Zacznij pierwszy trening” i tablicy „Pierwszy trening”.",
+   "tlumaczenie": "Neue Nutzer starten auf dem Bildschirm „Training“ mit dem Button „Starte dein erstes Training“ und der Karte „Erstes Training“.",
+   "poprawka": "Neue Nutzer starten auf dem Bildschirm „Training“ mit der Schaltfläche „Starte dein erstes Training“ und der Tafel „Erstes Training“.",
+   "powod": "Niespójna terminologia: gdzie indziej przycisk to „Schaltfläche”, a tablica to „Tafel” (id 85, 198); „Karte” myli się z kartą ćwiczenia.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "„Archiwizuj” w podglądzie chowa szablon; usuniesz go przyciskiem „Usuń szablon” na dole podglądu albo przesunięciem w lewo na liście (z potwierdzeniem).",
+   "rodzaj": "nowe",
+   "pl": "„Archiwizuj” w podglądzie chowa szablon; usuniesz go przyciskiem „Usuń szablon” na dole podglądu albo przesunięciem w lewo na liście (z potwierdzeniem).",
+   "tlumaczenie": "„Archivieren“ in der Vorschau blendet die Vorlage aus; löschen kannst du sie mit der Taste „Vorlage löschen“ unten in der Vorschau oder durch Wischen nach links in der Liste (mit Bestätigung).",
+   "poprawka": "„Archivieren“ in der Vorschau blendet die Vorlage aus; löschen kannst du sie mit der Schaltfläche „Vorlage löschen“ unten in der Vorschau oder durch Wischen nach links in der Liste (mit Bestätigung).",
+   "powod": "„Taste” oznacza fizyczny klawisz; dla przycisku na ekranie iOS używa się „Schaltfläche” (spójnie z id 85).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Miejsce usuniesz przyciskiem „Usuń miejsce” na dole jego ekranu albo przesunięciem w lewo na liście; miejsca głównego nie usuniesz, dopóki są inne.",
+   "rodzaj": "nowe",
+   "pl": "Miejsce usuniesz przyciskiem „Usuń miejsce” na dole jego ekranu albo przesunięciem w lewo na liście; miejsca głównego nie usuniesz, dopóki są inne.",
+   "tlumaczenie": "Einen Ort löschst du mit der Taste „Ort löschen“ unten auf seinem Bildschirm oder durch Wischen nach links in der Liste; den Hauptort kannst du nicht löschen, solange es andere gibt.",
+   "poprawka": "Einen Ort löschst du mit der Schaltfläche „Ort löschen“ unten auf seinem Bildschirm oder durch Wischen nach links in der Liste; den Hauptort kannst du nicht löschen, solange es andere gibt.",
+   "powod": "„Taste” oznacza fizyczny klawisz; dla przycisku na ekranie lepiej „Schaltfläche” (spójnie z id 85).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Pomaga zaciskać dłoń na uchwycie.",
+   "rodzaj": "nowe",
+   "pl": "Pomaga zaciskać dłoń na uchwycie.",
+   "tlumaczenie": "Hilft, den Griff zu halten.",
+   "poprawka": "Hilft, die Hand um den Griff zu schließen.",
+   "powod": "Utracono sens „zaciskać dłoń” (funkcja mięśnia: zamykanie dłoni); „den Griff halten” to tylko trzymanie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zaciska dłoń na uchwycie.",
+   "rodzaj": "nowe",
+   "pl": "Zaciska dłoń na uchwycie.",
+   "tlumaczenie": "Hält den Griff.",
+   "poprawka": "Schließt die Hand um den Griff.",
+   "powod": "Utracono sens „zaciska dłoń” (zamykanie dłoni); „Hält den Griff” to tylko trzymanie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zapowiedzi głosowe używają najlepszego głosu zainstalowanego w telefonie.",
+   "rodzaj": "nowe",
+   "pl": "Zapowiedzi głosowe używają najlepszego głosu zainstalowanego w telefonie.",
+   "tlumaczenie": "Sprachansagen nutzen die beste Stimme, die auf deinem Handy installiert ist.",
+   "poprawka": "Sprachansagen nutzen die beste Stimme, die auf deinem Telefon installiert ist.",
+   "powod": "Niespójna terminologia: w pozostałych tekstach „Telefon”, tu „Handy”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "preacher.arms",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj ramię o podpórkę modlitewnika i nie odrywaj go przez cały ruch.",
+   "tlumaczenie": "Leg den Oberarm auf das Polster der Scottbank und lass ihn während der ganzen Bewegung dort.",
+   "poprawka": "Leg den Oberarm auf das Polster der Scott-Bank und lass ihn während der ganzen Bewegung dort.",
+   "powod": "Niespójna pisownia nazwy sprzętu: tu „Scottbank”, w id 878 „Scott-Bank”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

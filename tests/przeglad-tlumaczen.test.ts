@@ -171,6 +171,29 @@ describe('przegląd tłumaczeń API: odpowiedź batcha (atrapa)', () => {
     expect(r.kontrola_lokalna.map((k: any) => k.problem)).toEqual(['brak tłumaczenia']);
     expect(JSON.stringify(r)).not.toMatch(/sekret|x-api-key|headers/i);
   });
+  test('zużycie i koszt rzeczywisty (29.11.2026, sesja CB: koszt rzeczywisty do raportu): raport języka zapisuje tokeny z usage, także odpowiedzi uciętej; podsumowanie i kosztRzeczywisty liczą cenę Batch', () => {
+    const r = run(`const z = m.zbierzZdania(${R}, ${S}); const j = m.zdaniaJezyka(${R}, 'fr', z);
+      const ok = m.odczytajLinie(JSON.stringify({ custom_id: 'tl-fr', result: { type: 'succeeded', message: { stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }], usage: { input_tokens: 1000000, output_tokens: 100000 } } } }));
+      const uc = m.odczytajLinie(JSON.stringify({ custom_id: 'tl-pt', result: { type: 'succeeded', message: { stop_reason: 'max_tokens', content: [{ type: 'text', text: '{' }], usage: { input_tokens: 1000000, output_tokens: 64000 } } } }));
+      const rf = m.raportJezyka('fr', j, ok, { model: 'claude-opus-5-5' }); const rp = m.raportJezyka('pt', m.zdaniaJezyka(${R}, 'pt', z), uc, { model: 'claude-opus-5-5' });
+      const rb = m.raportJezyka('pt-BR', m.zdaniaJezyka(${R}, 'pt-BR', z), { blad: 'brak wyniku w batchu', tekst: null }, { model: 'claude-opus-5-5' });
+      console.log(JSON.stringify({ rf: rf.uzycie, rp: rp.uzycie, rb: rb.uzycie, k: m.kosztRzeczywisty([rf, rp, rb], 'claude-opus-5-5'), brak: m.kosztRzeczywisty([rb], 'claude-opus-5-5'),
+        md: m.podsumowanieMd([rf, rp, rb], { model: 'claude-opus-5-5', effort: 'medium', batch_id: 'b1' }) }))`);
+    expect(r.rf).toEqual({ we: 1000000, wy: 100000 }); expect(r.rp).toEqual({ we: 1000000, wy: 64000 }); expect(r.rb).toBeNull();
+    /* Opus 4/20 USD za mln, Batch −50%: (2 mln × 4 + 0,164 mln × 20) / 2 = 5,64 USD */
+    expect(r.k).toEqual({ jezykow: 2, we: 2000000, wy: 164000, koszt_usd: 5.64 }); expect(r.brak).toBeNull();
+    expect(r.md).toMatch(/koszt rzeczywisty ≈ 5\.64 USD/); expect(r.md).toMatch(/języków z zużyciem: 2\/3/);
+  });
+  test('twarda górna granica kosztu (KO-169, 29.11.2026: „do ok. 28 USD”; KO-176: tylko jawnie): max_tokens tak, by wejście + n × max_tokens ≤ granica; sufit MAX_TOKENS; brak miejsca → 0; domyślnie bez granicy', () => {
+    const r = run(`console.log(JSON.stringify({ g: m.GORNA_GRANICA_USD ?? null, mt: m.maxTokensDlaGranicy(5001993, 34, 'claude-opus-5-5', 28), maly: m.maxTokensDlaGranicy(100000, 2, 'claude-opus-5-5', 28),
+      zero: m.maxTokensDlaGranicy(20000000, 34, 'claude-opus-5-5', 28), dom: m.parsujArgumenty([]).gornaGranica, arg: m.parsujArgumenty(['--gorna-granica', '12']).gornaGranica }))`);
+    expect(r.g).toBeNull(); expect(r.dom).toBeNull(); expect(r.arg).toBe(12);
+    /* liczby z przebiegu 46245426300: wejście 5 001 993 × zapas 1,02 → 10,204 USD; (28 − 10,204) / 34 / (20 USD/mln × 0,5) = 52 340 (zaokr. w dół) */
+    expect(r.mt).toBe(52340); expect(r.maly).toBe(64000); expect(r.zero).toBe(0);
+    const g = run(`console.log(JSON.stringify(m.gornaGranicaUsd(5001993, 34, 52340, 'claude-opus-5-5')))`);
+    expect(g).toBeLessThanOrEqual(28); expect(g).toBeGreaterThan(27.99);
+    expect(() => run(`m.parsujArgumenty(['--gorna-granica', '0'])`)).toThrow();
+  });
   test('podsumowanie.md: tabela języków, lista uwag krytycznych, informacja że słowniki nie zostały zmienione', () => {
     const md = run(`const r = { jezyk: 'fr', zdan: 3, ok: 1, uwagi: [{ klucz: 'k', rodzaj: 'krytyczne', pl: 'a|b', tlumaczenie: 't', poprawka: 'p', powod: 'x', waga: 'krytyczna' }, { klucz: 'k2', rodzaj: 'nowe', pl: 'a', tlumaczenie: 't', poprawka: 'p', powod: 'x', waga: 'niska' }], brak_odpowiedzi: [], blad: null, kontrola_lokalna: [] };
       console.log(JSON.stringify(m.podsumowanieMd([r], { model: 'claude-opus-5-5', effort: 'medium', batch_id: 'b1' })))`);
@@ -228,6 +251,28 @@ describe('przegląd tłumaczeń API: przebieg batcha z atrapą fetch', () => {
       console.log(JSON.stringify({ kodW, logi, wywolania }))`).replace('${WYNIK}', wynik), {});
     return { r, out };
   };
+  test('górna granica w przebiegu (KO-169, 29.11.2026): batch dostaje max_tokens z granicy; za mało miejsca na odpowiedź → STOP (kod 3) bez wysłania batcha', () => {
+    const wynik = `[jsonl('en', '{}')].join('\\n')`;
+    /* count_tokens atrapy = 1000 × 1,02 → 0,00204 USD; granica 0,2 USD → (0,2 − 0,00204) / (20 USD/mln × 0,5) = 19 796 tokenów */
+    const a = uruchom(wynik, `'--limit', '1', '--gorna-granica', '0.2'`).r;
+    const batch = a.wywolania.find((w: any) => w.url.endsWith('/messages/batches'));
+    expect(batch.cialo.requests[0].params.max_tokens).toBe(19796);
+    expect(a.logi.join('\n')).toMatch(/górna granica kosztu \(wejście \+ 1 × max_tokens 19796\): 0\.20 USD/);
+    const b = uruchom(wynik, `'--limit', '1', '--gorna-granica', '0.1'`).r;
+    expect(b.kodW).toBe(3); expect(b.wywolania.some((w: any) => w.url.endsWith('/messages/batches'))).toBe(false);
+  });
+  test('domyślnie bez górnej granicy (KO-176, 29.11.2026): batch z max_tokens = MAX_TOKENS, bez logu granicy; bramka 50 USD i --zgoda-koszt jak dotąd', () => {
+    const wynik = `[jsonl('en', '{}')].join('\\n')`;
+    const a = uruchom(wynik, `'--limit', '1'`).r;
+    const batch = a.wywolania.find((w: any) => w.url.endsWith('/messages/batches'));
+    expect(batch.cialo.requests[0].params.max_tokens).toBe(64000);
+    expect(a.logi.join('\n')).not.toMatch(/górna granica kosztu/);
+    /* bardzo niski limit bez zgody → STOP przed batchem; ze zgodą → batch wysłany (granica nie blokuje, bo jej nie ma) */
+    const b = uruchom(wynik, `'--limit', '1', '--max-koszt', '0.0001'`).r;
+    expect(b.kodW).toBe(3); expect(b.wywolania.some((w: any) => w.url.endsWith('/messages/batches'))).toBe(false);
+    const c = uruchom(wynik, `'--limit', '1', '--max-koszt', '0.0001', '--zgoda-koszt'`).r;
+    expect(c.wywolania.find((w: any) => w.url.endsWith('/messages/batches')).cialo.requests[0].params.max_tokens).toBe(64000);
+  });
   test('pełny przebieg (1 język, szybki zegar): tworzy batch z jednym żądaniem, odbiera wyniki, zapisuje <język>.json i podsumowanie.md, nie zmienia słowników', () => {
     const wynik = `[jsonl('en', JSON.stringify(Object.fromEntries(Array.from({ length: 400 }, (_, i) => [String(i + 1), i === 0 ? { poprawka: 'Z', powod: 'test', waga: 'krytyczna' } : 'ok'])))) ].join('\\n')`;
     const sloVorher = fs.readFileSync(path.join(ROOT, 'lib/locales/fr.json'), 'utf8');

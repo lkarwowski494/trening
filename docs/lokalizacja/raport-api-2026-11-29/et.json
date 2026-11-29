@@ -1,0 +1,143 @@
+{
+ "jezyk": "et",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1088,
+ "uzycie": {
+  "we": 147958,
+  "wy": 11074
+ },
+ "uwagi": [
+  {
+   "klucz": "core_floor.ccSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Załóż linę na górny wyciąg, uklęknij i trzymaj końce liny przy głowie.",
+   "tlumaczenie": "Kinnita köis ülemise ploki külge, laskudu põlvili ja hoia köie otsi pea juures.",
+   "poprawka": "Kinnita köis ülemise ploki külge, lasku põlvili ja hoia köie otsi pea juures.",
+   "powod": "Błędna forma czasownika „laskudu” (literówka); poprawnie tryb rozkazujący „lasku”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_floor.t.catCow.round",
+   "rodzaj": "wskazowka",
+   "pl": "Zaokrąglij plecy w górę i opuść głowę.",
+   "tlumaczenie": "Ümarda selg lae poole ja lase peal langeda.",
+   "poprawka": "Ümarda selg lae poole ja lase pea langeda.",
+   "powod": "Błąd gramatyczny: „lase peal langeda” zamiast „lase pea langeda” (głowa ma opaść).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tri.skullBehind.move",
+   "rodzaj": "wskazowka",
+   "pl": "Zginaj łokcie, opuszczając sztangę za czubek głowy; wyprostuj ręce do pozycji wyjściowej.",
+   "tlumaczenie": "Kõverda küünarnukke ja langeta kang pealagi taha; sirguta käed tagasi algasendisse.",
+   "poprawka": "Kõverda küünarnukke ja langeta kang pealae taha; sirguta käed tagasi algasendisse.",
+   "powod": "Błędna forma: dopełniacz od „pealagi” to „pealae”, nie „pealagi”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "rodzaj": "nowe",
+   "pl": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "tlumaczenie": "Uuendasime {app} teavet App Store'is, et rakendust oleks lihtsam leida. Rakendus ise töötab samamoodi, treeningud, mallid ja seaded jäävad samaks.",
+   "poprawka": "Uuendasime {app} teavet App Store’is, et rakendust oleks lihtsam leida. Rakendus ise töötab samamoodi, treeningud, mallid ja seaded jäävad samaks.",
+   "powod": "Prosty apostrof zamiast typograficznego ’ używanego w pozostałych tekstach (App Store’is).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "cdl.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ustaw się i chwyć sztangę jak do zarzutu; kolana wypchnięte na zewnątrz, aż dotkną rąk.",
+   "tlumaczenie": "Asu paika ja haara kangist nagu rinnaletõsteks; suru põlved väljapoole, kuni need puudutavad käsi.",
+   "poprawka": "Asu paika ja haara kangist nagu rinnalevõtuks; suru põlved väljapoole, kuni need puudutavad käsi.",
+   "powod": "Niespójna terminologia: zarzut to w innych wskazówkach „rinnalevõtt”, tu „rinnaletõste”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "gob.hold",
+   "rodzaj": "wskazowka",
+   "pl": "Trzymaj hantel lub kettlebell pionowo przy klatce, łokcie blisko tułowia.",
+   "tlumaczenie": "Hoia hantlit või sangpommi vertikaalselt rinna juures, küünarnukid keha juures.",
+   "poprawka": "Hoia hantlit või kettlebelli vertikaalselt rinna juures, küünarnukid keha juures.",
+   "powod": "Niespójna terminologia: w większości wskazówek „kettlebell”, tu „sangpomm”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "halo.close",
+   "rodzaj": "wskazowka",
+   "pl": "Prowadź kettlebell wokół głowy, tuż przy niej.",
+   "tlumaczenie": "Vii sangpommi ümber pea, selle lähedalt.",
+   "poprawka": "Vii kettlebell ümber pea, selle lähedalt.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell” używanego w innych wskazówkach.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "Jõud tuleb puusadest, mitte õlgadest — käed ainult juhivad sangpommi.",
+   "poprawka": "Jõud tuleb puusadest, mitte õlgadest — käed ainult juhivad kettlebelli.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Lükka puusad taha, kui sangpomm liigub jalgade vahelt läbi, siis suru need jõuliselt ette — sangpomm tõuseb sinu ette.",
+   "poprawka": "Lükka puusad taha, kui kettlebell liigub jalgade vahelt läbi, siis suru need jõuliselt ette — kettlebell tõuseb sinu ette.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Seisa sangpommi taga, jalad õlgade laiuselt või veidi laiemalt; kalluta end puusadest sirge seljaga ette ja haara sangast mõlema käega.",
+   "poprawka": "Seisa kettlebelli taga, jalad õlgade laiuselt või veidi laiemalt; kalluta end puusadest sirge seljaga ette ja haara sangast mõlema käega.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sapd.move",
+   "rodzaj": "wskazowka",
+   "pl": "Prostymi rękami ściągnij drążek w dół, w stronę ud; wróć powoli do góry.",
+   "tlumaczenie": "Tõmba latt sirgete kätega alla reite poole; naase aeglaselt üles.",
+   "poprawka": "Tõmba kang sirgete kätega alla reite poole; naase aeglaselt üles.",
+   "powod": "Niespójna terminologia: drążek wyciągu to w innych wskazówkach „kang”, tu „latt”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sapd.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ustaw wyciąg wysoko i chwyć drążek prostymi rękami przed sobą.",
+   "tlumaczenie": "Sea plokk kõrgele ja hoia latti sirgete kätega enda ees.",
+   "poprawka": "Sea plokk kõrgele ja hoia kangi sirgete kätega enda ees.",
+   "powod": "Niespójna terminologia: „latt” zamiast „kang”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "tgu.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell przez cały czas nad barkiem, ręka prosta.",
+   "tlumaczenie": "Sangpomm kogu aeg õla kohal, käsi sirge.",
+   "poprawka": "Kettlebell kogu aeg õla kohal, käsi sirge.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "tgu.eyes",
+   "rodzaj": "wskazowka",
+   "pl": "Wzrok na kettlebellu przez cały ruch.",
+   "tlumaczenie": "Pilk sangpommil kogu liigutuse ajal.",
+   "poprawka": "Pilk kettlebellil kogu liigutuse ajal.",
+   "powod": "Niespójna terminologia: „sangpomm” zamiast „kettlebell”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,260 @@
+{
+ "jezyk": "fr",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1075,
+ "uzycie": {
+  "we": 148145,
+  "wy": 14517
+ },
+ "uwagi": [
+  {
+   "klucz": "jarda",
+   "rodzaj": "nowe",
+   "pl": "jarda",
+   "tlumaczenie": "yards",
+   "poprawka": "yard",
+   "powod": "Forma ułamkowa (np. 1,5) po francusku wymaga liczby pojedynczej: „1,5 yard”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mili",
+   "rodzaj": "nowe",
+   "pl": "mili",
+   "tlumaczenie": "miles",
+   "poprawka": "mile",
+   "powod": "Forma ułamkowa (np. 1,5) po francusku wymaga liczby pojedynczej: „1,5 mile”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Odciąga ramię do tyłu, gdy przyciągasz.",
+   "rodzaj": "nowe",
+   "pl": "Odciąga ramię do tyłu, gdy przyciągasz.",
+   "tlumaczenie": "Permet de ramener le bras vers l’arrière quand vous tirez.",
+   "poprawka": "Ramène le bras vers l’arrière quand vous tirez.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à” (mięsień pomocniczy). Jest też niespójne z „Étend…” i „Fléchit…”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Odciąga ramię do tyłu.",
+   "rodzaj": "nowe",
+   "pl": "Odciąga ramię do tyłu.",
+   "tlumaczenie": "Permet de ramener le bras vers l’arrière.",
+   "poprawka": "Ramène le bras vers l’arrière.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Traction",
+   "poprawka": "Montée",
+   "powod": "„Traction” to po francusku nazwa ćwiczenia (podciąganie na drążku), a tu chodzi o nazwę fazy ruchu.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podnoszenie",
+   "rodzaj": "nowe",
+   "pl": "Podnoszenie",
+   "tlumaczenie": "Soulevé",
+   "poprawka": "Levée",
+   "powod": "„Soulevé” kojarzy się z nazwą ćwiczenia (soulevé de terre), a tu chodzi o nazwę fazy podnoszenia.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przyciąga nogę do środka.",
+   "rodzaj": "nowe",
+   "pl": "Przyciąga nogę do środka.",
+   "tlumaczenie": "Permet de ramener la jambe vers l’intérieur.",
+   "poprawka": "Ramène la jambe vers l’intérieur.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przyciąga ramię do przodu i do środka, gdy pchasz.",
+   "rodzaj": "nowe",
+   "pl": "Przyciąga ramię do przodu i do środka, gdy pchasz.",
+   "tlumaczenie": "Permet de ramener le bras vers l’avant et vers l’intérieur quand vous poussez.",
+   "poprawka": "Ramène le bras vers l’avant et vers l’intérieur quand vous poussez.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przyciąga ramię do przodu i do środka.",
+   "rodzaj": "nowe",
+   "pl": "Przyciąga ramię do przodu i do środka.",
+   "tlumaczenie": "Permet de ramener le bras vers l’avant et vers l’intérieur.",
+   "poprawka": "Ramène le bras vers l’avant et vers l’intérieur.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ściąga łopatki do siebie, gdy przyciągasz.",
+   "rodzaj": "nowe",
+   "pl": "Ściąga łopatki do siebie, gdy przyciągasz.",
+   "tlumaczenie": "Permet de rapprocher les omoplates quand vous tirez.",
+   "poprawka": "Rapproche les omoplates quand vous tirez.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ściąga ramię w dół i do tyłu, do tułowia.",
+   "rodzaj": "nowe",
+   "pl": "Ściąga ramię w dół i do tyłu, do tułowia.",
+   "tlumaczenie": "Permet d’abaisser le bras en l’amenant vers l’arrière, vers le corps.",
+   "poprawka": "Abaisse le bras en l’amenant vers l’arrière, vers le corps.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Trzyma miednicę poziomo, gdy stoisz na jednej nodze.",
+   "rodzaj": "nowe",
+   "pl": "Trzyma miednicę poziomo, gdy stoisz na jednej nodze.",
+   "tlumaczenie": "Permet de garder le bassin à l’horizontale quand vous êtes sur une jambe.",
+   "poprawka": "Garde le bassin à l’horizontale quand vous êtes sur une jambe.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Trzyma tułów prosto, żeby nie opadał na bok.",
+   "rodzaj": "nowe",
+   "pl": "Trzyma tułów prosto, żeby nie opadał na bok.",
+   "tlumaczenie": "Permet de garder le buste droit pour qu’il ne s’affaisse pas sur le côté.",
+   "poprawka": "Garde le buste droit pour qu’il ne s’affaisse pas sur le côté.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi barki.",
+   "rodzaj": "nowe",
+   "pl": "Unosi barki.",
+   "tlumaczenie": "Permet de lever les épaules.",
+   "poprawka": "Lève les épaules.",
+   "powod": "Funkcja mięśnia w 3. osobie (jak „Étend la hanche.”). „Permet de” osłabia i zmienia sens.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi piętę.",
+   "rodzaj": "nowe",
+   "pl": "Unosi piętę.",
+   "tlumaczenie": "Permet de lever le talon.",
+   "poprawka": "Lève le talon.",
+   "powod": "Funkcja mięśnia w 3. osobie (jak „Étend la hanche.”). „Permet de” osłabia i zmienia sens.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi ramię do przodu, gdy pchasz.",
+   "rodzaj": "nowe",
+   "pl": "Unosi ramię do przodu, gdy pchasz.",
+   "tlumaczenie": "Permet de lever le bras vers l’avant quand vous poussez.",
+   "poprawka": "Lève le bras vers l’avant quand vous poussez.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi ramię do przodu.",
+   "rodzaj": "nowe",
+   "pl": "Unosi ramię do przodu.",
+   "tlumaczenie": "Permet de lever le bras vers l’avant.",
+   "poprawka": "Lève le bras vers l’avant.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi ramię w bok, gdy pchasz.",
+   "rodzaj": "nowe",
+   "pl": "Unosi ramię w bok, gdy pchasz.",
+   "tlumaczenie": "Permet de lever le bras sur le côté quand vous poussez.",
+   "poprawka": "Lève le bras sur le côté quand vous poussez.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i zaciera różnicę z „Aide à”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Unosi ramię w bok.",
+   "rodzaj": "nowe",
+   "pl": "Unosi ramię w bok.",
+   "tlumaczenie": "Permet de lever le bras sur le côté.",
+   "poprawka": "Lève le bras sur le côté.",
+   "powod": "„Permet de” osłabia opis funkcji mięśnia głównego i jest niespójne z pozostałymi opisami funkcji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.claspSet",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto i spleć dłonie za plecami.",
+   "tlumaczenie": "Tenez-vous droit et croisez les doigts derrière le dos.",
+   "poprawka": "Tenez-vous droit et entrelacez les doigts derrière le dos.",
+   "powod": "„Croiser les doigts” kojarzy się z trzymaniem kciuków. Chodzi o splecenie dłoni.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "{left} {n} z {limit} darmowych dni treningowych w tym miesiącu.",
+   "rodzaj": "nowe",
+   "pl": "{left} {n} z {limit} darmowych dni treningowych w tym miesiącu.",
+   "tlumaczenie": "{left} {n} sur {limit} jours d’entraînement gratuits ce mois-ci.",
+   "poprawka": "{left} {n} jours d’entraînement gratuits sur {limit} ce mois-ci.",
+   "powod": "Szyk „{n} sur {limit} jours” brzmi nienaturalnie po francusku.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "foam_roll.ub.path",
+   "rodzaj": "wskazowka",
+   "pl": "Odpychaj się nogami i roluj górną część pleców.",
+   "tlumaczenie": "Poussez sur les pieds pour faire rouler le rouleau sous le haut du dos.",
+   "poprawka": "Poussez sur les pieds pour faire rouler le haut du dos sur le rouleau.",
+   "powod": "Powtórzenie „faire rouler le rouleau” brzmi niezgrabnie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kbj.rack",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebelle oparte przy barkach, łokcie przy tułowiu.",
+   "tlumaczenie": "Kettlebells calées contre les épaules, coudes serrés.",
+   "poprawka": "Kettlebells calés contre les épaules, coudes serrés.",
+   "powod": "Niespójny rodzaj: w pozostałych zdaniach „le kettlebell” jest rodzaju męskiego (np. 630 „calés”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "plyo.altPushoff.move",
+   "rodzaj": "wskazowka",
+   "pl": "Odepchnij się nogą ze skrzyni w górę, w powietrzu zmień nogi i wyląduj drugą stopą na skrzyni.",
+   "tlumaczenie": "Poussez sur le pied posé sur la box, changez de jambe en l’air et atterrissez avec l’autre pied sur la box.",
+   "poprawka": "Poussez sur le pied posé sur la caisse, changez de jambe en l’air et atterrissez avec l’autre pied sur la caisse.",
+   "powod": "Niespójna terminologia: w innych wskazówkach skrzynia to „caisse”, nie „box”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "plyo.pushoff.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań przodem do skrzyni: jedna stopa na skrzyni, druga na podłodze.",
+   "tlumaczenie": "Face à la box : un pied sur la box, l’autre au sol.",
+   "poprawka": "Face à la caisse : un pied sur la caisse, l’autre au sol.",
+   "powod": "Niespójna terminologia: w innych wskazówkach skrzynia to „caisse”, nie „box”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "stepup.mis.drop",
+   "rodzaj": "wskazowka",
+   "pl": "Opadanie z podwyższenia zamiast kontrolowanego zejścia.",
+   "tlumaczenie": "Se laisser tomber de la box au lieu de descendre sous contrôle.",
+   "poprawka": "Se laisser tomber de la caisse au lieu de descendre sous contrôle.",
+   "powod": "Niespójna terminologia: w innych wskazówkach (np. 1033) skrzynia to „caisse”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "thruster.kbSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebelle oparte przy barkach, stopy na szerokość bioder do barków.",
+   "tlumaczenie": "Kettlebells calées contre les épaules, pieds écartés de la largeur des hanches à celle des épaules.",
+   "poprawka": "Kettlebells calés contre les épaules, pieds écartés de la largeur des hanches à celle des épaules.",
+   "powod": "Niespójny rodzaj: w pozostałych zdaniach „le kettlebell” jest rodzaju męskiego.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

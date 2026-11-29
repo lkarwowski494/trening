@@ -1,0 +1,206 @@
+{
+ "jezyk": "lt",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1081,
+ "uzycie": {
+  "we": 151564,
+  "wy": 16512
+ },
+ "uwagi": [
+  {
+   "klucz": "Aplikacja nazywa się teraz {app}. Treningi, szablony i ustawienia zostają bez zmian.",
+   "rodzaj": "nowe",
+   "pl": "Aplikacja nazywa się teraz {app}. Treningi, szablony i ustawienia zostają bez zmian.",
+   "tlumaczenie": "Programa dabar vadinasi {app}. Treniruotės, šablonai ir nustatymai lieka nepakeisti.",
+   "poprawka": "Programėlė dabar vadinasi {app}. Treniruotės, šablonai ir nustatymai lieka nepakeisti.",
+   "powod": "Niespójna terminologia: wszędzie indziej „programėlė”, tu „programa”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Kąt na rysunku: {staw} {n}°",
+   "rodzaj": "nowe",
+   "pl": "Kąt na rysunku: {staw} {n}°",
+   "tlumaczenie": "Kampas brėžinyje: {staw} {n}°",
+   "poprawka": "Kampas piešinyje: {staw} {n}°",
+   "powod": "Niespójna terminologia: „rysunek” w pozostałych tekstach to „piešinys”, tu „brėžinys”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "rodzaj": "nowe",
+   "pl": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "tlumaczenie": "Atnaujinome informaciją apie {app} App Store, kad programą būtų lengviau rasti. Pati programa veikia taip pat, o treniruotės, šablonai ir nustatymai lieka nepakeisti.",
+   "poprawka": "Atnaujinome informaciją apie {app} „App Store“, kad programėlę būtų lengviau rasti. Pati programėlė veikia taip pat, o treniruotės, šablonai ir nustatymai lieka nepakeisti.",
+   "powod": "Niespójna terminologia: „programa” zamiast „programėlė”. Brak cudzysłowu przy „App Store”, który jest używany w innych tekstach.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "gob.hold",
+   "rodzaj": "wskazowka",
+   "pl": "Trzymaj hantel lub kettlebell pionowo przy klatce, łokcie blisko tułowia.",
+   "tlumaczenie": "Laikyk hantelį ar girą vertikaliai prie krūtinės, alkūnės prie kūno.",
+   "poprawka": "Laikyk hantelį ar kettlebell'ą vertikaliai prie krūtinės, alkūnės prie kūno.",
+   "powod": "Niespójna terminologia: w większości wskazówek „kettlebell'as”, tu „gira”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "halo.close",
+   "rodzaj": "wskazowka",
+   "pl": "Prowadź kettlebell wokół głowy, tuż przy niej.",
+   "tlumaczenie": "Vesk girą aplink galvą, visai prie jos.",
+   "poprawka": "Vesk kettlebell'ą aplink galvą, visai prie jos.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "Jėga eina iš klubų, ne iš pečių — rankos tik veda girą.",
+   "poprawka": "Jėga eina iš klubų, ne iš pečių — rankos tik veda kettlebell'ą.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Stumk klubus atgal, kai gira praeina tarp kojų, tada ryžtingai stumk juos į priekį — gira pakyla priešais tave.",
+   "poprawka": "Stumk klubus atgal, kai kettlebell'as praeina tarp kojų, tada ryžtingai stumk juos į priekį — kettlebell'as pakyla priešais tave.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Atsistok už giros, pėdos pečių pločiu ar šiek tiek plačiau; palinkk per klubus tiesia nugara ir suimk rankeną abiem rankomis.",
+   "poprawka": "Atsistok už kettlebell'o, pėdos pečių pločiu ar šiek tiek plačiau; palinkk per klubus tiesia nugara ir suimk rankeną abiem rankomis.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lpd.vbarPull",
+   "rodzaj": "wskazowka",
+   "pl": "Ściągnij uchwyt do górnej części klatki, łopatki w dół i do tyłu; wróć powoli do wyprostu rąk.",
+   "tlumaczenie": "Patrauk rankeną prie viršutinės krūtinės dalies, mentės žemyn ir atgal; lėtai grįžk, kol rankos ištiesos.",
+   "poprawka": "Patrauk rankeną prie viršutinės krūtinės dalies, mentės žemyn ir atgal; lėtai grįžk, kol rankos išsities.",
+   "powod": "Błąd gramatyczny: „ištiesos” nie jest poprawną formą czasownika, powinno być „išsities”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lpd1.pull",
+   "rodzaj": "wskazowka",
+   "pl": "Ściągnij uchwyt w dół do barku; wróć powoli do wyprostu ręki.",
+   "tlumaczenie": "Patrauk rankeną žemyn prie peties; lėtai grįžk, kol ranka ištiesos.",
+   "poprawka": "Patrauk rankeną žemyn prie peties; lėtai grįžk, kol ranka išsities.",
+   "powod": "Błąd gramatyczny: „ištiesos” zamiast „išsities”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "meadows.pull",
+   "rodzaj": "wskazowka",
+   "pl": "Przyciągnij gryf do biodra, prowadząc łokieć w tył; opuść powoli do wyprostu ręki.",
+   "tlumaczenie": "Vesk alkūnę atgal ir pritrauk grifą prie klubo; lėtai nuleisk, kol ranka ištiesos.",
+   "poprawka": "Vesk alkūnę atgal ir pritrauk grifą prie klubo; lėtai nuleisk, kol ranka išsities.",
+   "powod": "Błąd gramatyczny: „ištiesos” zamiast „išsities”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.claspSet",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto i spleć dłonie za plecami.",
+   "tlumaczenie": "Atsistok tiesiai ir sunešk delnus už nugaros.",
+   "poprawka": "Atsistok tiesiai ir už nugaros sunerk rankų pirštus.",
+   "powod": "„sunešk delnus” znaczy „znieś dłonie” i nie oddaje „spleć dłonie”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "row.cbPull",
+   "rodzaj": "wskazowka",
+   "pl": "Przyciągnij uchwyty do brzucha, potem wróć do pełnego wyprostu rąk.",
+   "tlumaczenie": "Pritrauk rankenas prie pilvo, tada grįžk, kol rankos visiškai ištiesos.",
+   "poprawka": "Pritrauk rankenas prie pilvo, tada grįžk, kol rankos visiškai išsities.",
+   "powod": "Błąd gramatyczny: „ištiesos” zamiast „išsities”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Per greitas voliojimas.",
+   "poprawka": "Per greitas masažavimas voleliu.",
+   "powod": "Niespójna terminologia: „rolować” wszędzie indziej to „masažuoti voleliu”. „voliojimas” brzmi nienaturalnie.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Voliok lėtai, trumpais judesiais.",
+   "poprawka": "Masažuok voleliu lėtai, trumpais judesiais.",
+   "powod": "Niespójna terminologia: „voliok” zamiast „masažuok voleliu”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell przez cały czas nad barkiem, ręka prosta.",
+   "tlumaczenie": "Gira visą laiką virš peties, ranka tiesi.",
+   "poprawka": "Kettlebell'as visą laiką virš peties, ranka tiesi.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.eyes",
+   "rodzaj": "wskazowka",
+   "pl": "Wzrok na kettlebellu przez cały ruch.",
+   "tlumaczenie": "Žvilgsnis į girą viso judesio metu.",
+   "poprawka": "Žvilgsnis į kettlebell'ą viso judesio metu.",
+   "powod": "Niespójna terminologia: „gira” zamiast „kettlebell'as”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Kopia bazy w Plikach",
+   "rodzaj": "nowe",
+   "pl": "Kopia bazy w Plikach",
+   "tlumaczenie": "Duomenų bazės kopija Failuose",
+   "poprawka": "Duomenų bazės kopija programoje „Failai“",
+   "powod": "Niespójne z resztą tekstów, gdzie nazwa aplikacji iOS jest w cudzysłowie: „Failai”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Nie usuwaj aplikacji — razem z nią znikną dane i kopie. Najpierw stuknij „Wyślij dane” i zapisz plik poza telefonem.",
+   "rodzaj": "nowe",
+   "pl": "Nie usuwaj aplikacji — razem z nią znikną dane i kopie. Najpierw stuknij „Wyślij dane” i zapisz plik poza telefonem.",
+   "tlumaczenie": "Netrinkite programėlės — kartu dings duomenys ir kopijos. Pirmiausia palieskite „Siųsti duomenis“ ir išsaugokite failą ne telefone.",
+   "poprawka": "Netrinkite programėlės — kartu dings duomenys ir kopijos. Pirmiausia bakstelėkite „Siųsti duomenis“ ir išsaugokite failą ne telefone.",
+   "powod": "Niespójna terminologia: „stuknij” wszędzie indziej to „bakstelėkite”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Rysunek pokazuje ruch w jedną stronę — w kolejnym powtórzeniu podciągasz się do drugiej dłoni.",
+   "rodzaj": "nowe",
+   "pl": "Rysunek pokazuje ruch w jedną stronę — w kolejnym powtórzeniu podciągasz się do drugiej dłoni.",
+   "tlumaczenie": "Piešinyje judesys rodomas tik į vieną pusę – kitame kartojime prisitraukiate prie kitos rankos.",
+   "poprawka": "Piešinyje judesys rodomas tik į vieną pusę – kitame pakartojime prisitraukiate prie kitos rankos.",
+   "powod": "Niespójna terminologia: „powtórzenie” to wszędzie „pakartojimas”, tu „kartojimas”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "mobility_floor.n.bfHinge",
+   "rodzaj": "wskazowka",
+   "pl": "Pochyl się z bioder i łokciami delikatnie dociśnij uda w dół.",
+   "tlumaczenie": "Palink iš klubų ir alkūnėmis švelniai prispausk šlaunis žemyn.",
+   "poprawka": "Palinkk iš klubų ir alkūnėmis švelniai prispausk šlaunis žemyn.",
+   "powod": "Literówka w trybie rozkazującym: „Palink” zamiast „Palinkk”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,143 @@
+{
+ "jezyk": "bg",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1088,
+ "uzycie": {
+  "we": 143932,
+  "wy": 13126
+ },
+ "uwagi": [
+  {
+   "klucz": "{n} mi",
+   "rodzaj": "nowe",
+   "pl": "{n} mi",
+   "tlumaczenie": "{n} мили",
+   "poprawka": "{n} mi",
+   "powod": "„мили” to liczba mnoga, więc przy n=1 forma jest błędna. Skrót „mi” będzie spójny z „lb” i oddaje źródłowy skrót.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "{n} yd",
+   "rodzaj": "nowe",
+   "pl": "{n} yd",
+   "tlumaczenie": "{n} ярд",
+   "poprawka": "{n} yd",
+   "powod": "„ярд” to liczba pojedyncza, więc przy n>1 forma jest błędna. Skrót „yd” oddaje źródłowy skrót i jest spójny z „lb”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Набиране",
+   "poprawka": "Изтегляне нагоре",
+   "powod": "„Набиране” to po bułgarsku utarta nazwa ćwiczenia (podciąganie na drążku). Kontekst wymaga nazwy fazy ruchu, nie ćwiczenia.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Rozsuwanie",
+   "rodzaj": "nowe",
+   "pl": "Rozsuwanie",
+   "tlumaczenie": "Разтягане",
+   "poprawka": "Разтваряне",
+   "powod": "„Разтягане” kojarzy się z rozciąganiem mięśni (stretching). Faza oznacza rozsuwanie taśmy.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "core_standing.windmill.dblMove",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodro po stronie górnej ręki i przenieś na nie ciężar ciała, a dolną rękę prowadź w dół po wewnętrznej stronie nogi.",
+   "tlumaczenie": "Изнеси назад бедрото откъм горната ръка и прехвърли тежестта на тялото върху него, а долната ръка плъзгай надолу по вътрешната страна на крака.",
+   "poprawka": "Изнеси назад хълбока откъм горната ръка и прехвърли тежестта на тялото върху него, а долната ръка плъзгай надолу по вътрешната страна на крака.",
+   "powod": "„бедро” po bułgarsku znaczy „udo”. W źródle chodzi o biodro (хълбок/ханш), więc zmienia się sens ruchu.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "Силата идва от ханша, а не от раменете — ръцете само насочват пудовката.",
+   "poprawka": "Силата идва от ханша, а не от раменете — ръцете само насочват гирата.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „гира”, tu „пудовка”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Изнеси ханша назад, докато пудовката минава между краката, после енергично го изтласкай напред — пудовката полита пред теб.",
+   "poprawka": "Изнеси ханша назад, докато гирата минава между краката, после енергично го изтласкай напред — гирата полита пред теб.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „гира”, tu „пудовка”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Застани зад пудовката, стъпалата на ширината на раменете или малко по-широко; наведи се от ханша с изправен гръб и хвани дръжката с двете ръце.",
+   "poprawka": "Застани зад гирата, стъпалата на ширината на раменете или малко по-широко; наведи се от ханша с изправен гръб и хвани дръжката с двете ръце.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „гира”, tu „пудовка”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.arms",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj ramię o podpórkę modlitewnika i nie odrywaj go przez cały ruch.",
+   "tlumaczenie": "Опри мишницата на възглавницата на скотовата пейка и не я отделяй през цялото движение.",
+   "poprawka": "Опри мишницата на възглавницата на пейката на Скот и не я отделяй през цялото движение.",
+   "powod": "„скотовата пейка” brzmi niezręcznie („скот” = bydło) i jest niespójne z „пейката на Скот” w zdaniu 878.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell przez cały czas nad barkiem, ręka prosta.",
+   "tlumaczenie": "Пудовката през цялото време над рамото, ръката изпъната.",
+   "poprawka": "Гирата през цялото време над рамото, ръката изпъната.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „гира”, tu „пудовка”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.eyes",
+   "rodzaj": "wskazowka",
+   "pl": "Wzrok na kettlebellu przez cały ruch.",
+   "tlumaczenie": "Погледът към пудовката през цялото движение.",
+   "poprawka": "Погледът към гирата през цялото движение.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „гира”, tu „пудовка”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "imperialny (lb, mi, yd)",
+   "rodzaj": "nowe",
+   "pl": "imperialny (lb, mi, yd)",
+   "tlumaczenie": "имперска (lb, мили, ярд)",
+   "poprawka": "имперска (lb, mi, yd)",
+   "powod": "W nawiasie mieszają się skrót i pełne słowa. Źródło podaje same skróty jednostek, warto zachować spójność z „lb”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Naprzemiennie",
+   "rodzaj": "nowe",
+   "pl": "Naprzemiennie",
+   "tlumaczenie": "Редуващо",
+   "poprawka": "Редувано",
+   "powod": "„Редуващо” to forma przymiotnikowa, nienaturalna jako samodzielna nazwa fazy oznaczającej „na zmianę”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "rodzaj": "nowe",
+   "pl": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "tlumaczenie": "Серии на мускулна група седмично (помощна = {h} серия): {list}",
+   "poprawka": "Серии на мускулна група седмично (помощна = {h} серии): {list}",
+   "powod": "{h} to wartość ułamkowa (0,5). Przy liczbach dziesiętnych bułgarski wymaga liczby mnogiej.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,161 @@
+{
+ "jezyk": "uk",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1086,
+ "uzycie": {
+  "we": 144039,
+  "wy": 12877
+ },
+ "uwagi": [
+  {
+   "klucz": "{n} mi",
+   "rodzaj": "nowe",
+   "pl": "{n} mi",
+   "tlumaczenie": "{n} ми",
+   "poprawka": "{n} мил.",
+   "powod": "„ми” to po ukraińsku zaimek „my”, a nie skrót od „mila”; potrzebny czytelny skrót jednostki",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "imperialny (lb, mi, yd)",
+   "rodzaj": "nowe",
+   "pl": "imperialny (lb, mi, yd)",
+   "tlumaczenie": "імперська (фнт, ми, ярд)",
+   "poprawka": "імперська (фнт, мил., ярд)",
+   "powod": "„ми” nie jest skrótem mili (znaczy „my”); ujednolicić z wpisem 14",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "olympic.blockSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Sztanga na blokach, zwykle na wysokości kolan.",
+   "tlumaczenie": "Штанга на плитах, зазвичай на висоті колін.",
+   "poprawka": "Штанга на підставках (блоках), зазвичай на висоті колін.",
+   "powod": "„на плитах” jest niejasne i myli się z talerzami obciążenia; chodzi o podwyższenia (bloki)",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "olympic.hangSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Wstań ze sztangą, potem opuść ją do zwisu, cofając biodra — plecy proste, barki nad sztangą.",
+   "tlumaczenie": "Встань зі штангою, потім опусти її у віс, відводячи таз назад — спина рівна, плечі над штангою.",
+   "poprawka": "Встань зі штангою, потім опусти її до положення вису, відводячи таз назад — спина рівна, плечі над штангою.",
+   "powod": "„у віс” to błąd (віс ≠ вис); pozycja zwisu to „вис”, por. wpis 797",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Na rysunku: {lista}",
+   "rodzaj": "nowe",
+   "pl": "Na rysunku: {lista}",
+   "tlumaczenie": "На рисунку: {lista}",
+   "poprawka": "На малюнку: {lista}",
+   "powod": "Niespójna terminologia: w pozostałych tekstach „rysunek” to „малюнок”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Pozycje na rysunku: {lista}",
+   "rodzaj": "nowe",
+   "pl": "Pozycje na rysunku: {lista}",
+   "tlumaczenie": "Положення на рисунку: {lista}",
+   "poprawka": "Положення на малюнку: {lista}",
+   "powod": "Niespójna terminologia: w pozostałych tekstach „rysunek” to „малюнок”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "wyprost nadgarstka",
+   "rodzaj": "nowe",
+   "pl": "wyprost nadgarstka",
+   "tlumaczenie": "розгинання зап'ястя",
+   "poprawka": "розгинання зап’ястя",
+   "powod": "Prosty apostrof zamiast typograficznego ’ używanego w pozostałych tekstach",
+   "waga": "niska"
+  },
+  {
+   "klucz": "zgięcie nadgarstka",
+   "rodzaj": "nowe",
+   "pl": "zgięcie nadgarstka",
+   "tlumaczenie": "згинання зап'ястя",
+   "poprawka": "згинання зап’ястя",
+   "powod": "Prosty apostrof zamiast typograficznego ’",
+   "waga": "niska"
+  },
+  {
+   "klucz": "bfro.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto, sztangę trzymaj nachwytem przed udami na opuszczonych rękach.",
+   "tlumaczenie": "Стань рівно, тримай штангу хватом зверху перед стегнами на опущених руках.",
+   "poprawka": "Стань рівно, тримай штангу прямим хватом перед стегнами на опущених руках.",
+   "powod": "Niespójny termin dla nachwytu: w pozostałych wskazówkach „прямий хват”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kbb.mis.bang",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell z impetem uderza w przedramię.",
+   "tlumaczenie": "Гиря з розмаху б'є по передпліччю.",
+   "poprawka": "Гиря з розмаху б’є по передпліччю.",
+   "powod": "Prosty apostrof zamiast typograficznego ’",
+   "waga": "niska"
+  },
+  {
+   "klucz": "olympic.splitCatch",
+   "rodzaj": "wskazowka",
+   "pl": "Ciągnij jak w zwykłym zarzucie, a sztangę przyjmij w nożycach — jedna stopa w przód, druga w tył.",
+   "tlumaczenie": "Тягни, як у звичайному піднятті на груди, а штангу приймай у ножиці — одна стопа вперед, друга назад.",
+   "poprawka": "Тягни, як у звичайному взятті на груди, а штангу приймай у ножиці — одна стопа вперед, друга назад.",
+   "powod": "Niespójny termin dla „zarzut”: wpis 356 używa „взяття на груди”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "olympic.triple",
+   "rodzaj": "wskazowka",
+   "pl": "Na górze pełny wyprost: biodra, kolana i kostki.",
+   "tlumaczenie": "Угорі повне розгинання: таз, коліна й гомілкостопи.",
+   "poprawka": "Угорі повне розгинання: таз, коліна й гомілковостопні суглоби.",
+   "powod": "Potoczne „гомілкостопи”; w pozostałych wskazówkach „гомілковостопні суглоби”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "plyo.extend",
+   "rodzaj": "wskazowka",
+   "pl": "Wybij się dynamicznie, prostując jednocześnie biodra, kolana i kostki.",
+   "tlumaczenie": "Вибухово вистрибни, одночасно розгинаючи таз, коліна й гомілкостопи.",
+   "poprawka": "Вибухово вистрибни, одночасно розгинаючи таз, коліна й гомілковостопні суглоби.",
+   "powod": "Potoczne „гомілкостопи”; niespójne z pozostałymi wskazówkami",
+   "waga": "niska"
+  },
+  {
+   "klucz": "slcurl.move",
+   "rodzaj": "wskazowka",
+   "pl": "Unieś biodra, wysuń nogi do wyprostu, potem przyciągnij pięty z powrotem — biodra cały czas w górze.",
+   "tlumaczenie": "Підніми таз, висунь ноги до випрямлення, потім підтягни п'яти назад. Таз весь час угорі.",
+   "poprawka": "Підніми таз, висунь ноги до випрямлення, потім підтягни п’яти назад. Таз весь час угорі.",
+   "powod": "Prosty apostrof zamiast typograficznego ’",
+   "waga": "niska"
+  },
+  {
+   "klucz": "slcurl.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Połóż się na plecach, kolana ugięte, pięty na ślizgaczach.",
+   "tlumaczenie": "Ляж на спину, коліна зігнуті, п'яти на слайдерах.",
+   "poprawka": "Ляж на спину, коліна зігнуті, п’яти на слайдерах.",
+   "powod": "Prosty apostrof zamiast typograficznego ’",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sri.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Połóż się klatką na ławce skośnej; sztangę trzymaj nachwytem na prostych, zwisających rękach.",
+   "tlumaczenie": "Ляж грудьми на похилу лаву; тримай штангу хватом зверху на прямих опущених руках.",
+   "poprawka": "Ляж грудьми на похилу лаву; тримай штангу прямим хватом на прямих опущених руках.",
+   "powod": "Niespójny termin dla nachwytu: w pozostałych wskazówkach „прямий хват”",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

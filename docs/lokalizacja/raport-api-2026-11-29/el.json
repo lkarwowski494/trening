@@ -1,0 +1,62 @@
+{
+ "jezyk": "el",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1097,
+ "uzycie": {
+  "we": 167357,
+  "wy": 12004
+ },
+ "uwagi": [
+  {
+   "klucz": "{n} kg",
+   "rodzaj": "nowe",
+   "pl": "{n} kg",
+   "tlumaczenie": "{n} κιλά",
+   "poprawka": "{n} kg",
+   "powod": "„κιλά” to forma mnoga, więc przy n=1 jest błędna. Pozostałe jednostki (lb, mi, yd) są skrótami, a skrót „kg” jest niezmienny.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Powiadamiaj",
+   "rodzaj": "nowe",
+   "pl": "Powiadamiaj",
+   "tlumaczenie": "Ειδοποίησέ με",
+   "poprawka": "Ειδοποίηση",
+   "powod": "Rozkaźnik w formie „ty” na przycisku zwykłego UI jest niezgodny z rejestrem Apple (forma grzecznościowa lub bezosobowa).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Masz plan: dożywotni",
+   "rodzaj": "nowe",
+   "pl": "Masz plan: dożywotni",
+   "tlumaczenie": "Το πλάνο σας: μόνιμο",
+   "poprawka": "Το πλάνο σας: εφ' όρου ζωής",
+   "powod": "„μόνιμο” jest niejasne dla zakupu dożywotniego. W App Store przyjęte jest „εφ' όρου ζωής”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "rodzaj": "nowe",
+   "pl": "Zaktualizowaliśmy informacje o {app} w App Store, żeby łatwiej było je znaleźć. Sama aplikacja działa tak samo, a treningi, szablony i ustawienia zostają bez zmian.",
+   "tlumaczenie": "Ενημερώσαμε τις πληροφορίες για την {app} στο App Store, ώστε να βρίσκεται πιο εύκολα. Η ίδια η εφαρμογή λειτουργεί όπως πριν, και οι προπονήσεις, τα πρότυπα και οι ρυθμίσεις σας παραμένουν ως έχουν.",
+   "poprawka": "Ενημερώσαμε τις πληροφορίες για την εφαρμογή {app} στο App Store, ώστε να βρίσκεται πιο εύκολα. Η ίδια η εφαρμογή λειτουργεί όπως πριν, και οι προπονήσεις, τα πρότυπα και οι ρυθμίσεις σας παραμένουν ως έχουν.",
+   "powod": "Rodzaj nazwy aplikacji jest niespójny: tu „την {app}”, w zdaniu 8 „Το {app}”. Dodanie „εφαρμογή” usuwa problem.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "mobility_floor.n.mis.roundBack",
+   "rodzaj": "wskazowka",
+   "pl": "Garbienie się i podwijanie miednicy.",
+   "tlumaczenie": "Καμπούριασμα της πλάτης και στροφή της λεκάνης προς τα μέσα.",
+   "poprawka": "Καμπούριασμα της πλάτης και οπίσθια κλίση της λεκάνης.",
+   "powod": "„Podwijanie miednicy” oznacza tyłopochylenie miednicy. „Στροφή της λεκάνης προς τα μέσα” jest niejasne.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

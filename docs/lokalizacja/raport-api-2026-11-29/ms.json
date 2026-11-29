@@ -1,0 +1,80 @@
+{
+ "jezyk": "ms",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1095,
+ "uzycie": {
+  "we": 151677,
+  "wy": 11962
+ },
+ "uwagi": [
+  {
+   "klucz": "Kąt na rysunku: {staw} {n}°",
+   "rodzaj": "nowe",
+   "pl": "Kąt na rysunku: {staw} {n}°",
+   "tlumaczenie": "Sudut pada lukisan: {staw} {n}°",
+   "poprawka": "Sudut dalam animasi: {staw} {n}°",
+   "powod": "Niespójna terminologia: w pozostałych tekstach „rysunek” to „animasi” (np. „Pergerakan dalam animasi”, „Kedudukan dalam animasi”), a tu „lukisan”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Menarik",
+   "poprawka": "Menarik ke atas",
+   "powod": "Faza „Podciąganie” (EN „Pulling up”) dostała tę samą nazwę co „Przyciąganie” i „Ściąganie” („Menarik”). Brakuje kierunku w górę, przez co fazy są nierozróżnialne.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ściąganie",
+   "rodzaj": "nowe",
+   "pl": "Ściąganie",
+   "tlumaczenie": "Menarik",
+   "poprawka": "Menarik ke bawah",
+   "powod": "Faza „Ściąganie” (ciągnięcie w dół) brzmi tak samo jak „Przyciąganie” („Menarik”). Kontekst wskazuje ruch w dół, więc warto dodać kierunek.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Telefon używa podstawowego głosu. Lepszy pobierzesz w Ustawieniach iOS (Dostępność).",
+   "rodzaj": "nowe",
+   "pl": "Telefon używa podstawowego głosu. Lepszy pobierzesz w Ustawieniach iOS (Dostępność).",
+   "tlumaczenie": "Telefon ini menggunakan suara asas. Muat turun suara yang lebih baik dalam Tetapan iOS (Kebolehcapaian).",
+   "poprawka": "Telefon ini menggunakan suara asas. Muat turun suara yang lebih baik dalam Seting iOS (Kebolehcapaian).",
+   "powod": "Niespójna terminologia: w innych tekstach „Ustawienia iOS” to „Seting iOS”, zgodnie z nazwą w iOS po malajsku.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Letakkan belakang lengan atas pada pad bangku Scott, ketiak dekat dengan tepi.",
+   "poprawka": "Letakkan belakang lengan atas pada pad preacher, ketiak dekat dengan tepinya.",
+   "powod": "Niespójna terminologia: w zdaniu 876 „modlitewnik” to „pad preacher”, a tu „pad bangku Scott”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "core_floor.headNeutral",
+   "rodzaj": "wskazowka",
+   "pl": "Głowa w przedłużeniu tułowia — patrz w podłogę.",
+   "tlumaczenie": "Kepala selari dengan badan — pandang ke lantai.",
+   "poprawka": "Kepala segaris dengan badan — pandang ke lantai.",
+   "powod": "„Selari” znaczy „równoległy”. Źródło mówi o przedłużeniu linii tułowia, czyli „segaris”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "tri.mis.archBack",
+   "rodzaj": "wskazowka",
+   "pl": "Wyginanie pleców w łuk.",
+   "tlumaczenie": "Melengkungkan belakang bawah.",
+   "poprawka": "Melengkungkan belakang.",
+   "powod": "Dodano „bawah” (lędźwie), choć źródło mówi ogólnie o plecach. To niepotrzebne zawężenie znaczenia.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,35 @@
+{
+ "jezyk": "pt-BR",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1100,
+ "uzycie": {
+  "we": 145412,
+  "wy": 10387
+ },
+ "uwagi": [
+  {
+   "klucz": "+ {n} {w}",
+   "rodzaj": "nowe",
+   "pl": "+ {n} {w}",
+   "tlumaczenie": "+ mais {n} {w}",
+   "poprawka": "+ {n} {w}",
+   "powod": "Znak „+” i słowo „mais” znaczą to samo. Wystarczy jedno, jak w polskim źródle.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "st.noBounce",
+   "rodzaj": "wskazowka",
+   "pl": "Trzymaj spokojnie, bez sprężynowania.",
+   "tlumaczenie": "Segure a posição com calma, sem balançar.",
+   "poprawka": "Segure a posição com calma, sem dar impulsos.",
+   "powod": "„Sprężynowanie” to pulsowanie (bouncing), a nie kołysanie; „balançar” znaczy raczej bujać się.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

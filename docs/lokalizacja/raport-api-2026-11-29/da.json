@@ -1,0 +1,62 @@
+{
+ "jezyk": "da",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1097,
+ "uzycie": {
+  "we": 145457,
+  "wy": 11242
+ },
+ "uwagi": [
+  {
+   "klucz": "Co gdzie jest i jak działa.",
+   "rodzaj": "nowe",
+   "pl": "Co gdzie jest i jak działa.",
+   "tlumaczenie": "Hvad er hvor, og hvordan virker det.",
+   "poprawka": "Hvad der er hvor, og hvordan det virker.",
+   "powod": "Szyk pytający bez znaku zapytania brzmi nienaturalnie w podtytule. Potrzebny szyk zdania zależnego.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Optræk",
+   "poprawka": "Træk op",
+   "powod": "„Optræk” to po duńsku przede wszystkim nazwa ćwiczenia (pull-up). Tu chodzi o nazwę fazy ruchu, jak „Sænkning”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zapowiedzi głosowe używają najlepszego głosu zainstalowanego w telefonie.",
+   "rodzaj": "nowe",
+   "pl": "Zapowiedzi głosowe używają najlepszego głosu zainstalowanego w telefonie.",
+   "tlumaczenie": "Stemmebeskeder bruger den bedste stemme, der er installeret på din telefon.",
+   "poprawka": "Stemmemeddelelser bruger den bedste stemme, der er installeret på din telefon.",
+   "powod": "„Stemmebeskeder” oznacza wiadomości głosowe (poczta głosowa), a nie zapowiedzi. Termin jest też niespójny z „Meddelelserne” w zdaniu 256.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lpd.thighsOnly",
+   "rodzaj": "wskazowka",
+   "pl": "Usiądź i ustaw wałki tak, żeby mocno przytrzymywały uda.",
+   "tlumaczenie": "Sæt dig, og indstil pudene, så de holder lårene godt fast.",
+   "poprawka": "Sæt dig, og indstil puderne, så de holder lårene godt fast.",
+   "powod": "Błędna forma określona l.mn. „pudene”. Poprawnie „puderne”, jak w zdaniu 670.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "lpd.vbarSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Usiądź, ustaw wałki tak, żeby mocno przytrzymywały uda, i chwyć uchwyt V, dłonie zwrócone do siebie.",
+   "tlumaczenie": "Sæt dig, indstil pudene, så de holder lårene godt fast, og tag fat i V-håndtaget med håndfladerne mod hinanden.",
+   "poprawka": "Sæt dig, indstil puderne, så de holder lårene godt fast, og tag fat i V-håndtaget med håndfladerne mod hinanden.",
+   "powod": "Błędna forma określona l.mn. „pudene”. Poprawnie „puderne”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

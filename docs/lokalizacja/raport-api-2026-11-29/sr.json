@@ -1,0 +1,107 @@
+{
+ "jezyk": "sr",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1092,
+ "uzycie": {
+  "we": 141672,
+  "wy": 13092
+ },
+ "uwagi": [
+  {
+   "klucz": "{n} mi",
+   "rodzaj": "nowe",
+   "pl": "{n} mi",
+   "tlumaczenie": "{n} миља",
+   "poprawka": "{n} mi",
+   "powod": "Pełne słowo „миља” w dopełniaczu daje błędną formę dla 2–4 („2 миља” zamiast „2 миље”). Skrót jednostki jest nieodmienny, jak w oryginale.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "{n} yd",
+   "rodzaj": "nowe",
+   "pl": "{n} yd",
+   "tlumaczenie": "{n} јарда",
+   "poprawka": "{n} yd",
+   "powod": "Forma „јарда” jest błędna dla 1 i 5+ („1 јарда”, „5 јарда” zamiast „јард”, „јарди”). Skrót jednostki jest nieodmienny, jak w oryginale.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "rodzaj": "nowe",
+   "pl": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "tlumaczenie": "Јача боја: главни мишић, слабија: помоћни.",
+   "poprawka": "Јача боја: главни део тела, слабија: помоћни.",
+   "powod": "„Partia” jest w innych zdaniach tłumaczona jako „део тела”; „мишић” to niespójna terminologia.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "core_floor.mis.ballPos",
+   "rodzaj": "wskazowka",
+   "pl": "Leżenie za nisko albo za daleko na piłce — środek pleców nie jest na jej szczycie.",
+   "tlumaczenie": "Лежиш прениско или предалеко на лопти — средина леђа није на њеном врху.",
+   "poprawka": "Лежање прениско или предалеко на лопти — средина леђа није на њеном врху.",
+   "powod": "Opis błędu powinien mieć formę rzeczownikową, jak w oryginale i w pozostałych błędach; „Лежиш” brzmi nienaturalnie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "cu.grip",
+   "rodzaj": "wskazowka",
+   "pl": "Chwyć drążek podchwytem (dłonie do siebie), na szerokość barków, i zawiśnij na prostych rękach.",
+   "tlumaczenie": "Ухвати шипку потхватом (дланови према теби) у ширини рамена и виси на опруженим рукама.",
+   "poprawka": "Ухвати вратило потхватом (дланови према теби) у ширини рамена и виси на опруженим рукама.",
+   "powod": "Drążek do podciągania jest w innych wskazówkach tłumaczony jako „вратило”; „шипка” myli się ze sztangą.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "erg.drive",
+   "rodzaj": "wskazowka",
+   "pl": "Pociągnięcie: najpierw nogi, potem odchylenie tułowia, na końcu ręce.",
+   "tlumaczenie": "Завеслај: најпре ноге, затим заклон трупа и на крају повлачење рукама.",
+   "poprawka": "Завеслај: најпре ноге, затим заклон трупа и на крају рад рукама.",
+   "powod": "Zakończenie listy powinno być równoległe do pozostałych członów (rzeczowniki odczasownikowe).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pu.grip",
+   "rodzaj": "wskazowka",
+   "pl": "Chwyć drążek nachwytem, trochę szerzej niż barki, i zawiśnij na prostych rękach.",
+   "tlumaczenie": "Ухвати шипку натхватом мало шире од рамена и виси на опруженим рукама.",
+   "poprawka": "Ухвати вратило натхватом мало шире од рамена и виси на опруженим рукама.",
+   "powod": "Drążek do podciągania jest w innych wskazówkach tłumaczony jako „вратило”; „шипка” myli się ze sztangą.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pu.pull",
+   "rodzaj": "wskazowka",
+   "pl": "Podciągnij się, aż broda znajdzie się nad drążkiem; opuść się do pełnego wyprostu rąk.",
+   "tlumaczenie": "Повлачи се док брада не пређе шипку; спусти се до потпуно опружених руку.",
+   "poprawka": "Повлачи се док брада не пређе вратило; спусти се до потпуно опружених руку.",
+   "powod": "Drążek do podciągania jest w innych wskazówkach tłumaczony jako „вратило”; „шипка” myli się ze sztangą.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Пребрзо ваљање.",
+   "poprawka": "Пребрзо ролање.",
+   "powod": "Rolowanie jest w pozostałych wskazówkach tłumaczone jako „ролати”; „ваљање” to niespójna terminologia.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Ваљај полако, кратким покретима.",
+   "poprawka": "Ролај полако, кратким покретима.",
+   "powod": "Rolowanie jest w pozostałych wskazówkach tłumaczone jako „ролати”; „ваљај” to niespójna terminologia.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

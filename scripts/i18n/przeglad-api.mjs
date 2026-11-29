@@ -27,6 +27,12 @@ export const EFFORTY = ['low', 'medium', 'high', 'xhigh', 'max'];
 /** Powyżej tego szacunku (USD) przebieg zatrzymuje się, chyba że podano --zgoda-koszt (decyzja właściciela 20.10.2026: 50 USD na przebieg). */
 export const LIMIT_KOSZTU_USD = 50;
 export const MAX_TOKENS = 64000;
+/** Twarda górna granica kosztu przebiegu (USD) — TYLKO jawnie, `--gorna-granica <USD>` (domyślnie brak: zachowanie jak dotąd, limit LIMIT_KOSZTU_USD i --zgoda-koszt).
+ *  Z granicą: wejście (count_tokens) × ZAPAS_WEJSCIA + każde żądanie w pełnym max_tokens po cenie Batch ≤ granica; max_tokens jest obniżany, poniżej MIN_MAX_TOKENS — STOP.
+ *  Użyta 29.11.2026 (sesja CB, zgoda właściciela KO-169 „do ok. 28 USD”; koordynator KO-176: nie domyślnie). */
+export const MIN_MAX_TOKENS = 16000;
+/** Zapas na wejście: count_tokens jest według dokumentacji API szacunkiem, rozliczenie może się nieco różnić. */
+export const ZAPAS_WEJSCIA = 1.02;
 export const OD_DOMYSLNIE = '8273448';
 export const WAGI = ['krytyczna', 'średnia', 'niska'];
 /** Założenia szacunku wyjścia (nie pomiar): zdanie „ok” ≈ 8 tokenów, poprawka ≈ 90; 20% zdań z poprawką; myślenie modelu ≈ 10 000 tokenów na żądanie. */
@@ -214,7 +220,8 @@ export function raportJezyka(kod, zdaniaJ, odczyt, meta) {
     uwagi.push({ klucz: z.klucz, rodzaj: z.rodzaj, pl: z.pl, tlumaczenie: z.tlum, poprawka: w.poprawka, powod: w.powod, waga: w.waga });
   }
   const porz = { krytyczna: 0, 'średnia': 1, niska: 2 }; uwagi.sort((a, b) => porz[a.waga] - porz[b.waga]);
-  return { jezyk: kod, ...meta, zdan: zdaniaJ.length, ok, uwagi, brak_odpowiedzi: p.brak.map((id) => zdaniaJ.find((z) => z.id === id)?.klucz), blad: p.blad, kontrola_lokalna: lokalne.map(({ klucz, problem, waga }) => ({ klucz, problem, waga })) };
+  const u = odczyt.uzycie; const uzycie = u ? { we: u.input_tokens ?? 0, wy: u.output_tokens ?? 0 } : null;
+  return { jezyk: kod, ...meta, zdan: zdaniaJ.length, ok, uzycie, uwagi, brak_odpowiedzi: p.brak.map((id) => zdaniaJ.find((z) => z.id === id)?.klucz), blad: p.blad, kontrola_lokalna: lokalne.map(({ klucz, problem, waga }) => ({ klucz, problem, waga })) };
 }
 
 const licz = (r, w) => r.uwagi.filter((u) => u.waga === w).length;
@@ -223,6 +230,8 @@ export function podsumowanieMd(raporty, meta) {
     'Raport informacyjny — słowniki nie zostały zmienione. Poprawki nanosi człowiek po przejrzeniu (propozycje modelu bywają błędne).', '',
     '| język | zdań | ok | krytyczne | średnie | niskie | bez odpowiedzi | kontrola lokalna | błąd |', '|---|---|---|---|---|---|---|---|---|'];
   for (const r of raporty) L.push(`| ${r.jezyk} | ${r.zdan} | ${r.ok} | ${licz(r, 'krytyczna')} | ${licz(r, 'średnia')} | ${licz(r, 'niska')} | ${r.brak_odpowiedzi.length} | ${r.kontrola_lokalna.length} | ${r.blad ?? ''} |`);
+  const zu = kosztRzeczywisty(raporty, meta.model);
+  if (zu) L.push('', `Zużycie z wyników batcha (Message Batches −${RABAT_BATCH * 100}%): wejście ${zu.we}, wyjście ${zu.wy} tokenów (języków z zużyciem: ${zu.jezykow}/${raporty.length}); **koszt rzeczywisty ≈ ${zu.koszt_usd.toFixed(2)} USD**.`);
   const kryt = raporty.flatMap((r) => r.uwagi.filter((u) => u.waga === 'krytyczna').map((u) => ({ jezyk: r.jezyk, ...u })));
   L.push('', `## Uwagi krytyczne (${kryt.length})`, '');
   const ob = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 200);
@@ -232,7 +241,23 @@ export function podsumowanieMd(raporty, meta) {
   return L.join('\n') + '\n';
 }
 
+/** Koszt rzeczywisty z pola `uzycie` raportów (tokeny z wyników batcha, także odpowiedzi ucięte); null, gdy żaden raport nie ma zużycia. */
+export function kosztRzeczywisty(raporty, model) {
+  const z = raporty.filter((r) => r.uzycie);
+  if (!z.length) return null;
+  const we = z.reduce((s, r) => s + r.uzycie.we, 0); const wy = z.reduce((s, r) => s + r.uzycie.wy, 0);
+  return { jezykow: z.length, we, wy, koszt_usd: kosztUsd(we, wy, model) };
+}
+
 /* ---------- szacunek kosztu ---------- */
+/** Największe max_tokens (≤ MAX_TOKENS), przy którym wejście + n żądań × max_tokens (cena Batch) ≤ granica USD. */
+export function maxTokensDlaGranicy(tokWe, n, model, granicaUsd) {
+  const c = CENY[model]; if (!c) throw new Error(`nieznany model dla cennika: ${model}`);
+  const zostaje = granicaUsd - kosztUsd(tokWe * ZAPAS_WEJSCIA, 0, model);
+  if (n < 1 || zostaje <= 0) return 0;
+  return Math.min(MAX_TOKENS, Math.floor((zostaje / n) / ((c.wy / 1e6) * RABAT_BATCH)));
+}
+export const gornaGranicaUsd = (tokWe, n, maxTok, model) => kosztUsd(tokWe * ZAPAS_WEJSCIA, n * maxTok, model);
 const cjk = (c) => (c >= 0x3040 && c <= 0x30ff) || (c >= 0x3400 && c <= 0x9fff) || (c >= 0xac00 && c <= 0xd7af) || (c >= 0xf900 && c <= 0xfaff);
 /** Przybliżenie liczby tokenów bez sieci (zawyżone celowo): znaki łacińskie ~2,8 znaku/token, inne alfabety ~1,7, CJK ~1 znak/token. */
 export function przyblizTokeny(tekst) {
@@ -281,7 +306,7 @@ export async function czekajNaBatch(api, id, { czekajMin, interwalS, log, spij =
 
 /* ---------- uruchomienie ---------- */
 export function parsujArgumenty(argv) {
-  const o = { model: DOMYSLNY_MODEL, effort: DOMYSLNY_EFFORT, szacuj: false, limit: null, wyjscie: 'raport-tlumaczen', od: OD_DOMYSLNIE, zgodaKoszt: false, maxKoszt: LIMIT_KOSZTU_USD, wznow: null, czekajMin: CZEKAJ_MIN_DOMYSLNIE };
+  const o = { gornaGranica: null, model: DOMYSLNY_MODEL, effort: DOMYSLNY_EFFORT, szacuj: false, limit: null, wyjscie: 'raport-tlumaczen', od: OD_DOMYSLNIE, zgodaKoszt: false, maxKoszt: LIMIT_KOSZTU_USD, wznow: null, czekajMin: CZEKAJ_MIN_DOMYSLNIE };
   const wart = (i, n) => { if (i + 1 >= argv.length) throw new Error(`brak wartości dla ${n}`); return argv[i + 1]; };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -293,6 +318,7 @@ export function parsujArgumenty(argv) {
     else if (a === '--wyjscie') o.wyjscie = wart(i++, a);
     else if (a === '--od') o.od = wart(i++, a);
     else if (a === '--max-koszt') o.maxKoszt = Number(wart(i++, a));
+    else if (a === '--gorna-granica') { const n = Number(wart(i++, a)); if (!(n > 0)) throw new Error('--gorna-granica: liczba USD > 0'); o.gornaGranica = n; }
     else if (a === '--wznow') o.wznow = wart(i++, a);
     else if (a === '--czekaj-min') o.czekajMin = Number(wart(i++, a));
     else throw new Error(`nieznany argument: ${a}`);
@@ -329,7 +355,12 @@ export async function main(argv, env, { fetchFn = fetch, log = console.log, root
     const s = szacunek(wiersze, o.model);
     const zrodlo = api ? 'count_tokens (wejście), wyjście z założeń' : 'przybliżenie (bez klucza), wyjście z założeń';
     log(`szacunek (${zrodlo}, Batch −${RABAT_BATCH * 100}%): wejście ${s.tokeny_we}, wyjście ${s.tokeny_wy} tokenów; ${Object.entries(s.koszt_wg_modelu).map(([m, c]) => `${m} ≈ ${c.toFixed(2)} USD`).join(', ')}`);
-    writeFileSync(join(o.wyjscie, 'szacunek.json'), JSON.stringify({ zrodlo, model: o.model, effort: o.effort, zalozenia_wyjscia: SZACUNEK_WYJSCIA, ...s, wiersze }, null, 1) + '\n');
+    const maxTok = o.gornaGranica == null ? MAX_TOKENS : maxTokensDlaGranicy(s.tokeny_we, kody.length, o.model, o.gornaGranica);
+    const granica = o.gornaGranica == null ? null : gornaGranicaUsd(s.tokeny_we, kody.length, maxTok, o.model);
+    for (const z of zadania) z.params.max_tokens = maxTok;
+    if (granica != null) log(`górna granica kosztu (wejście + ${kody.length} × max_tokens ${maxTok}): ${granica.toFixed(2)} USD (limit ${o.gornaGranica} USD)`);
+    writeFileSync(join(o.wyjscie, 'szacunek.json'), JSON.stringify({ zrodlo, model: o.model, effort: o.effort, zalozenia_wyjscia: SZACUNEK_WYJSCIA, ...s, max_tokens: maxTok, gorna_granica_usd: granica, limit_gorny_usd: o.gornaGranica, wiersze }, null, 1) + '\n');
+    if (o.gornaGranica != null && maxTok < MIN_MAX_TOKENS) { log(`STOP: przy limicie ${o.gornaGranica} USD na odpowiedź zostaje ${maxTok} tokenów (< ${MIN_MAX_TOKENS}) — odpowiedzi byłyby ucinane; zawęź zakres (--limit) albo podnieś limit (--gorna-granica) za zgodą właściciela`); return 3; }
     if (s.koszt_usd > o.maxKoszt && !o.zgodaKoszt) { log(`STOP: szacowany koszt ${s.koszt_usd.toFixed(2)} USD przekracza limit ${o.maxKoszt} USD; uruchom ponownie z zgodą na koszt (--zgoda-koszt)`); return 3; }
     if (o.szacuj) return 0;
   }
@@ -346,7 +377,8 @@ export async function main(argv, env, { fetchFn = fetch, log = console.log, root
   const raporty = kody.map((k) => raportJezyka(k, mapa[k], odczyty[k] ?? { blad: 'brak wyniku w batchu', tekst: null }, meta));
   for (const r of raporty) writeFileSync(join(o.wyjscie, `${r.jezyk}.json`), JSON.stringify(r, null, 1) + '\n');
   writeFileSync(join(o.wyjscie, 'podsumowanie.md'), podsumowanieMd(raporty, meta));
-  log(`raport: ${o.wyjscie}/ (${raporty.length} języków, krytyczne uwagi: ${raporty.reduce((s, r) => s + licz(r, 'krytyczna'), 0)})`);
+  const zu = kosztRzeczywisty(raporty, o.model);
+  log(`raport: ${o.wyjscie}/ (${raporty.length} języków, krytyczne uwagi: ${raporty.reduce((s, r) => s + licz(r, 'krytyczna'), 0)})${zu ? `; koszt rzeczywisty ≈ ${zu.koszt_usd.toFixed(2)} USD (wejście ${zu.we}, wyjście ${zu.wy} tokenów)` : ''}`);
   return raporty.some((r) => r.blad) ? 1 : 0;
 }
 

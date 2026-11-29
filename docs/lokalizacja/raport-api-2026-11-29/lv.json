@@ -1,0 +1,206 @@
+{
+ "jezyk": "lv",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1081,
+ "uzycie": {
+  "we": 152143,
+  "wy": 15845
+ },
+ "uwagi": [
+  {
+   "klucz": "bp.elbowsMid",
+   "rodzaj": "wskazowka",
+   "pl": "Łokcie ustaw pośrodku — ani przyklejone do tułowia, ani szeroko na boki.",
+   "tlumaczenie": "Elkoņus tur pa vidu — ne pielipušus pie ķermeņa, ne plaši izplestus.",
+   "poprawka": "Elkoņus turi pa vidu — ne pielipušus pie ķermeņa, ne plaši izplestus.",
+   "powod": "„tur” to 3. osoba; tryb rozkazujący 2. os. lp. to „turi”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "foam_roll.pir.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Usiądź na wałku i połóż kostkę jednej nogi na kolanie drugiej.",
+   "tlumaczenie": "Apsēdies uz ruļļa un uzlieci vienas kājas potīti uz otras kājas ceļa.",
+   "poprawka": "Apsēdies uz ruļļa un uzliec vienas kājas potīti uz otras kājas ceļa.",
+   "powod": "Forma „uzlieci” jest potoczna i niepoprawna; standardowy tryb rozkazujący to „uzliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "gcalf.knee",
+   "rodzaj": "wskazowka",
+   "pl": "Kolano zostaje proste — z ugiętym rozciągasz niżej położoną część łydki.",
+   "tlumaczenie": "Tur celi iztaisnotu — ja to saliec, stiepšanās pārceļas zemāk ikrā.",
+   "poprawka": "Turi celi iztaisnotu — ja to saliec, stiepšanās pārceļas zemāk ikrā.",
+   "powod": "„Tur” to 3. osoba; tryb rozkazujący to „turi”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "gob.hold",
+   "rodzaj": "wskazowka",
+   "pl": "Trzymaj hantel lub kettlebell pionowo przy klatce, łokcie blisko tułowia.",
+   "tlumaczenie": "Turi hanteli vai svaru bumbu vertikāli pie krūtīm, elkoņi pie ķermeņa.",
+   "poprawka": "Turi hanteli vai kettlebellu vertikāli pie krūtīm, elkoņi pie ķermeņa.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach używany jest „kettlebells”, tu „svaru bumba”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "halo.close",
+   "rodzaj": "wskazowka",
+   "pl": "Prowadź kettlebell wokół głowy, tuż przy niej.",
+   "tlumaczenie": "Vadi svaru bumbu ap galvu, cieši tai blakus.",
+   "poprawka": "Vadi kettlebellu ap galvu, cieši tai blakus.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells” używanego w pozostałych wskazówkach.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "Spēks nāk no gurniem, nevis pleciem — rokas tikai vada svaru bumbu.",
+   "poprawka": "Spēks nāk no gurniem, nevis pleciem — rokas tikai vada kettlebellu.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Stum gurnus atpakaļ, kad svaru bumba iet starp kājām, tad enerģiski izstum tos uz priekšu — svaru bumba paceļas tev priekšā.",
+   "poprawka": "Stum gurnus atpakaļ, kad kettlebells iet starp kājām, tad enerģiski izstum tos uz priekšu — kettlebells paceļas tev priekšā.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Nostājies aiz svaru bumbas, pēdas plecu platumā vai nedaudz platāk; noliecies gurnos ar taisnu muguru un satver rokturi ar abām rokām.",
+   "poprawka": "Nostājies aiz kettlebella, pēdas plecu platumā vai nedaudz platāk; noliecies gurnos ar taisnu muguru un satver rokturi ar abām rokām.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_floor.n.f4Cross",
+   "rodzaj": "wskazowka",
+   "pl": "Połóż się na plecach z ugiętymi kolanami i oprzyj kostkę jednej nogi na kolanie drugiej.",
+   "tlumaczenie": "Apgulies uz muguras ar saliektiem ceļiem un uzlieci vienas kājas potīti uz otras kājas ceļa.",
+   "poprawka": "Apgulies uz muguras ar saliektiem ceļiem un uzliec vienas kājas potīti uz otras kājas ceļa.",
+   "powod": "Forma „uzlieci” jest niepoprawna; standardowy tryb rozkazujący to „uzliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_floor.u.ankleStrap",
+   "rodzaj": "wskazowka",
+   "pl": "Usiądź i załóż taśmę albo ręcznik na stopę.",
+   "tlumaczenie": "Apsēdies un aplieci siksnu vai dvieli ap pēdu.",
+   "poprawka": "Apsēdies un apliec siksnu vai dvieli ap pēdu.",
+   "powod": "Forma „aplieci” jest niepoprawna; standardowy tryb rozkazujący to „apliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.soleusMove",
+   "rodzaj": "wskazowka",
+   "pl": "Lekko ugnij tylne kolano, pięta zostaje na podłodze — poczujesz rozciąganie niżej w łydce.",
+   "tlumaczenie": "Nedaudz salieci aizmugurējo ceļu, papēdis paliek uz grīdas — jutīsi stiepšanos zemāk ikrā.",
+   "poprawka": "Nedaudz saliec aizmugurējo ceļu, papēdis paliek uz grīdas — jutīsi stiepšanos zemāk ikrā.",
+   "powod": "Forma „salieci” jest niepoprawna; standardowy tryb rozkazujący to „saliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.triSet",
+   "rodzaj": "wskazowka",
+   "pl": "Unieś rękę, ugnij ją w łokciu i opuść dłoń na środek pleców.",
+   "tlumaczenie": "Pacel roku, salieci to elkonī un nolaid plaukstu līdz muguras vidum.",
+   "poprawka": "Pacel roku, saliec to elkonī un nolaid plaukstu līdz muguras vidum.",
+   "powod": "Forma „salieci” jest niepoprawna; standardowy tryb rozkazujący to „saliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.wallCalfMove",
+   "rodzaj": "wskazowka",
+   "pl": "Ugnij przednie kolano i pochyl się do ściany; tylna noga prosta, pięta na podłodze.",
+   "tlumaczenie": "Salieci priekšējo ceļu un noliecies pret sienu; aizmugurējā kāja taisna, papēdis uz grīdas.",
+   "poprawka": "Saliec priekšējo ceļu un noliecies pret sienu; aizmugurējā kāja taisna, papēdis uz grīdas.",
+   "powod": "Forma „Salieci” jest niepoprawna; standardowy tryb rozkazujący to „Saliec”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Pārāk ātra ruļļošana.",
+   "poprawka": "Pārāk ātra ripināšana.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach rolowanie to „ripināt”; „ruļļošana” jest potoczna.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Ruļļo lēni, ar īsām kustībām.",
+   "poprawka": "Ripini lēni, ar īsām kustībām.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach rolowanie to „ripināt”; „ruļļo” jest potoczne.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell przez cały czas nad barkiem, ręka prosta.",
+   "tlumaczenie": "Svaru bumba visu laiku virs pleca, roka taisna.",
+   "poprawka": "Kettlebells visu laiku virs pleca, roka taisna.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.eyes",
+   "rodzaj": "wskazowka",
+   "pl": "Wzrok na kettlebellu przez cały ruch.",
+   "tlumaczenie": "Skatiens uz svaru bumbu visas kustības laikā.",
+   "poprawka": "Skatiens uz kettlebellu visas kustības laikā.",
+   "powod": "Niespójna terminologia: „svaru bumba” zamiast „kettlebells”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tri.bandOte.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań na środku gumy, chwyć jej końce i unieś dłonie za głowę, łokcie skierowane w górę.",
+   "tlumaczenie": "Nostājies uz gumijas vidus, satver tās galus un paceli rokas aiz galvas, elkoņi vērsti uz augšu.",
+   "poprawka": "Nostājies uz gumijas vidus, satver tās galus un pacel rokas aiz galvas, elkoņi vērsti uz augšu.",
+   "powod": "Forma „paceli” jest niepoprawna; standardowy tryb rozkazujący to „pacel”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tri.skullBehind.move",
+   "rodzaj": "wskazowka",
+   "pl": "Zginaj łokcie, opuszczając sztangę za czubek głowy; wyprostuj ręce do pozycji wyjściowej.",
+   "tlumaczenie": "Saliec elkoņus un nolaid stieni tieši aiz galvas virsmas; iztaisno rokas atpakaļ sākuma stāvoklī.",
+   "poprawka": "Saliec elkoņus un nolaid stieni nedaudz aiz galvas virsotnes; iztaisno rokas atpakaļ sākuma stāvoklī.",
+   "powod": "„Galvas virsma” (powierzchnia głowy) nie oddaje sensu „czubek głowy”; poprawnie: „galvas virsotne”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Masz plan: dożywotni",
+   "rodzaj": "nowe",
+   "pl": "Masz plan: dożywotni",
+   "tlumaczenie": "Jūsu plāns: mūža",
+   "poprawka": "Jūsu plāns: uz mūžu",
+   "powod": "Sama forma „mūža” brzmi nienaturalnie jako nazwa planu; „uz mūžu” jest naturalniejsze.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "rodzaj": "nowe",
+   "pl": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "tlumaczenie": "Sērijas uz muskuļu grupu nedēļā (palīgmuskulis = {h} sērijas): {list}",
+   "poprawka": "Sērijas uz muskuļu grupu nedēļā (palīggrupa = {h} sērijas): {list}",
+   "powod": "„Pomocnicza” odnosi się do partii (grupy mięśni), nie do pojedynczego mięśnia; ujednolicenie z „palīggrupa”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

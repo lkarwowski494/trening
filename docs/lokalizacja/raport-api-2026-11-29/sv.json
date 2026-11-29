@@ -1,0 +1,71 @@
+{
+ "jezyk": "sv",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1096,
+ "uzycie": {
+  "we": 144658,
+  "wy": 11431
+ },
+ "uwagi": [
+  {
+   "klucz": "Kąt na rysunku: {staw} {n}°",
+   "rodzaj": "nowe",
+   "pl": "Kąt na rysunku: {staw} {n}°",
+   "tlumaczenie": "Vinkel i ritningen: {staw} {n}°",
+   "poprawka": "Vinkel på teckningen: {staw} {n}°",
+   "powod": "Niespójna terminologia: wszędzie indziej rysunek to „teckning”, a tu „ritning”, które oznacza rysunek techniczny lub plan.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Vila baksidan av överarmen på predikstolens dyna, armhålan nära kanten.",
+   "poprawka": "Vila baksidan av överarmen på scottbänkens dyna, armhålan nära kanten.",
+   "powod": "Niespójna nazwa sprzętu: modlitewnik to w innym zdaniu „scottbänk”, tu „predikstol”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Grzbiet w dół",
+   "rodzaj": "nowe",
+   "pl": "Grzbiet w dół",
+   "tlumaczenie": "Svank",
+   "poprawka": "Svankning",
+   "powod": "Nazwa fazy ruchu powinna być rzeczownikiem odczasownikowym jak siostrzane fazy (Sänkning, Sträckning); „Svank” to nazwa wygięcia, nie ruchu.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Następne ćwiczenia",
+   "rodzaj": "nowe",
+   "pl": "Następne ćwiczenia",
+   "tlumaczenie": "Nästa övningar",
+   "poprawka": "Kommande övningar",
+   "powod": "„Nästa övningar” brzmi nienaturalnie; w nagłówku listy bardziej idiomatyczne jest „Kommande övningar”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Przesunięcie na rysunku: {staw} {n} cm",
+   "rodzaj": "nowe",
+   "pl": "Przesunięcie na rysunku: {staw} {n} cm",
+   "tlumaczenie": "Förflyttning i teckningen: {staw} {n} cm",
+   "poprawka": "Förflyttning på teckningen: {staw} {n} cm",
+   "powod": "Niespójny przyimek: w pozostałych tekstach jest „på teckningen”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pp.dip",
+   "rodzaj": "wskazowka",
+   "pl": "Ugięcie krótkie, tułów napięty.",
+   "tlumaczenie": "Kort nedgång, med bålen spänd.",
+   "poprawka": "Kort dipp, med bålen spänd.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach krótkie ugięcie nóg to „dipp”, tu „nedgång”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

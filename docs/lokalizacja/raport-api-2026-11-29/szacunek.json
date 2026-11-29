@@ -1,0 +1,229 @@
+{
+ "zrodlo": "count_tokens (wejście), wyjście z założeń",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "zalozenia_wyjscia": {
+  "tokenyOk": 8,
+  "tokenyPoprawka": 90,
+  "udzialPoprawek": 0.2,
+  "myslenie": 10000
+ },
+ "jezykow": 34,
+ "zdan": 37468,
+ "tokeny_we": 5001993,
+ "tokeny_wy": 1254226,
+ "koszt_usd": 22.546246,
+ "koszt_wg_modelu": {
+  "claude-opus-5-5": 22.546246,
+  "claude-sonnet-5-5": 11.273123
+ },
+ "max_tokens": 52340,
+ "gorna_granica_usd": 27.99966572,
+ "limit_gorny_usd": 28,
+ "wiersze": [
+  {
+   "jezyk": "en",
+   "zdan": 1102,
+   "we": 107763,
+   "wy": 36889
+  },
+  {
+   "jezyk": "bg",
+   "zdan": 1102,
+   "we": 143932,
+   "wy": 36889
+  },
+  {
+   "jezyk": "cs",
+   "zdan": 1102,
+   "we": 145840,
+   "wy": 36889
+  },
+  {
+   "jezyk": "da",
+   "zdan": 1102,
+   "we": 145457,
+   "wy": 36889
+  },
+  {
+   "jezyk": "de",
+   "zdan": 1102,
+   "we": 152769,
+   "wy": 36889
+  },
+  {
+   "jezyk": "el",
+   "zdan": 1102,
+   "we": 167357,
+   "wy": 36889
+  },
+  {
+   "jezyk": "es",
+   "zdan": 1102,
+   "we": 146986,
+   "wy": 36889
+  },
+  {
+   "jezyk": "es-419",
+   "zdan": 1102,
+   "we": 147191,
+   "wy": 36889
+  },
+  {
+   "jezyk": "et",
+   "zdan": 1102,
+   "we": 147958,
+   "wy": 36889
+  },
+  {
+   "jezyk": "fi",
+   "zdan": 1102,
+   "we": 152179,
+   "wy": 36889
+  },
+  {
+   "jezyk": "fr",
+   "zdan": 1102,
+   "we": 148145,
+   "wy": 36889
+  },
+  {
+   "jezyk": "hr",
+   "zdan": 1102,
+   "we": 146712,
+   "wy": 36889
+  },
+  {
+   "jezyk": "hu",
+   "zdan": 1102,
+   "we": 151000,
+   "wy": 36889
+  },
+  {
+   "jezyk": "id",
+   "zdan": 1102,
+   "we": 150024,
+   "wy": 36889
+  },
+  {
+   "jezyk": "it",
+   "zdan": 1102,
+   "we": 147216,
+   "wy": 36889
+  },
+  {
+   "jezyk": "ja",
+   "zdan": 1102,
+   "we": 146068,
+   "wy": 36889
+  },
+  {
+   "jezyk": "ko",
+   "zdan": 1102,
+   "we": 154868,
+   "wy": 36889
+  },
+  {
+   "jezyk": "lt",
+   "zdan": 1102,
+   "we": 151564,
+   "wy": 36889
+  },
+  {
+   "jezyk": "lv",
+   "zdan": 1102,
+   "we": 152143,
+   "wy": 36889
+  },
+  {
+   "jezyk": "ms",
+   "zdan": 1102,
+   "we": 151677,
+   "wy": 36889
+  },
+  {
+   "jezyk": "nb",
+   "zdan": 1102,
+   "we": 144159,
+   "wy": 36889
+  },
+  {
+   "jezyk": "nl",
+   "zdan": 1102,
+   "we": 147878,
+   "wy": 36889
+  },
+  {
+   "jezyk": "pt",
+   "zdan": 1102,
+   "we": 146010,
+   "wy": 36889
+  },
+  {
+   "jezyk": "pt-BR",
+   "zdan": 1102,
+   "we": 145412,
+   "wy": 36889
+  },
+  {
+   "jezyk": "ro",
+   "zdan": 1102,
+   "we": 147564,
+   "wy": 36889
+  },
+  {
+   "jezyk": "ru",
+   "zdan": 1102,
+   "we": 142925,
+   "wy": 36889
+  },
+  {
+   "jezyk": "sk",
+   "zdan": 1102,
+   "we": 148331,
+   "wy": 36889
+  },
+  {
+   "jezyk": "sl",
+   "zdan": 1102,
+   "we": 146850,
+   "wy": 36889
+  },
+  {
+   "jezyk": "sr",
+   "zdan": 1102,
+   "we": 141672,
+   "wy": 36889
+  },
+  {
+   "jezyk": "sv",
+   "zdan": 1102,
+   "we": 144658,
+   "wy": 36889
+  },
+  {
+   "jezyk": "tr",
+   "zdan": 1102,
+   "we": 152970,
+   "wy": 36889
+  },
+  {
+   "jezyk": "uk",
+   "zdan": 1102,
+   "we": 144039,
+   "wy": 36889
+  },
+  {
+   "jezyk": "vi",
+   "zdan": 1102,
+   "we": 152101,
+   "wy": 36889
+  },
+  {
+   "jezyk": "zh-Hant",
+   "zdan": 1102,
+   "we": 140575,
+   "wy": 36889
+  }
+ ]
+}

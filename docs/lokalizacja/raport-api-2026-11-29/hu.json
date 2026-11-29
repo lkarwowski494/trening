@@ -1,0 +1,53 @@
+{
+ "jezyk": "hu",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1098,
+ "uzycie": {
+  "we": 151000,
+  "wy": 12336
+ },
+ "uwagi": [
+  {
+   "klucz": "Asekuracja",
+   "rodzaj": "krytyczne",
+   "pl": "Asekuracja",
+   "tlumaczenie": "Biztosítás",
+   "poprawka": "Biztosítás és biztonság",
+   "powod": "Samo „Biztosítás” bez kontekstu czyta się jak „ubezpieczenie”. Nagłówek obejmuje też sprzęt (EN „Spotting and safety”), więc warto doprecyzować.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Felhúzás",
+   "poprawka": "Felhúzódás",
+   "powod": "„Felhúzás” to po węgiersku nazwa martwego ciągu (tak użyto jej w zdaniu 618). Nazwa fazy podciągania myli się więc z ćwiczeniem.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "wyprost nadgarstka",
+   "rodzaj": "nowe",
+   "pl": "wyprost nadgarstka",
+   "tlumaczenie": "csukló feszítése",
+   "poprawka": "csuklónyújtás",
+   "powod": "Wyprost (extension) to po węgiersku „nyújtás”, a „feszítése” jest nieprecyzyjne. Ta forma będzie też spójna z „csípőhajlítás”, „térdhajlítás”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lp.mis.lock",
+   "rodzaj": "wskazowka",
+   "pl": "Blokowanie kolana w przeproście na górze.",
+   "tlumaczenie": "A térd túlfeszítve bezárva fent.",
+   "poprawka": "A térd túlfeszítése, bezárása fent.",
+   "powod": "Konstrukcja „túlfeszítve bezárva” jest nienaturalna; lepiej użyć rzeczowników odczasownikowych, jak w innych opisach błędów.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

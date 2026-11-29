@@ -1,0 +1,62 @@
+{
+ "jezyk": "es-419",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1097,
+ "uzycie": {
+  "we": 147191,
+  "wy": 10166
+ },
+ "uwagi": [
+  {
+   "klucz": "Bokiem",
+   "rodzaj": "nowe",
+   "pl": "Bokiem",
+   "tlumaczenie": "De lado",
+   "poprawka": "Lateral",
+   "powod": "„De lado” sugeruje ułożenie całego ciała bokiem. Tu chodzi o rękę uniesioną w bok w pozycji z unoszenia bokiem.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "rodzaj": "nowe",
+   "pl": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "tlumaczenie": "Color más fuerte: grupo muscular principal; más tenue: secundario.",
+   "poprawka": "Color más intenso: parte del cuerpo principal; más tenue: secundaria.",
+   "powod": "Niespójna terminologia: wszędzie indziej „partia” to „parte del cuerpo”, a tu „grupo muscular”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lp.noLock",
+   "rodzaj": "wskazowka",
+   "pl": "Na górze nie blokuj kolan w przeproście.",
+   "tlumaczenie": "Arriba no bloquees las rodillas.",
+   "poprawka": "Arriba, no bloquees las rodillas en hiperextensión.",
+   "powod": "Pominięto „w przeproście”. Bez tego wskazówka zakazuje każdego wyprostu kolan, co zmienia jej znaczenie.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Apoya la parte posterior del brazo en el cojín del banco Scott, con la axila cerca del borde.",
+   "poprawka": "Apoya la parte posterior del brazo en el cojín del banco predicador, con la axila cerca del borde.",
+   "powod": "Niespójna terminologia: w zdaniu 876 jest „banco predicador”, a tu „banco Scott”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "wb.mis.shallow",
+   "rodzaj": "wskazowka",
+   "pl": "Za płytki przysiad.",
+   "tlumaczenie": "Sentadilla demasiado poco profunda.",
+   "poprawka": "Sentadilla muy poco profunda.",
+   "powod": "„demasiado poco profunda” brzmi nienaturalnie.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}
