@@ -27,19 +27,19 @@ Trwała kopia artefaktu CI (artefakt wygasa po 7 dniach): `docs/lokalizacja/rapo
 | waga | uwag | nałożone | odrzucone |
 |---|---|---|---|
 | krytyczne | 0 | 0 | 0 |
-| średnie | 170 | 152 | 18 |
-| niskie | 148 | 147 | 1 |
-| razem | 318 | 299 | 19 |
+| średnie | 170 | 120 | 50 |
+| niskie | 148 | 139 | 9 |
+| razem | 318 | 259 | 59 |
 
-Rodzaje uwag: 172 we wskazówkach techniki, 143 w tekstach UI, 3 w treści krytycznej (hu „Asekuracja” → „Biztosítás és biztonság”, zgodnie z en „Spotting and safety”; tr „raf” → „squat sehpası (rack)” w dwóch zdaniach o asekuracji — „raf” to półka). Wszystkie trzy nałożone. Kontrola lokalna (zmienne `{…}`, braki tłumaczeń): 0.
+Rodzaje uwag: 172 we wskazówkach techniki, 143 w tekstach UI, 3 w treści krytycznej: tr „raf” → „squat sehpası (rack)” w dwóch zdaniach o asekuracji („raf” to półka) — nałożone; hu „Asekuracja” → „Biztosítás és biztonság” — odrzucone (decyzja recenzji 01.11.2026, niżej). Kontrola lokalna (zmienne `{…}`, braki tłumaczeń): 0.
 
-Najczęstsze grupy nałożonych poprawek: niespójna nazwa kettlebella we wskazówkach (bg, et, lt, lv, pt, vi), błędne formy rozkazujące i literówki (lv, lt, et, sk), rolowanie wałkiem (cs, hr, id, lt, lv, sk, sr, tr), „modlitewnik” / ławka Scotta (bg, de, es-419, id, ja, ms, nb, ro, sl, sv, tr, vi), fr opisy funkcji mięśni bez „Permet de”, hr „uže” → „sajla”, sl liczba podwójna („vsaj {n}-krat na teden”), ro „upadek mięśniowy” = „eșec muscular”, nazwy faz ruchu odróżnione od nazw ćwiczeń, gdzie słownik terminów tego nie rozstrzyga.
+Najczęstsze grupy nałożonych poprawek: niespójna nazwa kettlebella we wskazówkach (bg, et, lt, lv, pt, vi), błędne formy rozkazujące i literówki (lv, lt, et, sk), rolowanie wałkiem (cs, hr, id, lt, lv, sk, sr, tr), „modlitewnik” / ławka Scotta (bg, de, es-419, id, ja, ms, nb, ro, sl, sv, tr, vi), hr „uže” → „sajla”, sl liczba podwójna („vsaj {n}-krat na teden”), nazwy faz ruchu odróżnione od nazw ćwiczeń, gdzie słownik terminów tego nie rozstrzyga.
 
-Słownik terminów (`docs/lokalizacja/slownik-terminow.json`, strażnik `tests/slownik-terminow.test.ts`) obowiązuje, więc propozycje sprzeczne z nim odrzucono, a pojęcia zgłoszono niżej do przeglądu słownika. Rejestr twierdzeń: zmienione są tylko tłumaczenia, brzmienie pl bez zmian — `npm run check:claims` zgodny. Teksty naturalne: przyjęte poprawki usuwają głównie kalki i niespójności; żadna nie dodaje treści merytorycznej.
+Słownik terminów (`docs/lokalizacja/slownik-terminow.json`, strażnik `tests/slownik-terminow.test.ts`) i wcześniejsze decyzje po recenzji (31.10 i 01.11.2026, pilnowane testami) mają pierwszeństwo przed propozycją modelu, więc propozycje sprzeczne z nimi odrzucono; pojęcia słownika zgłoszono niżej do przeglądu. Pierwsze nałożenie bez tej kontroli zatrzymał `npm run verify` (strażniki niżej) — drugie nałożenie od czystej bazy `integracja-1-1` z poprawioną listą decyzji. Rejestr twierdzeń: zmienione są tylko tłumaczenia, brzmienie pl bez zmian — `npm run check:claims` zgodny. Teksty naturalne: przyjęte poprawki usuwają głównie kalki i niespójności; żadna nie dodaje treści merytorycznej.
 
-Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie nakładka regionalna nie ma własnego tekstu (np. es `wb.mis.shallow`); es-419 dostał własną wersję „Sentadilla muy poco profunda.” w nakładce.
+Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie nakładka regionalna nie ma własnego tekstu (np. es `wb.mis.shallow`); es-419 dostał własną wersję „Sentadilla muy poco profunda.” w nakładce, a wpisy nakładki es-419 równe nowemu tekstowi es („Bokiem”, „Koci grzbiet”) usunięto (nakładka zawiera tylko różnice). fr `plyo.pushoff.setup` nałożono z niełamliwą spacją przed „:” (A11N-03). Plik skrótów przekładu (`docs/lokalizacja/skroty-przekladu.json`) i el `whatsNew` w `store/app-store-metadata.json` przegenerowane.
 
-## Odrzucone uwagi (19)
+## Odrzucone uwagi (59)
 
 | język | klucz | powód |
 |---|---|---|
@@ -50,11 +50,22 @@ Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie n
 | uk | `{n} mi` | słownik terminów „ми” (decyzja 10a) |
 | fr, hu, bg, it, da | `Podciąganie` (faza) | słownik terminów `faza_ruchu` (Traction / Felhúzás / Набиране / Trazione / Optræk) |
 | vi, ja, ko, zh-Hant | `Pauza` (faza) | słownik terminów `faza_pauza` (Tạm dừng / 一時停止 / 일시정지 / 暫停) |
+| fr | 15 opisów funkcji mięśni („Permet de …” → „Lève/Ramène/Garde …”) | A11N-02 (`tests/audit-k1-bl-mer.test.tsx`): 3. osoba bez podmiotu czyta się jak tryb rozkazujący „tu”, a rejestr fr to „vous” |
+| pt | 9 wskazówek z kettlebellem (rodzaj) | decyzja recenzji 01.11.2026: pt-PT „a kettlebell”, pt-BR męski (`tests/lokalizacja-niskie-2026-11-01.test.ts`) |
+| hu | `Asekuracja` (treść krytyczna) | decyzja recenzji 01.11.2026: „Biztosítás” zostaje; zmiana treści krytycznej tylko jej ścieżką (docs/16) |
+| zh-Hant | `Zmniejsz/Zwiększ powtórzenia o 1` | decyzja recenzji 01.11.2026: etykiety w trybie rozkazującym |
+| sk | `skull.depth`, `skull.depthFree` | decyzja recenzji 01.11.2026: oba zdania spójne (liczba pojedyncza) |
+| ru | `gcalf.set` | decyzja recenzji 01.11.2026 |
+| ko, ro, it | `Jesteśmy z Ciebie dumni!`, `Bujanie się i wymachy nogami.`, `+ {n} {w}` | decyzje recenzji 31.10.2026 (`tests/lokalizacja-srednie-2026-10-31.test.ts`) |
+| ro | 3 zdania z „do upadku” | słownik terminów ro „până la epuizare” (pewność niska) — kandydat do przeglądu słownika („eșec muscular”) |
+| ko | `{n} mi`, `{n} yd` (spacja) | decyzja: „{n}mi/{n}yd” na liście LATIN_OK (`tests/matrix-i18n.test.tsx`) |
+| pt, pt-BR | `+ {n} {w}` | tekst byłby równy polskiemu kluczowi (strażnik `tests/i18n-wave4.test.ts`) |
 
 ## Kandydaci do przeglądu słownika terminów (nie merytoryka — decyzja koordynatora albo tłumacza)
 
 - `faza_ruchu` (Podciąganie): znaczenie w słowniku mówi „NIE nazwa ćwiczenia”, a zalecane fr „Traction”, it „Trazione”, da „Optræk”, bg „Набиране” to nazwy ćwiczenia; hu „Felhúzás” to też nazwa martwego ciągu. Model proponuje: fr „Montée”, it „Salita”, da „Træk op”, bg „Изтегляне нагоре”, hu „Felhúzódás”.
 - `faza_pauza`: vi, ja, ko (pewność niska, uwagi w słowniku same wskazują problem „przycisku pauzy”) i zh-Hant. Propozycje: vi „Giữ”, ja „止める”, ko „멈춤”, zh-Hant „停頓”.
+- `do upadku` ro: „până la epuizare” (pewność niska) — model wskazuje „eșec muscular” jako termin dla upadku mięśniowego, a „epuizare” = wyczerpanie (w zdaniu „zmęczenie, ale nie wyczerpanie” oba słowa się zlewają).
 - Jednostki (pewność niska, pytanie otwarte od 28.10): bg „мили”/„ярд”, sr „миља”/„јарда” — model wskazuje błędną odmianę przy liczbach; uk „ми” czyta się jak zaimek „my” (propozycja „мил.”); el „κιλά” to liczba mnoga przy 1.
 
 ## Otwarte pytania merytoryczne (treść źródła pl/en — bez zmian w tej gałęzi)
