@@ -214,7 +214,8 @@ export function raportJezyka(kod, zdaniaJ, odczyt, meta) {
     uwagi.push({ klucz: z.klucz, rodzaj: z.rodzaj, pl: z.pl, tlumaczenie: z.tlum, poprawka: w.poprawka, powod: w.powod, waga: w.waga });
   }
   const porz = { krytyczna: 0, 'średnia': 1, niska: 2 }; uwagi.sort((a, b) => porz[a.waga] - porz[b.waga]);
-  return { jezyk: kod, ...meta, zdan: zdaniaJ.length, ok, uwagi, brak_odpowiedzi: p.brak.map((id) => zdaniaJ.find((z) => z.id === id)?.klucz), blad: p.blad, kontrola_lokalna: lokalne.map(({ klucz, problem, waga }) => ({ klucz, problem, waga })) };
+  const u = odczyt.uzycie; const uzycie = u ? { we: u.input_tokens ?? 0, wy: u.output_tokens ?? 0 } : null;
+  return { jezyk: kod, ...meta, zdan: zdaniaJ.length, ok, uzycie, uwagi, brak_odpowiedzi: p.brak.map((id) => zdaniaJ.find((z) => z.id === id)?.klucz), blad: p.blad, kontrola_lokalna: lokalne.map(({ klucz, problem, waga }) => ({ klucz, problem, waga })) };
 }
 
 const licz = (r, w) => r.uwagi.filter((u) => u.waga === w).length;
@@ -223,6 +224,8 @@ export function podsumowanieMd(raporty, meta) {
     'Raport informacyjny — słowniki nie zostały zmienione. Poprawki nanosi człowiek po przejrzeniu (propozycje modelu bywają błędne).', '',
     '| język | zdań | ok | krytyczne | średnie | niskie | bez odpowiedzi | kontrola lokalna | błąd |', '|---|---|---|---|---|---|---|---|---|'];
   for (const r of raporty) L.push(`| ${r.jezyk} | ${r.zdan} | ${r.ok} | ${licz(r, 'krytyczna')} | ${licz(r, 'średnia')} | ${licz(r, 'niska')} | ${r.brak_odpowiedzi.length} | ${r.kontrola_lokalna.length} | ${r.blad ?? ''} |`);
+  const zu = kosztRzeczywisty(raporty, meta.model);
+  if (zu) L.push('', `Zużycie z wyników batcha (Message Batches −${RABAT_BATCH * 100}%): wejście ${zu.we}, wyjście ${zu.wy} tokenów (języków z zużyciem: ${zu.jezykow}/${raporty.length}); **koszt rzeczywisty ≈ ${zu.koszt_usd.toFixed(2)} USD**.`);
   const kryt = raporty.flatMap((r) => r.uwagi.filter((u) => u.waga === 'krytyczna').map((u) => ({ jezyk: r.jezyk, ...u })));
   L.push('', `## Uwagi krytyczne (${kryt.length})`, '');
   const ob = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 200);
@@ -230,6 +233,14 @@ export function podsumowanieMd(raporty, meta) {
   const lok = raporty.flatMap((r) => r.kontrola_lokalna.map((k) => ({ jezyk: r.jezyk, ...k })));
   if (lok.length) { L.push('', `## Kontrola lokalna (bez API) (${lok.length})`, ''); for (const k of lok) L.push(`- **${k.jezyk}** „${ob(k.klucz)}”: ${k.problem}`); }
   return L.join('\n') + '\n';
+}
+
+/** Koszt rzeczywisty z pola `uzycie` raportów (tokeny z wyników batcha, także odpowiedzi ucięte); null, gdy żaden raport nie ma zużycia. */
+export function kosztRzeczywisty(raporty, model) {
+  const z = raporty.filter((r) => r.uzycie);
+  if (!z.length) return null;
+  const we = z.reduce((s, r) => s + r.uzycie.we, 0); const wy = z.reduce((s, r) => s + r.uzycie.wy, 0);
+  return { jezykow: z.length, we, wy, koszt_usd: kosztUsd(we, wy, model) };
 }
 
 /* ---------- szacunek kosztu ---------- */
@@ -346,7 +357,8 @@ export async function main(argv, env, { fetchFn = fetch, log = console.log, root
   const raporty = kody.map((k) => raportJezyka(k, mapa[k], odczyty[k] ?? { blad: 'brak wyniku w batchu', tekst: null }, meta));
   for (const r of raporty) writeFileSync(join(o.wyjscie, `${r.jezyk}.json`), JSON.stringify(r, null, 1) + '\n');
   writeFileSync(join(o.wyjscie, 'podsumowanie.md'), podsumowanieMd(raporty, meta));
-  log(`raport: ${o.wyjscie}/ (${raporty.length} języków, krytyczne uwagi: ${raporty.reduce((s, r) => s + licz(r, 'krytyczna'), 0)})`);
+  const zu = kosztRzeczywisty(raporty, o.model);
+  log(`raport: ${o.wyjscie}/ (${raporty.length} języków, krytyczne uwagi: ${raporty.reduce((s, r) => s + licz(r, 'krytyczna'), 0)})${zu ? `; koszt rzeczywisty ≈ ${zu.koszt_usd.toFixed(2)} USD (wejście ${zu.we}, wyjście ${zu.wy} tokenów)` : ''}`);
   return raporty.some((r) => r.blad) ? 1 : 0;
 }
 

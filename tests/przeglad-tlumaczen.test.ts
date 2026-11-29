@@ -171,6 +171,19 @@ describe('przegląd tłumaczeń API: odpowiedź batcha (atrapa)', () => {
     expect(r.kontrola_lokalna.map((k: any) => k.problem)).toEqual(['brak tłumaczenia']);
     expect(JSON.stringify(r)).not.toMatch(/sekret|x-api-key|headers/i);
   });
+  test('zużycie i koszt rzeczywisty (29.11.2026, sesja CB: koszt rzeczywisty do raportu): raport języka zapisuje tokeny z usage, także odpowiedzi uciętej; podsumowanie i kosztRzeczywisty liczą cenę Batch', () => {
+    const r = run(`const z = m.zbierzZdania(${R}, ${S}); const j = m.zdaniaJezyka(${R}, 'fr', z);
+      const ok = m.odczytajLinie(JSON.stringify({ custom_id: 'tl-fr', result: { type: 'succeeded', message: { stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }], usage: { input_tokens: 1000000, output_tokens: 100000 } } } }));
+      const uc = m.odczytajLinie(JSON.stringify({ custom_id: 'tl-pt', result: { type: 'succeeded', message: { stop_reason: 'max_tokens', content: [{ type: 'text', text: '{' }], usage: { input_tokens: 1000000, output_tokens: 64000 } } } }));
+      const rf = m.raportJezyka('fr', j, ok, { model: 'claude-opus-5-5' }); const rp = m.raportJezyka('pt', m.zdaniaJezyka(${R}, 'pt', z), uc, { model: 'claude-opus-5-5' });
+      const rb = m.raportJezyka('pt-BR', m.zdaniaJezyka(${R}, 'pt-BR', z), { blad: 'brak wyniku w batchu', tekst: null }, { model: 'claude-opus-5-5' });
+      console.log(JSON.stringify({ rf: rf.uzycie, rp: rp.uzycie, rb: rb.uzycie, k: m.kosztRzeczywisty([rf, rp, rb], 'claude-opus-5-5'), brak: m.kosztRzeczywisty([rb], 'claude-opus-5-5'),
+        md: m.podsumowanieMd([rf, rp, rb], { model: 'claude-opus-5-5', effort: 'medium', batch_id: 'b1' }) }))`);
+    expect(r.rf).toEqual({ we: 1000000, wy: 100000 }); expect(r.rp).toEqual({ we: 1000000, wy: 64000 }); expect(r.rb).toBeNull();
+    /* Opus 4/20 USD za mln, Batch −50%: (2 mln × 4 + 0,164 mln × 20) / 2 = 5,64 USD */
+    expect(r.k).toEqual({ jezykow: 2, we: 2000000, wy: 164000, koszt_usd: 5.64 }); expect(r.brak).toBeNull();
+    expect(r.md).toMatch(/koszt rzeczywisty ≈ 5\.64 USD/); expect(r.md).toMatch(/języków z zużyciem: 2\/3/);
+  });
   test('podsumowanie.md: tabela języków, lista uwag krytycznych, informacja że słowniki nie zostały zmienione', () => {
     const md = run(`const r = { jezyk: 'fr', zdan: 3, ok: 1, uwagi: [{ klucz: 'k', rodzaj: 'krytyczne', pl: 'a|b', tlumaczenie: 't', poprawka: 'p', powod: 'x', waga: 'krytyczna' }, { klucz: 'k2', rodzaj: 'nowe', pl: 'a', tlumaczenie: 't', poprawka: 'p', powod: 'x', waga: 'niska' }], brak_odpowiedzi: [], blad: null, kontrola_lokalna: [] };
       console.log(JSON.stringify(m.podsumowanieMd([r], { model: 'claude-opus-5-5', effort: 'medium', batch_id: 'b1' })))`);
