@@ -184,10 +184,10 @@ describe('przegląd tłumaczeń API: odpowiedź batcha (atrapa)', () => {
     expect(r.k).toEqual({ jezykow: 2, we: 2000000, wy: 164000, koszt_usd: 5.64 }); expect(r.brak).toBeNull();
     expect(r.md).toMatch(/koszt rzeczywisty ≈ 5\.64 USD/); expect(r.md).toMatch(/języków z zużyciem: 2\/3/);
   });
-  test('twarda górna granica kosztu (KO-169, 29.11.2026: „do ok. 28 USD”): max_tokens tak, by wejście + n × max_tokens ≤ granica; sufit MAX_TOKENS; brak miejsca → 0', () => {
-    const r = run(`console.log(JSON.stringify({ g: m.GORNA_GRANICA_USD, mt: m.maxTokensDlaGranicy(5001993, 34, 'claude-opus-5-5', 28), maly: m.maxTokensDlaGranicy(100000, 2, 'claude-opus-5-5', 28),
+  test('twarda górna granica kosztu (KO-169, 29.11.2026: „do ok. 28 USD”; KO-176: tylko jawnie): max_tokens tak, by wejście + n × max_tokens ≤ granica; sufit MAX_TOKENS; brak miejsca → 0; domyślnie bez granicy', () => {
+    const r = run(`console.log(JSON.stringify({ g: m.GORNA_GRANICA_USD ?? null, mt: m.maxTokensDlaGranicy(5001993, 34, 'claude-opus-5-5', 28), maly: m.maxTokensDlaGranicy(100000, 2, 'claude-opus-5-5', 28),
       zero: m.maxTokensDlaGranicy(20000000, 34, 'claude-opus-5-5', 28), dom: m.parsujArgumenty([]).gornaGranica, arg: m.parsujArgumenty(['--gorna-granica', '12']).gornaGranica }))`);
-    expect(r.g).toBe(28); expect(r.dom).toBe(28); expect(r.arg).toBe(12);
+    expect(r.g).toBeNull(); expect(r.dom).toBeNull(); expect(r.arg).toBe(12);
     /* liczby z przebiegu 46245426300: wejście 5 001 993 × zapas 1,02 → 10,204 USD; (28 − 10,204) / 34 / (20 USD/mln × 0,5) = 52 340 (zaokr. w dół) */
     expect(r.mt).toBe(52340); expect(r.maly).toBe(64000); expect(r.zero).toBe(0);
     const g = run(`console.log(JSON.stringify(m.gornaGranicaUsd(5001993, 34, 52340, 'claude-opus-5-5')))`);
@@ -260,6 +260,18 @@ describe('przegląd tłumaczeń API: przebieg batcha z atrapą fetch', () => {
     expect(a.logi.join('\n')).toMatch(/górna granica kosztu \(wejście \+ 1 × max_tokens 19796\): 0\.20 USD/);
     const b = uruchom(wynik, `'--limit', '1', '--gorna-granica', '0.1'`).r;
     expect(b.kodW).toBe(3); expect(b.wywolania.some((w: any) => w.url.endsWith('/messages/batches'))).toBe(false);
+  });
+  test('domyślnie bez górnej granicy (KO-176, 29.11.2026): batch z max_tokens = MAX_TOKENS, bez logu granicy; bramka 50 USD i --zgoda-koszt jak dotąd', () => {
+    const wynik = `[jsonl('en', '{}')].join('\\n')`;
+    const a = uruchom(wynik, `'--limit', '1'`).r;
+    const batch = a.wywolania.find((w: any) => w.url.endsWith('/messages/batches'));
+    expect(batch.cialo.requests[0].params.max_tokens).toBe(64000);
+    expect(a.logi.join('\n')).not.toMatch(/górna granica kosztu/);
+    /* bardzo niski limit bez zgody → STOP przed batchem; ze zgodą → batch wysłany (granica nie blokuje, bo jej nie ma) */
+    const b = uruchom(wynik, `'--limit', '1', '--max-koszt', '0.0001'`).r;
+    expect(b.kodW).toBe(3); expect(b.wywolania.some((w: any) => w.url.endsWith('/messages/batches'))).toBe(false);
+    const c = uruchom(wynik, `'--limit', '1', '--max-koszt', '0.0001', '--zgoda-koszt'`).r;
+    expect(c.wywolania.find((w: any) => w.url.endsWith('/messages/batches')).cialo.requests[0].params.max_tokens).toBe(64000);
   });
   test('pełny przebieg (1 język, szybki zegar): tworzy batch z jednym żądaniem, odbiera wyniki, zapisuje <język>.json i podsumowanie.md, nie zmienia słowników', () => {
     const wynik = `[jsonl('en', JSON.stringify(Object.fromEntries(Array.from({ length: 400 }, (_, i) => [String(i + 1), i === 0 ? { poprawka: 'Z', powod: 'test', waga: 'krytyczna' } : 'ok'])))) ].join('\\n')`;

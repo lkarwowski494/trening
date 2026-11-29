@@ -27,9 +27,9 @@ export const EFFORTY = ['low', 'medium', 'high', 'xhigh', 'max'];
 /** Powyżej tego szacunku (USD) przebieg zatrzymuje się, chyba że podano --zgoda-koszt (decyzja właściciela 20.10.2026: 50 USD na przebieg). */
 export const LIMIT_KOSZTU_USD = 50;
 export const MAX_TOKENS = 64000;
-/** Twarda górna granica kosztu przebiegu (USD): wejście (count_tokens) + każde żądanie w pełnym max_tokens po cenie Batch. Zgoda właściciela 29.11.2026 (KO-169): przegląd „do ok. 28 USD”.
- *  max_tokens żądań jest obniżany tak, żeby ta granica nie mogła zostać przekroczona; poniżej MIN_MAX_TOKENS — STOP (odpowiedzi byłyby ucinane). */
-export const GORNA_GRANICA_USD = 28;
+/** Twarda górna granica kosztu przebiegu (USD) — TYLKO jawnie, `--gorna-granica <USD>` (domyślnie brak: zachowanie jak dotąd, limit LIMIT_KOSZTU_USD i --zgoda-koszt).
+ *  Z granicą: wejście (count_tokens) × ZAPAS_WEJSCIA + każde żądanie w pełnym max_tokens po cenie Batch ≤ granica; max_tokens jest obniżany, poniżej MIN_MAX_TOKENS — STOP.
+ *  Użyta 29.11.2026 (sesja CB, zgoda właściciela KO-169 „do ok. 28 USD”; koordynator KO-176: nie domyślnie). */
 export const MIN_MAX_TOKENS = 16000;
 /** Zapas na wejście: count_tokens jest według dokumentacji API szacunkiem, rozliczenie może się nieco różnić. */
 export const ZAPAS_WEJSCIA = 1.02;
@@ -306,7 +306,7 @@ export async function czekajNaBatch(api, id, { czekajMin, interwalS, log, spij =
 
 /* ---------- uruchomienie ---------- */
 export function parsujArgumenty(argv) {
-  const o = { gornaGranica: GORNA_GRANICA_USD, model: DOMYSLNY_MODEL, effort: DOMYSLNY_EFFORT, szacuj: false, limit: null, wyjscie: 'raport-tlumaczen', od: OD_DOMYSLNIE, zgodaKoszt: false, maxKoszt: LIMIT_KOSZTU_USD, wznow: null, czekajMin: CZEKAJ_MIN_DOMYSLNIE };
+  const o = { gornaGranica: null, model: DOMYSLNY_MODEL, effort: DOMYSLNY_EFFORT, szacuj: false, limit: null, wyjscie: 'raport-tlumaczen', od: OD_DOMYSLNIE, zgodaKoszt: false, maxKoszt: LIMIT_KOSZTU_USD, wznow: null, czekajMin: CZEKAJ_MIN_DOMYSLNIE };
   const wart = (i, n) => { if (i + 1 >= argv.length) throw new Error(`brak wartości dla ${n}`); return argv[i + 1]; };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -355,12 +355,12 @@ export async function main(argv, env, { fetchFn = fetch, log = console.log, root
     const s = szacunek(wiersze, o.model);
     const zrodlo = api ? 'count_tokens (wejście), wyjście z założeń' : 'przybliżenie (bez klucza), wyjście z założeń';
     log(`szacunek (${zrodlo}, Batch −${RABAT_BATCH * 100}%): wejście ${s.tokeny_we}, wyjście ${s.tokeny_wy} tokenów; ${Object.entries(s.koszt_wg_modelu).map(([m, c]) => `${m} ≈ ${c.toFixed(2)} USD`).join(', ')}`);
-    const maxTok = maxTokensDlaGranicy(s.tokeny_we, kody.length, o.model, o.gornaGranica);
-    const granica = gornaGranicaUsd(s.tokeny_we, kody.length, maxTok, o.model);
+    const maxTok = o.gornaGranica == null ? MAX_TOKENS : maxTokensDlaGranicy(s.tokeny_we, kody.length, o.model, o.gornaGranica);
+    const granica = o.gornaGranica == null ? null : gornaGranicaUsd(s.tokeny_we, kody.length, maxTok, o.model);
     for (const z of zadania) z.params.max_tokens = maxTok;
-    log(`górna granica kosztu (wejście + ${kody.length} × max_tokens ${maxTok}): ${granica.toFixed(2)} USD (limit ${o.gornaGranica} USD)`);
+    if (granica != null) log(`górna granica kosztu (wejście + ${kody.length} × max_tokens ${maxTok}): ${granica.toFixed(2)} USD (limit ${o.gornaGranica} USD)`);
     writeFileSync(join(o.wyjscie, 'szacunek.json'), JSON.stringify({ zrodlo, model: o.model, effort: o.effort, zalozenia_wyjscia: SZACUNEK_WYJSCIA, ...s, max_tokens: maxTok, gorna_granica_usd: granica, limit_gorny_usd: o.gornaGranica, wiersze }, null, 1) + '\n');
-    if (maxTok < MIN_MAX_TOKENS) { log(`STOP: przy limicie ${o.gornaGranica} USD na odpowiedź zostaje ${maxTok} tokenów (< ${MIN_MAX_TOKENS}) — odpowiedzi byłyby ucinane; zawęź zakres (--limit) albo podnieś limit (--gorna-granica) za zgodą właściciela`); return 3; }
+    if (o.gornaGranica != null && maxTok < MIN_MAX_TOKENS) { log(`STOP: przy limicie ${o.gornaGranica} USD na odpowiedź zostaje ${maxTok} tokenów (< ${MIN_MAX_TOKENS}) — odpowiedzi byłyby ucinane; zawęź zakres (--limit) albo podnieś limit (--gorna-granica) za zgodą właściciela`); return 3; }
     if (s.koszt_usd > o.maxKoszt && !o.zgodaKoszt) { log(`STOP: szacowany koszt ${s.koszt_usd.toFixed(2)} USD przekracza limit ${o.maxKoszt} USD; uruchom ponownie z zgodą na koszt (--zgoda-koszt)`); return 3; }
     if (o.szacuj) return 0;
   }

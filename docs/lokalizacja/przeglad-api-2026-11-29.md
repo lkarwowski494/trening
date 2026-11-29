@@ -18,7 +18,7 @@ Plan strony: repo techniqueatlas, `docs/56-plan-jezykow.md` (pkt b, krok 4, F5).
 | [46245426300](https://github.com/lkarwowski494/trening/actions/runs/46245426300) | `tylko_szacuj` z kluczem (count_tokens, bezpłatny) | wejście 5 001 993 tokenów; wyjście z założeń 1 254 226; Opus ≈ 22,55 USD |
 | [46251135884](https://github.com/lkarwowski494/trening/actions/runs/46251135884) | przebieg płatny, `claude-opus-5-5`, effort medium, batch `msgbatch_015SxMgiytsJjeNsTCfuFE5u`, ref `claude/przeglad-wskazowek-33` (e138e730) | 34/34 języki bez błędu i bez ucięcia; **koszt rzeczywisty ≈ 14,34 USD** (wejście 5 001 993, wyjście 433 486 tokenów, cena Batch −50%) |
 
-Górna granica przebiegu płatnego (warunek koordynatora): skrypt ustawił `max_tokens` = 52 340 na język, tak że wejście × 1,02 + 34 × max_tokens po cenie Batch Opus = 28,00 USD (27,80 USD bez zapasu na wejście). Zmiany skryptu w tej gałęzi: zapis zużycia i kosztu rzeczywistego (fca25f77) oraz twarda górna granica `GORNA_GRANICA_USD` (8ea9bc98, 2ce3880f), testy w `tests/przeglad-tlumaczen.test.ts`. Workflow bez zmian.
+Górna granica przebiegu płatnego (warunek koordynatora): skrypt ustawił `max_tokens` = 52 340 na język, tak że wejście × 1,02 + 34 × max_tokens po cenie Batch Opus = 28,00 USD (27,80 USD bez zapasu na wejście). Zmiany skryptu w tej gałęzi: zapis zużycia i kosztu rzeczywistego (fca25f77) oraz twarda górna granica kosztu (8ea9bc98, 2ce3880f), testy w `tests/przeglad-tlumaczen.test.ts`. W przebiegu 46251135884 granica 28 USD działała jako wartość domyślna; po recenzji (koordynator, KO-176, 29.11.2026) granica włącza się już tylko jawnie (`--gorna-granica <USD>`). Plik workflowu bez zmian, a jego zachowanie domyślne jest takie jak przed tą gałęzią: `max_tokens` 64 000, limit 50 USD na przebieg i `zgoda_koszt` działają jak dotąd; nowe jest tylko zapisywanie zużycia i kosztu rzeczywistego w raporcie.
 
 Trwała kopia artefaktu CI (artefakt wygasa po 7 dniach): `docs/lokalizacja/raport-api-2026-11-29/` — `podsumowanie.md` (tabela), `<język>.json` (uwagi modelu), `szacunek.json`.
 
@@ -27,9 +27,9 @@ Trwała kopia artefaktu CI (artefakt wygasa po 7 dniach): `docs/lokalizacja/rapo
 | waga | uwag | nałożone | odrzucone |
 |---|---|---|---|
 | krytyczne | 0 | 0 | 0 |
-| średnie | 170 | 120 | 50 |
-| niskie | 148 | 139 | 9 |
-| razem | 318 | 259 | 59 |
+| średnie | 170 | 119 | 51 |
+| niskie | 148 | 137 | 11 |
+| razem | 318 | 256 | 62 |
 
 Rodzaje uwag: 172 we wskazówkach techniki, 143 w tekstach UI, 3 w treści krytycznej: tr „raf” → „squat sehpası (rack)” w dwóch zdaniach o asekuracji („raf” to półka) — nałożone; hu „Asekuracja” → „Biztosítás és biztonság” — odrzucone (decyzja recenzji 01.11.2026, niżej). Kontrola lokalna (zmienne `{…}`, braki tłumaczeń): 0.
 
@@ -39,7 +39,7 @@ Słownik terminów (`docs/lokalizacja/slownik-terminow.json`, strażnik `tests/s
 
 Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie nakładka regionalna nie ma własnego tekstu (np. es `wb.mis.shallow`); es-419 dostał własną wersję „Sentadilla muy poco profunda.” w nakładce, a wpisy nakładki es-419 równe nowemu tekstowi es („Bokiem”, „Koci grzbiet”) usunięto (nakładka zawiera tylko różnice). fr `plyo.pushoff.setup` nałożono z niełamliwą spacją przed „:” (A11N-03). Plik skrótów przekładu (`docs/lokalizacja/skroty-przekladu.json`) i el `whatsNew` w `store/app-store-metadata.json` przegenerowane.
 
-## Odrzucone uwagi (59)
+## Odrzucone uwagi (62)
 
 | język | klucz | powód |
 |---|---|---|
@@ -48,7 +48,7 @@ Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie n
 | bg, uk | `imperialny (lb, mi, yd)` | spójnie z odrzuceniem symboli jednostek |
 | el | `{n} kg` | słownik terminów, `jednostka_masy_kg` el „κιλά” (decyzja 10a) |
 | uk | `{n} mi` | słownik terminów „ми” (decyzja 10a) |
-| fr, hu, bg, it, da | `Podciąganie` (faza) | słownik terminów `faza_ruchu` (Traction / Felhúzás / Набиране / Trazione / Optræk) |
+| fr, hu, bg, it, da, hr, ms, tr | `Podciąganie` (faza) | słownik terminów `faza_ruchu` (Traction / Felhúzás / Набиране / Trazione / Optræk / Povlačenje / Menarik / Çekme); hr, ms, tr cofnięte po recenzji 29.11.2026 (dopisek kierunku „prema gore / ke atas / Yukarı” omijał strażnik słownika, bo termin zostawał w tekście) |
 | vi, ja, ko, zh-Hant | `Pauza` (faza) | słownik terminów `faza_pauza` (Tạm dừng / 一時停止 / 일시정지 / 暫停) |
 | fr | 15 opisów funkcji mięśni („Permet de …” → „Lève/Ramène/Garde …”) | A11N-02 (`tests/audit-k1-bl-mer.test.tsx`): 3. osoba bez podmiotu czyta się jak tryb rozkazujący „tu”, a rejestr fr to „vous” |
 | pt | 9 wskazówek z kettlebellem (rodzaj) | decyzja recenzji 01.11.2026: pt-PT „a kettlebell”, pt-BR męski (`tests/lokalizacja-niskie-2026-11-01.test.ts`) |
@@ -61,9 +61,13 @@ Wariant regionalny: poprawki es i pt zmieniają też es-419 i pt-BR tam, gdzie n
 | ko | `{n} mi`, `{n} yd` (spacja) | decyzja: „{n}mi/{n}yd” na liście LATIN_OK (`tests/matrix-i18n.test.tsx`) |
 | pt, pt-BR | `+ {n} {w}` | tekst byłby równy polskiemu kluczowi (strażnik `tests/i18n-wave4.test.ts`) |
 
+## Poprawka po recenzji (29.11.2026, KO-176)
+
+- sl `olympic.splitCatch`: „pri običajnem potegu” → „pri običajnem potegu na prsi” — samo „poteg” to po słoweńsku rwanie, a pl mówi „zarzut” (en „clean”); spójnie z `cdl.setup`. Uwaga modelu proponowała „potegu”, poprawka recenzenta je doprecyzowała. Test: `tests/lokalizacja-przeglad-2026-11-29.test.ts`.
+
 ## Kandydaci do przeglądu słownika terminów (nie merytoryka — decyzja koordynatora albo tłumacza)
 
-- `faza_ruchu` (Podciąganie): znaczenie w słowniku mówi „NIE nazwa ćwiczenia”, a zalecane fr „Traction”, it „Trazione”, da „Optræk”, bg „Набиране” to nazwy ćwiczenia; hu „Felhúzás” to też nazwa martwego ciągu. Model proponuje: fr „Montée”, it „Salita”, da „Træk op”, bg „Изтегляне нагоре”, hu „Felhúzódás”.
+- `faza_ruchu` (Podciąganie): znaczenie w słowniku mówi „NIE nazwa ćwiczenia”, a zalecane fr „Traction”, it „Trazione”, da „Optræk”, bg „Набиране” to nazwy ćwiczenia; hu „Felhúzás” to też nazwa martwego ciągu; w hr, ms, tr ten sam termin ma faza „Przyciąganie” (i w ms „Ściąganie” przed poprawką), więc fazy są nierozróżnialne. Model proponuje: fr „Montée”, it „Salita”, da „Træk op”, bg „Изтегляне нагоре”, hu „Felhúzódás”, hr „Povlačenje prema gore”, ms „Menarik ke atas”, tr „Yukarı çekme”.
 - `faza_pauza`: vi, ja, ko (pewność niska, uwagi w słowniku same wskazują problem „przycisku pauzy”) i zh-Hant. Propozycje: vi „Giữ”, ja „止める”, ko „멈춤”, zh-Hant „停頓”.
 - `do upadku` ro: „până la epuizare” (pewność niska) — model wskazuje „eșec muscular” jako termin dla upadku mięśniowego, a „epuizare” = wyczerpanie (w zdaniu „zmęczenie, ale nie wyczerpanie” oba słowa się zlewają).
 - Jednostki (pewność niska, pytanie otwarte od 28.10): bg „мили”/„ярд”, sr „миља”/„јарда” — model wskazuje błędną odmianę przy liczbach; uk „ми” czyta się jak zaimek „my” (propozycja „мил.”); el „κιλά” to liczba mnoga przy 1.
