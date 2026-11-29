@@ -1,0 +1,71 @@
+{
+ "jezyk": "nl",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1096,
+ "uzycie": {
+  "we": 147878,
+  "wy": 11934
+ },
+ "uwagi": [
+  {
+   "klucz": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "rodzaj": "nowe",
+   "pl": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "tlumaczenie": "Fellere kleur: hoofdspiergroep, zachtere: hulpspiergroep.",
+   "poprawka": "Fellere kleur: primair lichaamsdeel, zachtere: ondersteunend.",
+   "powod": "Niespójna terminologia: „partia” to gdzie indziej „lichaamsdeel” (z „primair/ondersteunend”), a tu „spiergroep”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Cardio: przy {k}–{m} dniach możesz zamienić dni powyżej {j} na sesje umiarkowanego cardio („Dni cardio w planie”, domyślnie wyłączone). Więcej ćwiczeń wzmacniających nie musi dawać więcej korzyści dla zdrowia, a ruch aerobowy warto rozłożyć na kilka dni. Długość sesji cardio = czas sesji.",
+   "rodzaj": "nowe",
+   "pl": "Cardio: przy {k}–{m} dniach możesz zamienić dni powyżej {j} na sesje umiarkowanego cardio („Dni cardio w planie”, domyślnie wyłączone). Więcej ćwiczeń wzmacniających nie musi dawać więcej korzyści dla zdrowia, a ruch aerobowy warto rozłożyć na kilka dni. Długość sesji cardio = czas sesji.",
+   "tlumaczenie": "Cardio: bij {k}–{m} dagen kun je de dagen boven {j} omzetten in sessies matige cardio („Dagen met cardio in het plan”, standaard uit). Meer krachttraining geeft niet per se meer gezondheidswinst, en aerobe beweging spreid je het best over meerdere dagen. Duur van de cardiosessie = sessieduur.",
+   "poprawka": "Cardio: bij {k}–{m} dagen kun je de dagen boven {j} omzetten in sessies matige cardio (‘Dagen met cardio in het plan’, standaard uit). Meer krachttraining geeft niet per se meer gezondheidswinst, en aerobe beweging spreid je het best over meerdere dagen. Duur van de cardiosessie = sessieduur.",
+   "powod": "Cudzysłów „” niespójny z resztą tekstów UI, które używają ‘’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Kreska w „Ten tydzień” i w Postępach. Automatycznie: {n} serii. Ręcznie: własna liczba od {min} do {max}.",
+   "rodzaj": "nowe",
+   "pl": "Kreska w „Ten tydzień” i w Postępach. Automatycznie: {n} serii. Ręcznie: własna liczba od {min} do {max}.",
+   "tlumaczenie": "De lijn in „Deze week” en in Voortgang. Automatisch: {n} sets. Handmatig: je eigen getal van {min} tot {max}.",
+   "poprawka": "De lijn in ‘Deze week’ en in Voortgang. Automatisch: {n} sets. Handmatig: je eigen getal van {min} tot {max}.",
+   "powod": "Cudzysłów „” niespójny z resztą tekstów UI, które używają ‘’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Przejrzyj podgląd i „Zasady planu” — wynik zapisuje się dopiero po zatwierdzeniu.",
+   "rodzaj": "nowe",
+   "pl": "Przejrzyj podgląd i „Zasady planu” — wynik zapisuje się dopiero po zatwierdzeniu.",
+   "tlumaczenie": "Bekijk het voorbeeld en „Planregels” — er wordt pas opgeslagen als je bevestigt.",
+   "poprawka": "Bekijk het voorbeeld en ‘Planregels’ — er wordt pas opgeslagen als je bevestigt.",
+   "powod": "Cudzysłów „” niespójny z resztą tekstów UI, które używają ‘’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "RIR wpisujesz w zakresie 0–{max}; więcej niż {max} powtórzeń w zapasie zapisze się jako „lekko” (RPE {light}), bo poniżej RPE {min} skala opisuje wysiłek słowami, a nie powtórzeniami w zapasie.",
+   "rodzaj": "nowe",
+   "pl": "RIR wpisujesz w zakresie 0–{max}; więcej niż {max} powtórzeń w zapasie zapisze się jako „lekko” (RPE {light}), bo poniżej RPE {min} skala opisuje wysiłek słowami, a nie powtórzeniami w zapasie.",
+   "tlumaczenie": "RIR vul je in van 0 tot {max}; meer dan {max} herhalingen in reserve wordt opgeslagen als „licht” (RPE {light}), omdat de schaal onder RPE {min} de inspanning met woorden beschrijft, niet met herhalingen in reserve.",
+   "poprawka": "RIR vul je in van 0 tot {max}; meer dan {max} herhalingen in reserve wordt opgeslagen als ‘licht’ (RPE {light}), omdat de schaal onder RPE {min} de inspanning met woorden beschrijft, niet met herhalingen in reserve.",
+   "powod": "Cudzysłów „” niespójny z resztą tekstów UI, które używają ‘’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "rodzaj": "nowe",
+   "pl": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "tlumaczenie": "Deze maand train je hard en gebruik je alle gratis trainingsdagen ({n}). Goed bezig!",
+   "poprawka": "Deze maand heb je hard getraind en al je gratis trainingsdagen ({n}) gebruikt. Goed bezig!",
+   "powod": "Czas teraźniejszy „gebruik je” sugeruje, że dni są dopiero wykorzystywane; komunikat dotyczy dni już wykorzystanych.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

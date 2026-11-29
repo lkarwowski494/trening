@@ -1,0 +1,116 @@
+{
+ "jezyk": "tr",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1091,
+ "uzycie": {
+  "we": 152970,
+  "wy": 15667
+ },
+ "uwagi": [
+  {
+   "klucz": "Ćwiczenie ze sztangą na tułowiu lub nad głową i twarzą: zalecana asekuracja — stojaki z ramionami asekuracyjnymi oraz osoba asekurująca.",
+   "rodzaj": "krytyczne",
+   "pl": "Ćwiczenie ze sztangą na tułowiu lub nad głową i twarzą: zalecana asekuracja — stojaki z ramionami asekuracyjnymi oraz osoba asekurująca.",
+   "tlumaczenie": "Halterin gövde üzerinde ya da baş ve yüz üzerinde olduğu egzersiz: güvenlik önlemi önerilir — güvenlik kollu bir raf ve yardımcı bir kişi.",
+   "poprawka": "Halterin gövde üzerinde ya da baş ve yüz üzerinde olduğu egzersiz: güvenlik önlemi önerilir — güvenlik kollu bir squat sehpası (rack) ve yardımcı bir kişi.",
+   "powod": "„raf” oznacza półkę; na siłowni stojak to „squat sehpası/rack”. W zdaniu o bezpieczeństwie termin jest niejasny.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "bez asekuracji w stojakach",
+   "rodzaj": "krytyczne",
+   "pl": "bez asekuracji w stojakach",
+   "tlumaczenie": "rafta güvenlik kolu yok",
+   "poprawka": "squat sehpasında güvenlik kolu yok",
+   "powod": "„raf” (półka) nie oznacza stojaka na siłowni; terminologia niespójna z poprawką w zdaniu 3.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Çekme",
+   "poprawka": "Yukarı çekme",
+   "powod": "Faza „Podciąganie” (w górę) brzmi tak samo jak „Przyciąganie” i „Ściąganie” („Çekme”); utracono kierunek „w górę”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "rodzaj": "nowe",
+   "pl": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "tlumaczenie": "Bu ay sıkı antrenman yapıyor ve tüm ücretsiz antrenman günlerini ({n}) kullanıyorsunuz. Harika iş!",
+   "poprawka": "Bu ay sıkı antrenman yapıyor ve tüm ücretsiz antrenman günlerini ({n}) kullanıyorsunuz. Tebrikler!",
+   "powod": "„Harika iş!” to kalka z angielskiego; „Tebrikler!” brzmi naturalnie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "wyprost nadgarstka",
+   "rodzaj": "nowe",
+   "pl": "wyprost nadgarstka",
+   "tlumaczenie": "bileği geriye bükme",
+   "poprawka": "bileğin geriye bükülmesi",
+   "powod": "Forma niespójna z innymi etykietami stawów („kalça bükülmesi”, „diz bükülmesi”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zapowiedzi działają, gdy włączony jest „Dźwięk na koniec przerwy”. To samo ustawienie zmienisz w menu „⋯” na ekranie treningu.",
+   "rodzaj": "nowe",
+   "pl": "Zapowiedzi działają, gdy włączony jest „Dźwięk na koniec przerwy”. To samo ustawienie zmienisz w menu „⋯” na ekranie treningu.",
+   "tlumaczenie": "Sesli bildirimler “Dinlenme bitince ses” açıkken çalışır. Aynı ayarı antrenman ekranındaki “⋯” menüsünden de değiştirebilirsiniz.",
+   "poprawka": "Sesli duyurular “Dinlenme bitince ses” açıkken çalışır. Aynı ayarı antrenman ekranındaki “⋯” menüsünden de değiştirebilirsiniz.",
+   "powod": "„Zapowiedzi” przetłumaczono tu jako „Sesli bildirimler”, a w zdaniu 257 jako „Sesli duyurular” — terminologia niespójna.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "zgięcie nadgarstka",
+   "rodzaj": "nowe",
+   "pl": "zgięcie nadgarstka",
+   "tlumaczenie": "bilek bükme",
+   "poprawka": "bilek bükülmesi",
+   "powod": "Forma niespójna z innymi etykietami („dirsek bükülmesi”, „diz bükülmesi”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Kolunuzun arka kısmını preacher sehpasının pedine dayayın, koltuk altı kenara yakın.",
+   "poprawka": "Kolunuzun arka kısmını Scott sehpasının pedine dayayın, koltuk altı kenara yakın.",
+   "powod": "Modlitewnik w zdaniu 876 to „Scott sehpası”, tu „preacher sehpası” — terminologia niespójna.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pu.noSwing",
+   "rodzaj": "wskazowka",
+   "pl": "Bez bujania i wymachów nogami.",
+   "tlumaczenie": "Sallanma ve bacaklarla tekme yok.",
+   "poprawka": "Sallanma ve bacak savurma yok.",
+   "powod": "„bacaklarla tekme” brzmi nienaturalnie; „wymachy” w innych zdaniach to „savurma”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Çok hızlı rulo yapmak.",
+   "poprawka": "Foam roller'ı çok hızlı gezdirmek.",
+   "powod": "„rulo yapmak” brzmi nienaturalnie; w innych wskazówkach rolowanie to „gezdirmek”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Yavaşça, kısa hareketlerle rulo yapın.",
+   "poprawka": "Foam roller'ı yavaşça, kısa hareketlerle gezdirin.",
+   "powod": "„rulo yapın” brzmi nienaturalnie; w innych wskazówkach rolowanie to „gezdirmek”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

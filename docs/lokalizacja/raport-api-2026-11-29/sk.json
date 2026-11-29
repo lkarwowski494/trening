@@ -1,0 +1,107 @@
+{
+ "jezyk": "sk",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1092,
+ "uzycie": {
+  "we": 148331,
+  "wy": 15603
+ },
+ "uwagi": [
+  {
+   "klucz": "kbpp.mis.rebend",
+   "rodzaj": "wskazowka",
+   "pl": "Drugie ugięcie nóg pod ciężar — to już podrzut, nie push press.",
+   "tlumaczenie": "Druhé pokrčenie nôh pod váhu: to už je nadhod, nie push press.",
+   "poprawka": "Druhé pokrčenie nôh pod váhu: to už je výraz, nie push press.",
+   "powod": "Podrzut (jerk) to „výraz”, zgodnie ze zdaniem 793. „Nadhod” oznacza cały bój (rwanie/podrzut łącznie), co zmienia znaczenie i jest niespójne terminologicznie.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lp.mis.lock",
+   "rodzaj": "wskazowka",
+   "pl": "Blokowanie kolana w przeproście na górze.",
+   "tlumaczenie": "Zamykanie kolena do preprnutia hore.",
+   "poprawka": "Zamykanie kolena v prepnutí hore.",
+   "powod": "Błędne słowo „preprnutia” (literówka/nieistniejąca forma). Poprawnie „prepnutie” (przeprost).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "burpee.up",
+   "rodzaj": "wskazowka",
+   "pl": "Wskocz stopami z powrotem do dłoni i wyskocz w górę, prostując biodra i kolana.",
+   "tlumaczenie": "Skokom priťahni chodidlá späť k dlaniam a vyskoč hore s vystretými bedrami a kolenami.",
+   "poprawka": "Skokom pritiahni chodidlá späť k dlaniam a vyskoč hore, pričom vystrieš bedrá a kolená.",
+   "powod": "Błędna forma rozkazująca „priťahni” (poprawnie „pritiahni”). „S vystretými bedrami” sugeruje pozycję, a w źródle prostowanie jest częścią wyskoku.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "cdl.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ustaw się i chwyć sztangę jak do zarzutu; kolana wypchnięte na zewnątrz, aż dotkną rąk.",
+   "tlumaczenie": "Postav sa a chyť činku ako na prehodenie; kolená tlač von, kým sa nedotknú rúk.",
+   "poprawka": "Postav sa a chyť činku ako na prehoz; kolená tlač von, kým sa nedotknú rúk.",
+   "powod": "Niespójna terminologia: zarzut (clean) to w innych zdaniach „prehoz”, tu „prehodenie”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "core_floor.scissor.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Połóż się na plecach z prostymi nogami, dłonie pod pośladkami albo wzdłuż ciała.",
+   "tlumaczenie": "Ľahni si na chrbát s vystretými nohami, dlane pod zadok alebo pozdĺž tela.",
+   "poprawka": "Ľahni si na chrbát s vystretými nohami, dlane pod sedacie svaly alebo pozdĺž tela.",
+   "powod": "Potoczne „zadok” odbiega od terminu „sedacie svaly” używanego w pozostałych wskazówkach.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pallof.move",
+   "rodzaj": "wskazowka",
+   "pl": "Wypchnij uchwyt prosto przed siebie do wyprostu rąk, przytrzymaj chwilę i powoli wróć do klatki.",
+   "tlumaczenie": "Vytlač rukoväť priamo pred seba, kým nie sú ruky vystreté, krátko vydrž a pomaly ju priťahni späť k hrudníku.",
+   "poprawka": "Vytlač rukoväť priamo pred seba, kým nie sú ruky vystreté, krátko vydrž a pomaly ju pritiahni späť k hrudníku.",
+   "powod": "Błędna forma rozkazująca „priťahni” (poprawnie „pritiahni”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "skull.depth",
+   "rodzaj": "wskazowka",
+   "pl": "Opuszczaj, aż gryf będzie tuż nad czołem — albo wcześniej, jeśli ramiona zaczną uciekać w tył.",
+   "tlumaczenie": "Spúšťaj, kým nie je činka tesne nad čelom — alebo prestaň skôr, ak nadlaktie začne utekať dozadu.",
+   "poprawka": "Spúšťaj, kým nie je činka tesne nad čelom — alebo prestaň skôr, ak nadlaktia začnú utekať dozadu.",
+   "powod": "W źródle „ramiona” w liczbie mnogiej (oba ramiona), w przekładzie liczba pojedyncza.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "skull.depthFree",
+   "rodzaj": "wskazowka",
+   "pl": "Opuszczaj, aż dłonie będą tuż nad czołem — albo wcześniej, jeśli ramiona zaczną uciekać w tył.",
+   "tlumaczenie": "Spúšťaj, kým nie sú ruky tesne nad čelom — alebo prestaň skôr, ak nadlaktie začne utekať dozadu.",
+   "poprawka": "Spúšťaj, kým nie sú ruky tesne nad čelom — alebo prestaň skôr, ak nadlaktia začnú utekať dozadu.",
+   "powod": "W źródle „ramiona” w liczbie mnogiej (oba ramiona), w przekładzie liczba pojedyncza.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Príliš rýchle valcovanie.",
+   "poprawka": "Príliš rýchle rolovanie.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach z wałkiem użyto „rolovať”, tu „valcovanie”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Valcuj pomaly, krátkymi pohybmi.",
+   "poprawka": "Roluj pomaly, krátkymi pohybmi.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach z wałkiem użyto „rolovať”, tu „valcovať”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,107 @@
+{
+ "jezyk": "ko",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1092,
+ "uzycie": {
+  "we": 154868,
+  "wy": 13827
+ },
+ "uwagi": [
+  {
+   "klucz": "Pauza",
+   "rodzaj": "nowe",
+   "pl": "Pauza",
+   "tlumaczenie": "일시정지",
+   "poprawka": "멈춤",
+   "powod": "Faza ruchu (zatrzymanie w pozycji). „일시정지” kojarzy się z przyciskiem pauzy w aplikacji.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ściąganie",
+   "rodzaj": "nowe",
+   "pl": "Ściąganie",
+   "tlumaczenie": "끌어당기기",
+   "poprawka": "당겨 내리기",
+   "powod": "Faza „Ściąganie” (ciągnięcie w dół) ma to samo tłumaczenie co „Przyciąganie” (176), więc fazy są nierozróżnialne.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lp.noLock",
+   "rodzaj": "wskazowka",
+   "pl": "Na górze nie blokuj kolan w przeproście.",
+   "tlumaczenie": "위에서 무릎을 끝까지 잠그지 마세요.",
+   "poprawka": "위에서 무릎을 과신전 상태로 잠그지 마세요.",
+   "powod": "Źródło zakazuje blokowania w przeproście, a tłumaczenie mówi „nie blokuj do końca”. To zmienia sens wskazówki bezpieczeństwa i jest niespójne z nr 661.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "{n} mi",
+   "rodzaj": "nowe",
+   "pl": "{n} mi",
+   "tlumaczenie": "{n}mi",
+   "poprawka": "{n} mi",
+   "powod": "Brak spacji przed jednostką, niespójnie z „{n} kg” i „{n} lb”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "{n} yd",
+   "rodzaj": "nowe",
+   "pl": "{n} yd",
+   "tlumaczenie": "{n}yd",
+   "poprawka": "{n} yd",
+   "powod": "Brak spacji przed jednostką, niespójnie z „{n} kg” i „{n} lb”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Automatyczna kopia po każdym treningu: Pliki → Na moim iPhonie → {app} → Backup.",
+   "rodzaj": "nowe",
+   "pl": "Automatyczna kopia po każdym treningu: Pliki → Na moim iPhonie → {app} → Backup.",
+   "tlumaczenie": "운동할 때마다 자동 백업: 파일 → 나의 iPhone → {app} → Backup.",
+   "poprawka": "운동이 끝날 때마다 자동 백업: 파일 → 나의 iPhone → {app} → Backup.",
+   "powod": "„Po każdym treningu” oddane jako „za każdym razem, gdy ćwiczysz”. Kopia powstaje po zakończeniu treningu.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Jesteśmy z Ciebie dumni!",
+   "rodzaj": "nowe",
+   "pl": "Jesteśmy z Ciebie dumni!",
+   "tlumaczenie": "열심히 운동하신 모습이 정말 자랑스럽습니다!",
+   "poprawka": "정말 자랑스럽습니다!",
+   "powod": "Dodano treść spoza źródła („widok tego, jak ciężko ćwiczyłeś”).",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Każda główna partia co najmniej {n} dni w tygodniu — tyle zalecane jest dla zdrowia. Częstotliwość wpływa na siłę, ale więcej dni nie musi dawać proporcjonalnie więcej; przy tej samej liczbie serii różnice są małe. Dzień, w którym partia pracuje tylko pomocniczo, liczy się jako {h}. Podział na sesje (całe ciało, góra/dół) możesz wybrać dowolnie — przy tej samej liczbie serii daje podobne efekty.",
+   "rodzaj": "nowe",
+   "pl": "Każda główna partia co najmniej {n} dni w tygodniu — tyle zalecane jest dla zdrowia. Częstotliwość wpływa na siłę, ale więcej dni nie musi dawać proporcjonalnie więcej; przy tej samej liczbie serii różnice są małe. Dzień, w którym partia pracuje tylko pomocniczo, liczy się jako {h}. Podział na sesje (całe ciało, góra/dół) możesz wybrać dowolnie — przy tej samej liczbie serii daje podobne efekty.",
+   "tlumaczenie": "주요 부위마다 주 {n}일 이상 운동하세요. 건강을 위한 권장 기준입니다. 빈도는 근력에 영향을 주지만, 날을 늘린다고 효과가 꼭 그만큼 커지지는 않습니다. 세트 수가 같으면 차이는 작습니다. 부위가 보조로만 쓰이는 날은 {h}로 계산합니다. 세션 분할(전신, 상체/하체)은 자유롭게 고를 수 있으며, 세트 수가 같으면 비슷한 효과를 냅니다.",
+   "poprawka": "주요 부위마다 주 {n}일 이상: 건강을 위해 권장되는 기준입니다. 빈도는 근력에 영향을 주지만, 날을 늘린다고 효과가 꼭 그만큼 커지지는 않습니다. 세트 수가 같으면 차이는 작습니다. 부위가 보조로만 쓰이는 날은 {h}로 계산합니다. 세션 분할(전신, 상체/하체)은 자유롭게 고를 수 있으며, 세트 수가 같으면 비슷한 효과를 냅니다.",
+   "powod": "Stwierdzenie o zaleceniu zamieniono na polecenie, co lekko wzmacnia przekaz.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sled.lean",
+   "rodzaj": "wskazowka",
+   "pl": "Pochyl się w przód.",
+   "tlumaczenie": "앞으로 기울이세요.",
+   "poprawka": "몸을 앞으로 기울이세요.",
+   "powod": "Brak dopełnienia „몸을”, przez co zdanie brzmi niepełnie.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "walk.rails",
+   "rodzaj": "wskazowka",
+   "pl": "Poręczy używaj najwyżej do równowagi — nie podpieraj się na nich mocno i nie odchylaj do tyłu, bo to zmniejsza wysiłek.",
+   "tlumaczenie": "난간은 기껏해야 균형을 잡는 데만 쓰세요. 난간에 세게 기대거나 몸을 뒤로 젖히지 마세요. 그러면 운동 강도가 줄어듭니다.",
+   "poprawka": "난간은 균형을 잡는 용도로만 쓰세요. 난간에 세게 기대거나 몸을 뒤로 젖히지 마세요. 그러면 운동 강도가 줄어듭니다.",
+   "powod": "„기껏해야” brzmi potocznie i ma lekko negatywny wydźwięk. Lepsze jest neutralne „tylko do równowagi”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

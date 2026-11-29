@@ -1,0 +1,89 @@
+{
+ "jezyk": "hr",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1094,
+ "uzycie": {
+  "we": 146712,
+  "wy": 12713
+ },
+ "uwagi": [
+  {
+   "klucz": "Usuń z biblioteki",
+   "rodzaj": "nowe",
+   "pl": "Usuń z biblioteki",
+   "tlumaczenie": "Obriši iz knjižnice",
+   "poprawka": "Obriši iz biblioteke",
+   "powod": "Niespójna terminologia: w innych tekstach biblioteka ćwiczeń to „biblioteka”, a tu „knjižnica”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "pallof.noTwist",
+   "rodzaj": "wskazowka",
+   "pl": "Nie pozwól, by linka obróciła tułów — tułów i biodra zostają nieruchomo.",
+   "tlumaczenie": "Ne dopusti da uže zakrene trup; trup i kukovi ostaju mirni.",
+   "poprawka": "Ne dopusti da sajla zakrene trup; trup i kukovi ostaju mirni.",
+   "powod": "„Linka” wyciągu to sajla, a nie „uže” (lina, osobny uchwyt). W innych tekstach jest konsekwentnie „sajla”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "pallof.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań bokiem do wyciągu ustawionego mniej więcej na wysokości klatki; uchwyt trzymaj oburącz przy klatce, linka napięta.",
+   "tlumaczenie": "Stani bočno prema užetu namještenom otprilike u visinu prsa; ručku drži objema rukama uz prsa, uže napeto.",
+   "poprawka": "Stani bočno prema sajli namještenoj otprilike u visinu prsa; ručku drži objema rukama uz prsa, sajla napeta.",
+   "powod": "„Wyciąg”/„linka” przełożono jako „uže” (lina). Mylące i niespójne z terminem „sajla” używanym w innych tekstach.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "sapd.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ustaw wyciąg wysoko i chwyć drążek prostymi rękami przed sobą.",
+   "tlumaczenie": "Namjesti uže visoko i drži šipku ispred sebe ispruženim rukama.",
+   "poprawka": "Namjesti sajlu visoko i drži šipku ispred sebe ispruženim rukama.",
+   "powod": "„Wyciąg” przełożono jako „uže” (lina). W innych tekstach wyciąg to „sajla”/„kolotur”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Povlačenje",
+   "poprawka": "Povlačenje prema gore",
+   "powod": "Faza „Podciąganie” ma to samo tłumaczenie co „Przyciąganie” i „Ściąganie” („Povlačenje”). Nazwy faz w animacji stają się przez to nierozróżnialne; trzeba doprecyzować kierunek ruchu.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sled.pushGrip",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za sankami i chwyć pionowe uchwyty.",
+   "tlumaczenie": "Stani iza saonica i uhvati okomite ručke.",
+   "poprawka": "Stani iza sanjki i uhvati okomite ručke.",
+   "powod": "Niespójna terminologia: w innych tekstach jest „sanjke”, a tu „saonice”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Prebrzo valjanje.",
+   "poprawka": "Prebrzo rolanje.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach rolowanie to „rolati”, a tu „valjanje”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Valjaj polako, kratkim pokretima.",
+   "poprawka": "Rolaj polako, kratkim pokretima.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach jest „rolaj”, a tu „valjaj”.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

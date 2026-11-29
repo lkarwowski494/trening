@@ -1,0 +1,98 @@
+{
+ "jezyk": "sl",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1093,
+ "uzycie": {
+  "we": 146850,
+  "wy": 14918
+ },
+ "uwagi": [
+  {
+   "klucz": "{k} dzień siłowy w tygodniu to mniej niż zalecane minimum (co najmniej {n} dni). Na początek to dobry krok: można ćwiczyć siłowo tylko {k} dzień w tygodniu, a z czasem dojść do {n} — trochę ruchu jest lepsze niż żaden.",
+   "rodzaj": "nowe",
+   "pl": "{k} dzień siłowy w tygodniu to mniej niż zalecane minimum (co najmniej {n} dni). Na początek to dobry krok: można ćwiczyć siłowo tylko {k} dzień w tygodniu, a z czasem dojść do {n} — trochę ruchu jest lepsze niż żaden.",
+   "tlumaczenie": "{k} dan treninga moči na teden je manj od priporočenega minimuma (vsaj {n} dni). Za začetek je to dober korak: na začetku lahko trening moči izvajate le {k} dan na teden in ga sčasoma povečate na {n} — malo gibanja je bolje kot nič.",
+   "poprawka": "{k} dan treninga moči na teden je manj od priporočenega minimuma (vsaj {n}-krat na teden). Za začetek je to dober korak: na začetku lahko trening moči izvajate le {k} dan na teden in ga sčasoma povečate na {n} — malo gibanja je bolje kot nič.",
+   "powod": "„vsaj {n} dni” daje błędną formę przy n=2 (słoweński wymaga dualu: „2 dneva”); forma z „-krat” działa przy każdej liczbie.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Cardio: od {k} dni w tygodniu jedna sesja w osobny dzień; przy mniejszej liczbie dni wszystkie są siłowe, żeby cardio nie zabierało dni treningowi siłowemu (każda główna partia co najmniej {n} dni).",
+   "rodzaj": "nowe",
+   "pl": "Cardio: od {k} dni w tygodniu jedna sesja w osobny dzień; przy mniejszej liczbie dni wszystkie są siłowe, żeby cardio nie zabierało dni treningowi siłowemu (każda główna partia co najmniej {n} dni).",
+   "tlumaczenie": "Kardio: od {k} dni na teden en trening na ločen dan; pri manj dneh so vsi dnevi za moč, da kardio ne jemlje dni treningu moči (vsaka glavna mišična skupina vsaj {n} dni).",
+   "poprawka": "Kardio: od {k} dni na teden en trening na ločen dan; pri manj dneh so vsi dnevi za moč, da kardio ne jemlje dni treningu moči (vsaka glavna mišična skupina vsaj {n}-krat na teden).",
+   "powod": "„vsaj {n} dni” przy n=2 wymaga dualu („2 dneva”); forma z „-krat” jest poprawna dla każdej liczby.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Każda główna partia co najmniej {n} dni w tygodniu — tyle zalecane jest dla zdrowia. Częstotliwość wpływa na siłę, ale więcej dni nie musi dawać proporcjonalnie więcej; przy tej samej liczbie serii różnice są małe. Dzień, w którym partia pracuje tylko pomocniczo, liczy się jako {h}. Podział na sesje (całe ciało, góra/dół) możesz wybrać dowolnie — przy tej samej liczbie serii daje podobne efekty.",
+   "rodzaj": "nowe",
+   "pl": "Każda główna partia co najmniej {n} dni w tygodniu — tyle zalecane jest dla zdrowia. Częstotliwość wpływa na siłę, ale więcej dni nie musi dawać proporcjonalnie więcej; przy tej samej liczbie serii różnice są małe. Dzień, w którym partia pracuje tylko pomocniczo, liczy się jako {h}. Podział na sesje (całe ciało, góra/dół) możesz wybrać dowolnie — przy tej samej liczbie serii daje podobne efekty.",
+   "tlumaczenie": "Vsaka glavna mišična skupina vsaj {n} dni na teden — toliko se priporoča za zdravje. Pogostost vpliva na moč, a več dni ne prinese nujno sorazmerno več; pri enakem številu serij so razlike majhne. Dan, ko skupina le pomaga, šteje kot {h}. Razdelitev treningov (celo telo, zgornji/spodnji del) lahko izberete poljubno — pri enakem številu serij daje podobne rezultate.",
+   "poprawka": "Vsaka glavna mišična skupina vsaj {n}-krat na teden (ob različnih dneh) — toliko se priporoča za zdravje. Pogostost vpliva na moč, a več dni ne prinese nujno sorazmerno več; pri enakem številu serij so razlike majhne. Dan, ko skupina le pomaga, šteje kot {h}. Razdelitev treningov (celo telo, zgornji/spodnji del) lahko izberete poljubno — pri enakem številu serij daje podobne rezultate.",
+   "powod": "„vsaj {n} dni” przy n=2 jest niegramatyczne (wymagany dual „2 dneva”).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ogólny (dla zdrowia i sprawności): {s} serie na ćwiczenie, {a}–{b} powtórzeń (w domu {c}–{d}), do chwili, gdy kolejne powtórzenie byłoby trudne. Dla zdrowia warto ćwiczyć wszystkie główne partie co najmniej {n} dni w tygodniu.",
+   "rodzaj": "nowe",
+   "pl": "Ogólny (dla zdrowia i sprawności): {s} serie na ćwiczenie, {a}–{b} powtórzeń (w domu {c}–{d}), do chwili, gdy kolejne powtórzenie byłoby trudne. Dla zdrowia warto ćwiczyć wszystkie główne partie co najmniej {n} dni w tygodniu.",
+   "tlumaczenie": "Splošno (za zdravje in pripravljenost): {s} serije na vajo, {a}–{b} ponovitev (doma {c}–{d}), dokler naslednja ponovitev ne bi bila težka. Za zdravje je priporočljivo trenirati vse glavne mišične skupine vsaj {n} dni na teden.",
+   "poprawka": "Splošno (za zdravje in pripravljenost): {s} serije na vajo, {a}–{b} ponovitev (doma {c}–{d}), dokler naslednja ponovitev ne bi bila težka. Za zdravje je priporočljivo trenirati vse glavne mišične skupine vsaj {n}-krat na teden.",
+   "powod": "„vsaj {n} dni” przy n=2 wymaga dualu („2 dneva”); forma z „-krat” jest poprawna dla każdej liczby.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przerwa trwa — powiadomić na koniec?",
+   "rodzaj": "nowe",
+   "pl": "Przerwa trwa — powiadomić na koniec?",
+   "tlumaczenie": "Počitek poteka — obvestiti ob koncu?",
+   "poprawka": "Počitek poteka — vas obvestimo ob koncu?",
+   "powod": "Bezokolicznik „obvestiti ob koncu?” brzmi nienaturalnie; brak podmiotu i formy grzecznościowej.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Rzadziej niż {n} dni w tygodniu: {list} (dzień tylko z pracą pomocniczą = {h}).",
+   "rodzaj": "nowe",
+   "pl": "Rzadziej niż {n} dni w tygodniu: {list} (dzień tylko z pracą pomocniczą = {h}).",
+   "tlumaczenie": "Redkeje kot {n} dni na teden: {list} (dan samo s pomožnim delom = {h}).",
+   "poprawka": "Manj kot {n}-krat na teden: {list} (dan samo s pomožnim delom = {h}).",
+   "powod": "„Redkeje kot {n} dni” przy n=2 jest niegramatyczne (wymagany dual „2 dneva”).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "olympic.splitCatch",
+   "rodzaj": "wskazowka",
+   "pl": "Ciągnij jak w zwykłym zarzucie, a sztangę przyjmij w nożycach — jedna stopa w przód, druga w tył.",
+   "tlumaczenie": "Vleci kot pri običajnem nalaganju, palico pa ujemi v razkoraku: eno stopalo naprej, drugo nazaj.",
+   "poprawka": "Vleci kot pri običajnem potegu, palico pa ujemi v razkoraku: eno stopalo naprej, drugo nazaj.",
+   "powod": "„Nalaganje” nie jest przyjętą nazwą zarzutu (clean); niespójne z „poteg na prsi” w id 356.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Nowa osoba zaczyna na ekranie Trening od przycisku „Zacznij pierwszy trening” i tablicy „Pierwszy trening”.",
+   "rodzaj": "nowe",
+   "pl": "Nowa osoba zaczyna na ekranie Trening od przycisku „Zacznij pierwszy trening” i tablicy „Pierwszy trening”.",
+   "tlumaczenie": "Nov uporabnik začne na zaslonu Trening z gumbom »Začni prvi trening« in kartico »Prvi trening«.",
+   "poprawka": "Nov uporabnik začne na zaslonu Trening z gumbom »Začni prvi trening« in tablo »Prvi trening«.",
+   "powod": "Niespójna terminologia: „tablica” jest gdzie indziej tłumaczona jako „tabla” (np. id 198), tu jako „kartica”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "preacher.arms",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj ramię o podpórkę modlitewnika i nie odrywaj go przez cały ruch.",
+   "tlumaczenie": "Nadlaket nasloni na blazino scottove klopi in je med celim gibom ne odmikaj.",
+   "poprawka": "Nadlaket nasloni na blazino Scottove klopi in je med celim gibom ne odmikaj.",
+   "powod": "Nazwa własna „Scottove” małą literą; niespójne z id 878.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

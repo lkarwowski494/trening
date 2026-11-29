@@ -1,0 +1,143 @@
+{
+ "jezyk": "vi",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1088,
+ "uzycie": {
+  "we": 152101,
+  "wy": 12836
+ },
+ "uwagi": [
+  {
+   "klucz": "Pauza",
+   "rodzaj": "nowe",
+   "pl": "Pauza",
+   "tlumaczenie": "Tạm dừng",
+   "poprawka": "Giữ",
+   "powod": "To faza ruchu: zatrzymanie w pozycji. „Tạm dừng” brzmi jak przycisk pauzy treningu.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przerwy: {a} min po ciężkich seriach boju głównego, {b} min po innych wielostawowych, {c} min po jednostawowych i core; dokładna długość przerwy nie jest ustalona.",
+   "rodzaj": "nowe",
+   "pl": "Przerwy: {a} min po ciężkich seriach boju głównego, {b} min po innych wielostawowych, {c} min po jednostawowych i core; dokładna długość przerwy nie jest ustalona.",
+   "tlumaczenie": "Nghỉ: {a} phút sau các hiệp nặng của bài chính, {b} phút sau các bài đa khớp khác, {c} phút sau các bài đơn khớp và core; thời gian nghỉ chính xác chưa được xác định.",
+   "poprawka": "Nghỉ: {a} phút sau các hiệp nặng của bài chính, {b} phút sau các bài đa khớp khác, {c} phút sau các bài đơn khớp và core; thời gian nghỉ chính xác không cố định.",
+   "powod": "„nie jest ustalona” znaczy „nie jest sztywna” (not fixed), a nie „jeszcze nieustalona”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przerwy: {b} min po wielostawowych, {c} min po jednostawowych i core; dokładna długość przerwy nie jest ustalona.",
+   "rodzaj": "nowe",
+   "pl": "Przerwy: {b} min po wielostawowych, {c} min po jednostawowych i core; dokładna długość przerwy nie jest ustalona.",
+   "tlumaczenie": "Nghỉ: {b} phút sau các bài đa khớp, {c} phút sau các bài đơn khớp và core; thời gian nghỉ chính xác chưa được xác định.",
+   "poprawka": "Nghỉ: {b} phút sau các bài đa khớp, {c} phút sau các bài đơn khớp và core; thời gian nghỉ chính xác không cố định.",
+   "powod": "„nie jest ustalona” znaczy „nie jest sztywna” (not fixed), a nie „jeszcze nieustalona”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "gob.hold",
+   "rodzaj": "wskazowka",
+   "pl": "Trzymaj hantel lub kettlebell pionowo przy klatce, łokcie blisko tułowia.",
+   "tlumaczenie": "Cầm tạ đơn hoặc kettlebell dựng đứng sát ngực, khuỷu tay gần thân.",
+   "poprawka": "Cầm tạ đơn hoặc tạ ấm dựng đứng sát ngực, khuỷu tay gần thân.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „tạ ấm”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "Lực đến từ hông, không phải từ vai — tay chỉ dẫn hướng kettlebell.",
+   "poprawka": "Lực đến từ hông, không phải từ vai — tay chỉ dẫn hướng tạ ấm.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „tạ ấm”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Đẩy hông ra sau khi kettlebell đi qua giữa hai chân, rồi bật hông mạnh về trước — kettlebell văng lên phía trước bạn.",
+   "poprawka": "Đẩy hông ra sau khi tạ ấm đi qua giữa hai chân, rồi bật hông mạnh về trước — tạ ấm văng lên phía trước bạn.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „tạ ấm”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Đứng sau kettlebell, hai chân rộng bằng vai hoặc hơn một chút; gập người ở hông với lưng thẳng và nắm quai bằng cả hai tay.",
+   "poprawka": "Đứng sau tạ ấm, hai chân rộng bằng vai hoặc hơn một chút; gập người ở hông với lưng thẳng và nắm quai bằng cả hai tay.",
+   "powod": "Niespójna terminologia: w pozostałych wskazówkach kettlebell to „tạ ấm”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.arms",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj ramię o podpórkę modlitewnika i nie odrywaj go przez cały ruch.",
+   "tlumaczenie": "Hãy tì cánh tay trên lên đệm ghế preacher và giữ yên trong suốt chuyển động.",
+   "poprawka": "Hãy tì cánh tay trên lên đệm ghế Scott và giữ yên trong suốt chuyển động.",
+   "powod": "Niespójna terminologia: w zdaniu 878 modlitewnik to „ghế Scott”, tu „ghế preacher”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przerwa. Pozostały czas: {t}. Cała przerwa: {all}.",
+   "rodzaj": "nowe",
+   "pl": "Przerwa. Pozostały czas: {t}. Cała przerwa: {all}.",
+   "tlumaczenie": "Nghỉ. Thời gian còn lại: {t}. Tổng: {all}.",
+   "poprawka": "Nghỉ. Thời gian còn lại: {t}. Tổng thời gian nghỉ: {all}.",
+   "powod": "Samo „Tổng” jest niejasne; w źródle jest „cała przerwa”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "ohp.bbGrip",
+   "rodzaj": "wskazowka",
+   "pl": "Chwyt trochę szerzej niż barki; sztanga z przodu barków.",
+   "tlumaczenie": "Grip rộng hơn vai một chút; tạ đòn ở trước vai.",
+   "poprawka": "Cầm đòn rộng hơn vai một chút; tạ đòn ở trước vai.",
+   "powod": "Angielskie „Grip” niespójne z „cầm” używanym w innych wskazówkach.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "olympic.sbSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Sztanga na górze pleców, za karkiem; chwyt jak do rwania.",
+   "tlumaczenie": "Tạ đòn trên lưng trên, sau gáy; grip như khi snatch.",
+   "poprawka": "Tạ đòn trên lưng trên, sau gáy; cầm tay như khi snatch.",
+   "powod": "Angielskie „grip” niespójne z „cầm” używanym w innych wskazówkach.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "olympic.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Szeroki chwyt, plecy proste i napięte, barki nad sztangą.",
+   "tlumaczenie": "Grip rộng, lưng thẳng và siết chặt, vai ở trên tạ đòn.",
+   "poprawka": "Cầm tay rộng, lưng thẳng và siết chặt, vai ở trên tạ đòn.",
+   "powod": "Angielskie „Grip” niespójne z „cầm” używanym w innych wskazówkach.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pinch.hold",
+   "rodzaj": "wskazowka",
+   "pl": "Wstań i ściskaj talerze, aż chwyt zacznie słabnąć.",
+   "tlumaczenie": "Hãy đứng dậy và tiếp tục siết bánh tạ đến khi grip bắt đầu yếu đi.",
+   "poprawka": "Hãy đứng dậy và tiếp tục siết bánh tạ đến khi lực nắm bắt đầu yếu đi.",
+   "powod": "Angielskie „grip” nienaturalne; lepiej „lực nắm”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pinch.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ściśnij talerze chwytem szczypcowym — kciuk z jednej strony, palce z drugiej.",
+   "tlumaczenie": "Hãy kẹp chặt các bánh tạ bằng grip kiểu kẹp — ngón cái một bên, các ngón còn lại bên kia.",
+   "poprawka": "Hãy kẹp chặt các bánh tạ kiểu kẹp ngón — ngón cái một bên, các ngón còn lại bên kia.",
+   "powod": "Angielskie „grip” nienaturalne i niespójne z resztą wskazówek.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

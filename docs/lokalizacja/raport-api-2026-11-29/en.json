@@ -1,0 +1,152 @@
+{
+ "jezyk": "en",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1087,
+ "uzycie": {
+  "we": 107763,
+  "wy": 14040
+ },
+ "uwagi": [
+  {
+   "klucz": "Aplikacja zamknęła się nieoczekiwanie przy ostatnich uruchomieniach.",
+   "rodzaj": "nowe",
+   "pl": "Aplikacja zamknęła się nieoczekiwanie przy ostatnich uruchomieniach.",
+   "tlumaczenie": "The app closed unexpectedly during the last launches.",
+   "poprawka": "The app closed unexpectedly the last few times it was launched.",
+   "powod": "„during the last launches” brzmi nienaturalnie",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "jump.drive",
+   "rodzaj": "wskazowka",
+   "pl": "Wybij się, prostując biodra, kolana i kostki, z zamachem rąk.",
+   "tlumaczenie": "Swing your arms and drive through your hips, knees and ankles.",
+   "poprawka": "Jump by extending your hips, knees and ankles, with an arm swing.",
+   "powod": "pominięto samo wybicie (skok)",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Ćwiczenie ze sztangą na tułowiu lub nad głową i twarzą: zalecana asekuracja — stojaki z ramionami asekuracyjnymi oraz osoba asekurująca.",
+   "rodzaj": "krytyczne",
+   "pl": "Ćwiczenie ze sztangą na tułowiu lub nad głową i twarzą: zalecana asekuracja — stojaki z ramionami asekuracyjnymi oraz osoba asekurująca.",
+   "tlumaczenie": "Barbell exercise with the bar on the trunk or over the head and face: safety equipment is recommended — a rack with safety arms, plus a spotter.",
+   "poprawka": "Barbell exercise with the bar on the trunk or over the head and face: spotting is recommended — a rack with safety arms, plus a spotter.",
+   "powod": "„safety equipment” nie obejmuje osoby asekurującej, a lista ją wymienia; „asekuracja” to szersze pojęcie",
+   "waga": "niska"
+  },
+  {
+   "klucz": "lista serii przewijana",
+   "rodzaj": "nowe",
+   "pl": "lista serii przewijana",
+   "tlumaczenie": "set list scrolls",
+   "poprawka": "scrollable set list",
+   "powod": "etykieta, nie zdanie; „set list scrolls” brzmi nienaturalnie",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "rodzaj": "nowe",
+   "pl": "Mocniejszy kolor: partia główna, słabszy: pomocnicza.",
+   "tlumaczenie": "Stronger colour: primary muscle group, weaker: secondary.",
+   "poprawka": "Darker colour: primary muscle group, lighter: secondary.",
+   "powod": "„stronger/weaker colour” brzmi nienaturalnie",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Na rysunku: {lista}",
+   "rodzaj": "nowe",
+   "pl": "Na rysunku: {lista}",
+   "tlumaczenie": "On the drawing: {lista}",
+   "poprawka": "In the drawing: {lista}",
+   "powod": "niespójność z „Angle/Positions/Movement in the drawing”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Nowe i dopracowane wskazówki techniki, m.in. dla barków, ćwiczeń mocy i mobilności.",
+   "rodzaj": "nowe",
+   "pl": "Nowe i dopracowane wskazówki techniki, m.in. dla barków, ćwiczeń mocy i mobilności.",
+   "tlumaczenie": "New and refined technique tips, including shoulders, power exercises and mobility.",
+   "poprawka": "New and refined technique tips, including for shoulders, power exercises and mobility.",
+   "powod": "brak „for” — zdanie czyta się, jakby barki były wskazówkami",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Ogólny (dla zdrowia i sprawności): {s} serie na ćwiczenie, {a}–{b} powtórzeń (w domu {c}–{d}), do chwili, gdy kolejne powtórzenie byłoby trudne. Dla zdrowia warto ćwiczyć wszystkie główne partie co najmniej {n} dni w tygodniu.",
+   "rodzaj": "nowe",
+   "pl": "Ogólny (dla zdrowia i sprawności): {s} serie na ćwiczenie, {a}–{b} powtórzeń (w domu {c}–{d}), do chwili, gdy kolejne powtórzenie byłoby trudne. Dla zdrowia warto ćwiczyć wszystkie główne partie co najmniej {n} dni w tygodniu.",
+   "tlumaczenie": "General fitness: {s} sets per exercise, {a}–{b} reps (at home {c}–{d}), until another repetition would be hard. For health it is worth training all major muscle groups on at least {n} days a week.",
+   "poprawka": "General (health and fitness): {s} sets per exercise, {a}–{b} reps (at home {c}–{d}), until another repetition would be hard. For health it is worth training all major muscle groups on at least {n} days a week.",
+   "powod": "pominięto „dla zdrowia” z nazwy celu",
+   "waga": "niska"
+  },
+  {
+   "klucz": "ramię odsunięte w bok",
+   "rodzaj": "nowe",
+   "pl": "ramię odsunięte w bok",
+   "tlumaczenie": "arm swung out to the side",
+   "poprawka": "arm out to the side",
+   "powod": "„swung” sugeruje wymach, a etykieta opisuje statyczne odsunięcie",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zakresy powtórzeń (masa {a}–{b}, w domu i bez obciążenia {c}–{d}; przy sile dodatkowe {e}–{f}): mięśnie rosną przy szerokim zakresie ciężarów, gdy serie są blisko upadku.",
+   "rodzaj": "nowe",
+   "pl": "Zakresy powtórzeń (masa {a}–{b}, w domu i bez obciążenia {c}–{d}; przy sile dodatkowe {e}–{f}): mięśnie rosną przy szerokim zakresie ciężarów, gdy serie są blisko upadku.",
+   "tlumaczenie": "Rep ranges (muscle {a}–{b}, at home and without external load {c}–{d}; for strength other exercises {e}–{f}): muscles grow across a wide range of loads when sets are close to failure.",
+   "poprawka": "Rep ranges (muscle {a}–{b}, at home and without external load {c}–{d}; for strength, accessory exercises {e}–{f}): muscles grow across a wide range of loads when sets are close to failure.",
+   "powod": "„dodatkowe” to ćwiczenia pomocnicze (accessory), nie „other”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zaznaczone partie, w których objętość jest większa niż w okresie porównawczym; im mocniejszy kolor, tym większy wzrost. Szare — bez wzrostu.",
+   "rodzaj": "nowe",
+   "pl": "Zaznaczone partie, w których objętość jest większa niż w okresie porównawczym; im mocniejszy kolor, tym większy wzrost. Szare — bez wzrostu.",
+   "tlumaczenie": "Highlighted muscle groups have more volume than in the comparison period; the stronger the colour, the bigger the increase. Grey — no increase.",
+   "poprawka": "Highlighted muscle groups have more volume than in the comparison period; the more intense the colour, the bigger the increase. Grey — no increase.",
+   "powod": "„stronger colour” brzmi nienaturalnie",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zmniejsz powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zmniejsz powtórzenia o 1",
+   "tlumaczenie": "Remove one rep",
+   "poprawka": "Decrease reps by 1",
+   "powod": "niespójność z pozostałymi etykietami „Decrease … by {n}”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Zwiększ powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zwiększ powtórzenia o 1",
+   "tlumaczenie": "Add one rep",
+   "poprawka": "Increase reps by 1",
+   "powod": "niespójność z pozostałymi etykietami „Increase … by {n}”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "mobility_stand.s.xbodyMove",
+   "rodzaj": "wskazowka",
+   "pl": "Drugą ręką złap za łokieć i delikatnie dociągnij rękę do klatki.",
+   "tlumaczenie": "Hold the elbow with your other hand and gently pull the arm in.",
+   "poprawka": "Hold the elbow with your other hand and gently pull the arm toward your chest.",
+   "powod": "pominięto kierunek „do klatki”",
+   "waga": "niska"
+  },
+  {
+   "klucz": "olympic.msMove",
+   "rodzaj": "wskazowka",
+   "pl": "Wyprostuj się dynamicznie, potem ciągnij łokcie w górę i na boki, a następnie wypchnij sztangę nad głowę — bez ponownego uginania kolan.",
+   "tlumaczenie": "Extend hard, then pull your elbows up and out and turn the bar over and press it out overhead — no rebend of the knees.",
+   "poprawka": "Extend hard, then pull your elbows up and out and press the bar overhead — without rebending your knees.",
+   "powod": "podwójne „and” jest niezgrabne; dodano „turn the bar over”, którego nie ma w źródle",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

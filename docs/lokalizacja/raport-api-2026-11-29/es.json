@@ -1,0 +1,53 @@
+{
+ "jezyk": "es",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1098,
+ "uzycie": {
+  "we": 146986,
+  "wy": 10881
+ },
+ "uwagi": [
+  {
+   "klucz": "Koci grzbiet",
+   "rodzaj": "nowe",
+   "pl": "Koci grzbiet",
+   "tlumaczenie": "Lomo de gato",
+   "poprawka": "Espalda de gato",
+   "powod": "„Lomo de gato” to po hiszpańsku potocznie próg zwalniający na drodze, więc jako nazwa fazy ruchu (grzbiet wypukły ku górze) brzmi myląco. „Espalda de gato” jest jednoznaczne i pasuje do „Espalda hundida”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "rodzaj": "nowe",
+   "pl": "Serie na partię w tygodniu (pomocnicza = {h} serii): {list}",
+   "tlumaczenie": "Series por parte del cuerpo a la semana (auxiliar = {h} serie): {list}",
+   "poprawka": "Series por parte del cuerpo a la semana (auxiliar = {h} series): {list}",
+   "powod": "{h} to wartość ułamkowa (0,5). Po hiszpańsku przy liczbie dziesiętnej stoi liczba mnoga „series”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Naprzemiennie",
+   "rodzaj": "nowe",
+   "pl": "Naprzemiennie",
+   "tlumaczenie": "Alterno",
+   "poprawka": "Alternando",
+   "powod": "Faza ruchu to przysłówek „na zmianę”. Przymiotnik „Alterno” brzmi jak opis rzeczy, a nie sposób wykonania ruchu.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "wb.mis.shallow",
+   "rodzaj": "wskazowka",
+   "pl": "Za płytki przysiad.",
+   "tlumaczenie": "Sentadilla demasiado poco profunda.",
+   "poprawka": "No bajar lo suficiente en la sentadilla.",
+   "powod": "„Sentadilla demasiado poco profunda” brzmi nienaturalnie. Proponowana wersja odpowiada też formie sąsiednich opisów błędów (bezokolicznik).",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

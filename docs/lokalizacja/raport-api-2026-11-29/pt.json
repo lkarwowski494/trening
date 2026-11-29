@@ -1,0 +1,197 @@
+{
+ "jezyk": "pt",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1082,
+ "uzycie": {
+  "we": 146010,
+  "wy": 13341
+ },
+ "uwagi": [
+  {
+   "klucz": "Stuknij liczbę na tablicy i wpisz ciężar oraz powtórzenia (albo użyj + i −), potem „Seria zrobiona” — przerwa odlicza się sama. Gdy brakuje wyniku, „Seria zrobiona” przenosi kursor do pustego pola.",
+   "rodzaj": "nowe",
+   "pl": "Stuknij liczbę na tablicy i wpisz ciężar oraz powtórzenia (albo użyj + i −), potem „Seria zrobiona” — przerwa odlicza się sama. Gdy brakuje wyniku, „Seria zrobiona” przenosi kursor do pustego pola.",
+   "tlumaczenie": "Toque no número do marcador e introduza o peso e as repetições (ou use + e −); depois, «Série feita» — o descanso conta sozinho. Se faltar um valor, «Série feita» leva o cursor ao campo vazio.",
+   "poprawka": "Toque no número do marcador e introduza o peso e as repetições (ou use + e −); depois, «Série feita» — o temporizador de descanso arranca automaticamente. Se faltar um valor, «Série feita» leva o cursor ao campo vazio.",
+   "powod": "„o descanso conta sozinho” brzmi nienaturalnie. Chodzi o to, że odliczanie przerwy startuje samo.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Telefon używa podstawowego głosu. Lepszy pobierzesz w Ustawieniach iOS (Dostępność).",
+   "rodzaj": "nowe",
+   "pl": "Telefon używa podstawowego głosu. Lepszy pobierzesz w Ustawieniach iOS (Dostępność).",
+   "tlumaczenie": "O telefone está a usar uma voz básica. Pode descarregar uma melhor nas Definições do iOS (Acessibilidade).",
+   "poprawka": "O telemóvel está a usar uma voz básica. Pode descarregar uma melhor nas Definições do iOS (Acessibilidade).",
+   "powod": "Niespójna terminologia: w całej aplikacji jest „telemóvel” (pt-PT), tu „telefone”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "delt2.haloLean",
+   "rodzaj": "wskazowka",
+   "pl": "Tułów pochyla się albo wygina, kiedy kettlebell idzie za głowę.",
+   "tlumaczenie": "O tronco inclina-se ou arqueia quando a kettlebell passa por trás da cabeça.",
+   "poprawka": "O tronco inclina-se ou arqueia quando o kettlebell passa por trás da cabeça.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "halo.close",
+   "rodzaj": "wskazowka",
+   "pl": "Prowadź kettlebell wokół głowy, tuż przy niej.",
+   "tlumaczenie": "Leva a kettlebell à volta da cabeça, bem junto a ela.",
+   "poprawka": "Leva o kettlebell à volta da cabeça, bem junto a ela.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "halo.move",
+   "rodzaj": "wskazowka",
+   "pl": "Prowadź kettlebell wokół głowy: nad jednym barkiem, za głową, nad drugim barkiem i z powrotem przed klatkę.",
+   "tlumaczenie": "Roda a kettlebell à volta da cabeça: junto a um ombro, por trás da cabeça, junto ao outro ombro e de volta à frente do peito.",
+   "poprawka": "Roda o kettlebell à volta da cabeça: junto a um ombro, por trás da cabeça, junto ao outro ombro e de volta à frente do peito.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "halo.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto i trzymaj kettlebell za rogi przed klatką piersiową.",
+   "tlumaczenie": "Fica direito e segura a kettlebell pelos lados da pega, à frente do peito.",
+   "poprawka": "Fica direito e segura o kettlebell pelos lados da pega, à frente do peito.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.hips",
+   "rodzaj": "wskazowka",
+   "pl": "Siła idzie z bioder, nie z barków — ręce tylko prowadzą kettlebell.",
+   "tlumaczenie": "A força vem das ancas, não dos ombros — os braços só guiam a kettlebell.",
+   "poprawka": "A força vem das ancas, não dos ombros — os braços só guiam o kettlebell.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.move",
+   "rodzaj": "wskazowka",
+   "pl": "Cofnij biodra, przepuszczając kettlebell między nogami, potem energicznie wypchnij biodra w przód — kettlebell unosi się przed tobą.",
+   "tlumaczenie": "Leva as ancas para trás enquanto a kettlebell passa entre as pernas e depois projeta-as para a frente — a kettlebell sobe à tua frente.",
+   "poprawka": "Leva as ancas para trás enquanto o kettlebell passa entre as pernas e depois projeta-as para a frente — o kettlebell sobe à tua frente.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "kb.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań za kettlebellem, stopy na szerokość barków lub trochę szerzej; pochyl się w biodrach z prostymi plecami i chwyć uchwyt oburącz.",
+   "tlumaczenie": "Põe-te atrás da kettlebell, pés à largura dos ombros ou um pouco mais abertos; inclina-te a partir das ancas com as costas direitas e agarra a pega com as duas mãos.",
+   "poprawka": "Põe-te atrás do kettlebell, pés à largura dos ombros ou um pouco mais abertos; inclina-te a partir das ancas com as costas direitas e agarra a pega com as duas mãos.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "mobility_stand.s.shoulderLoose",
+   "rodzaj": "wskazowka",
+   "pl": "Bark luźno — nie podciągaj go do ucha.",
+   "tlumaczenie": "Ombro descontraído — não o suba em direção à orelha.",
+   "poprawka": "Ombro descontraído — não o subas em direção à orelha.",
+   "powod": "Mieszanie form: „não o suba” to forma grzecznościowa, a we wskazówkach obowiązuje „tu” (np. 744 „não os subas”).",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "ohp.saMove",
+   "rodzaj": "wskazowka",
+   "pl": "Wypchnij hantel nad głowę do wyprostu ręki; opuść go spokojnie z powrotem do barku.",
+   "tlumaczenie": "Empurra o halter acima da cabeça até esticares o braço; baixa-o com controlo de volta ao ombro.",
+   "poprawka": "Empurra o haltere acima da cabeça até esticares o braço; baixa-o com controlo de volta ao ombro.",
+   "powod": "Niespójna terminologia: wszędzie indziej jest „haltere”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "ohp.saSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Stań stabilnie, hantel w jednej ręce przy barku.",
+   "tlumaczenie": "Fica de pé, estável, com o halter numa mão junto ao ombro.",
+   "poprawka": "Fica de pé, estável, com o haltere numa mão junto ao ombro.",
+   "powod": "Niespójna terminologia: wszędzie indziej jest „haltere”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "renegade.mis.twist",
+   "rodzaj": "wskazowka",
+   "pl": "Skręcanie bioder i tułowia, żeby dźwignąć hantel.",
+   "tlumaczenie": "Rodar as ancas e o tronco para levantar o halter.",
+   "poprawka": "Rodar as ancas e o tronco para levantar o haltere.",
+   "powod": "Niespójna terminologia: wszędzie indziej jest „haltere”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "renegade.move",
+   "rodzaj": "wskazowka",
+   "pl": "Przyciągnij jeden hantel do boku tułowia, odłóż go spokojnie i zmień rękę.",
+   "tlumaczenie": "Puxa um halter para o lado do tronco, pousa-o com controlo e troca de mão.",
+   "poprawka": "Puxa um haltere para o lado do tronco, pousa-o com controlo e troca de mão.",
+   "powod": "Niespójna terminologia: wszędzie indziej jest „haltere”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "rotator_cuff.cubanStand",
+   "rodzaj": "wskazowka",
+   "pl": "Stań prosto z hantlami w dłoniach.",
+   "tlumaczenie": "Fica de pé, direito, com um halter em cada mão.",
+   "poprawka": "Fica de pé, direito, com um haltere em cada mão.",
+   "powod": "Niespójna terminologia: wszędzie indziej jest „haltere”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell przez cały czas nad barkiem, ręka prosta.",
+   "tlumaczenie": "A kettlebell sempre por cima do ombro, braço esticado.",
+   "poprawka": "O kettlebell sempre por cima do ombro, braço esticado.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "tgu.eyes",
+   "rodzaj": "wskazowka",
+   "pl": "Wzrok na kettlebellu przez cały ruch.",
+   "tlumaczenie": "Os olhos na kettlebell durante todo o movimento.",
+   "poprawka": "Os olhos no kettlebell durante todo o movimento.",
+   "powod": "Niespójny rodzaj: w większości tekstów jest „o kettlebell”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "+ {n} {w}",
+   "rodzaj": "nowe",
+   "pl": "+ {n} {w}",
+   "tlumaczenie": "+ mais {n} {w}",
+   "poprawka": "+ {n} {w}",
+   "powod": "Znak „+” i słowo „mais” wyrażają to samo, więc jedno jest zbędne. Źródło PL ma samo „+”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "rodzaj": "nowe",
+   "pl": "W tym miesiącu ciężko trenujesz i wykorzystujesz wszystkie darmowe dni treningowe ({n}). Dobra robota!",
+   "tlumaczenie": "Este mês treina a sério e usa todos os dias de treino gratuitos ({n}). Bom trabalho!",
+   "poprawka": "Este mês treinou a sério e usou todos os dias de treino gratuitos ({n}). Bom trabalho!",
+   "powod": "Czas teraźniejszy brzmi nienaturalnie przy podsumowaniu wykorzystanego limitu. Lepszy czas przeszły, jak w EN.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "delt1.mis.arch",
+   "rodzaj": "wskazowka",
+   "pl": "Odchylanie się w tył i wyginanie lędźwi przy unoszeniu.",
+   "tlumaczenie": "Inclinar-te para trás e arquear a lombar ao levantar.",
+   "poprawka": "Inclinar-se para trás e arquear a lombar ao levantar.",
+   "powod": "Opisy błędów używają bezosobowego bezokolicznika („-se”). Forma „-te” jest tu niespójna i niezręczna.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

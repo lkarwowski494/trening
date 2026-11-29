@@ -1,0 +1,116 @@
+{
+ "jezyk": "it",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1091,
+ "uzycie": {
+  "we": 147216,
+  "wy": 11658
+ },
+ "uwagi": [
+  {
+   "klucz": "+ {n} {w}",
+   "rodzaj": "nowe",
+   "pl": "+ {n} {w}",
+   "tlumaczenie": "altri {n} {w}",
+   "poprawka": "+ {n} {w}",
+   "powod": "„altri” ma rodzaj męski i nie zgadza się z rzeczownikami żeńskimi w {w} (np. serie). Zachowaj znak „+”, jak w źródle.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Podciąganie",
+   "rodzaj": "nowe",
+   "pl": "Podciąganie",
+   "tlumaczenie": "Trazione",
+   "poprawka": "Salita",
+   "powod": "„Trazione” kojarzy się z nazwą ćwiczenia (trazioni), a tu chodzi o fazę ruchu w górę. Lepiej użyć nazwy fazy, spójnej z „Discesa”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Historia z CSV",
+   "rodzaj": "nowe",
+   "pl": "Historia z CSV",
+   "tlumaczenie": "Storico da CSV",
+   "poprawka": "Cronologia da CSV",
+   "powod": "Niespójna terminologia: „historia” to w innych miejscach „cronologia”, a tu „storico”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Na ekranie Trening stuknij duży przycisk u góry: „Start” (następny trening), a przed pierwszym treningiem „Zacznij pierwszy trening”. Gdy masz już szablony albo historię, „Inny trening” pozwala wybrać szablon, powtórzyć ostatni trening albo zacząć pusty.",
+   "rodzaj": "nowe",
+   "pl": "Na ekranie Trening stuknij duży przycisk u góry: „Start” (następny trening), a przed pierwszym treningiem „Zacznij pierwszy trening”. Gdy masz już szablony albo historię, „Inny trening” pozwala wybrać szablon, powtórzyć ostatni trening albo zacząć pusty.",
+   "tlumaczenie": "Nella schermata Allenamento tocca il grande pulsante in alto: «Inizia» (prossimo allenamento) oppure, prima del tuo primo allenamento, «Inizia il tuo primo allenamento». Quando hai già delle schede o uno storico, con «Altro allenamento» puoi scegliere una scheda, ripetere l’ultimo allenamento o iniziarne uno vuoto.",
+   "poprawka": "Nella schermata Allenamento tocca il grande pulsante in alto: «Inizia» (prossimo allenamento) oppure, prima del tuo primo allenamento, «Inizia il tuo primo allenamento». Quando hai già delle schede o una cronologia, con «Altro allenamento» puoi scegliere una scheda, ripetere l’ultimo allenamento o iniziarne uno vuoto.",
+   "powod": "Niespójna terminologia: „historia” tłumaczona gdzie indziej jako „cronologia”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Przerwa trwa — powiadomić na koniec?",
+   "rodzaj": "nowe",
+   "pl": "Przerwa trwa — powiadomić na koniec?",
+   "tlumaczenie": "Recupero in corso — avvisare alla fine?",
+   "poprawka": "Recupero in corso: ti avviso alla fine?",
+   "powod": "Bezokolicznik „avvisare” brzmi nienaturalnie; pytanie skierowane do użytkownika w formie „tu”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kbb.cleanMove",
+   "rodzaj": "wskazowka",
+   "pl": "Zrób zamach jak przy swingu, a po wyproście bioder poprowadź kettlebell w górę i oprzyj go przy barku.",
+   "tlumaczenie": "Fai oscillare il kettlebell come nello swing e, quando estendi le anche, guidalo verso l'alto e appoggialo alla spalla.",
+   "poprawka": "Fai oscillare il kettlebell come nello swing e, quando estendi le anche, guidalo verso l’alto e appoggialo alla spalla.",
+   "powod": "Typografia: prosty apostrof zamiast ’, niespójnie z resztą tekstów.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "kbb.mis.bang",
+   "rodzaj": "wskazowka",
+   "pl": "Kettlebell z impetem uderza w przedramię.",
+   "tlumaczenie": "Il kettlebell sbatte con forza sull'avambraccio.",
+   "poprawka": "Il kettlebell sbatte con forza sull’avambraccio.",
+   "powod": "Typografia: prosty apostrof zamiast ’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "pinch.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Ściśnij talerze chwytem szczypcowym — kciuk z jednej strony, palce z drugiej.",
+   "tlumaczenie": "Stringi i dischi con una presa a pinza: pollice da un lato, dita dall'altro.",
+   "poprawka": "Stringi i dischi con una presa a pinza: pollice da un lato, dita dall’altro.",
+   "powod": "Typografia: prosty apostrof zamiast ’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "plyo.splitSetup",
+   "rodzaj": "wskazowka",
+   "pl": "Ustaw się w wykroku: jedna noga z przodu, druga z tyłu.",
+   "tlumaczenie": "Mettiti in posizione di affondo: una gamba avanti, l'altra dietro.",
+   "poprawka": "Mettiti in posizione di affondo: una gamba avanti, l’altra dietro.",
+   "powod": "Typografia: prosty apostrof zamiast ’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "plyo.splitSwitch",
+   "rodzaj": "wskazowka",
+   "pl": "Wybij się w górę, w powietrzu zmień nogi i wyląduj w wykroku z drugą nogą z przodu.",
+   "tlumaczenie": "Salta verso l'alto, cambia gamba in aria e atterra in affondo con l'altra gamba avanti.",
+   "poprawka": "Salta verso l’alto, cambia gamba in aria e atterra in affondo con l’altra gamba avanti.",
+   "powod": "Typografia: proste apostrofy zamiast ’.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "sled.backPedal",
+   "rodzaj": "wskazowka",
+   "pl": "Stań przodem do sanek i idź tyłem, odpychając się nogami.",
+   "tlumaczenie": "Mettiti di fronte alla slitta e cammina all'indietro, spingendo con le gambe.",
+   "poprawka": "Mettiti di fronte alla slitta e cammina all’indietro, spingendo con le gambe.",
+   "powod": "Typografia: prosty apostrof zamiast ’.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

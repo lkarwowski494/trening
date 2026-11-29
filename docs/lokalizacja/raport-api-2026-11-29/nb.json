@@ -1,0 +1,71 @@
+{
+ "jezyk": "nb",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1096,
+ "uzycie": {
+  "we": 144159,
+  "wy": 11117
+ },
+ "uwagi": [
+  {
+   "klucz": "Rozsuwanie",
+   "rodzaj": "nowe",
+   "pl": "Rozsuwanie",
+   "tlumaczenie": "Trekk fra hverandre",
+   "poprawka": "Trekking ut til sidene",
+   "powod": "Nazwa fazy brzmi jak polecenie („Trekk fra hverandre” = rozciągnij). Powinien to być rzeczownik jak „Senking”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Wstawanie",
+   "rodzaj": "nowe",
+   "pl": "Wstawanie",
+   "tlumaczenie": "Oppreising",
+   "poprawka": "Oppgang",
+   "powod": "„Oppreising” to nienaturalne słowo, łatwo mylone z „oppreisning” (zadośćuczynienie). Dla fazy wstawania z przysiadu naturalne jest „Oppgang”.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Przerwa. Pozostały czas: {t}. Cała przerwa: {all}.",
+   "rodzaj": "nowe",
+   "pl": "Przerwa. Pozostały czas: {t}. Cała przerwa: {all}.",
+   "tlumaczenie": "Hvile. Tid igjen: {t}. Totalt: {all}.",
+   "poprawka": "Hvile. Tid igjen: {t}. Total hvile: {all}.",
+   "powod": "Pominięto „przerwa” w „Cała przerwa”; samo „Totalt” jest mniej jasne dla VoiceOver.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "Trenuj {n} dni w miesiącu za darmo. Pro zdejmuje limit. Anulujesz w ustawieniach konta Apple, kiedy zechcesz.",
+   "rodzaj": "nowe",
+   "pl": "Trenuj {n} dni w miesiącu za darmo. Pro zdejmuje limit. Anulujesz w ustawieniach konta Apple, kiedy zechcesz.",
+   "tlumaczenie": "Tren {n} dager i måneden gratis. Pro fjerner grensen. Du kan avslutte når som helst i innstillingene for Apple-kontoen din.",
+   "poprawka": "Tren {n} dager i måneden gratis. Pro fjerner grensen. Du kan si opp når som helst i innstillingene for Apple-kontoen din.",
+   "powod": "Przy anulowaniu subskrypcji naturalne jest „si opp”, nie „avslutte”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Hvil baksiden av overarmen på puten til preacher-benken, armhulen nær kanten.",
+   "poprawka": "Hvil baksiden av overarmen på puten til scottbenken, med armhulen nær kanten.",
+   "powod": "Niespójna terminologia: w zdaniu 876 modlitewnik to „scottbenken”, a tu „preacher-benken”.",
+   "waga": "niska"
+  },
+  {
+   "klucz": "thruster.depth",
+   "rodzaj": "wskazowka",
+   "pl": "Zejdź co najmniej do równoległego ud.",
+   "tlumaczenie": "Gå ned til minst lårene parallelt.",
+   "poprawka": "Gå ned til minst parallelle lår.",
+   "powod": "Szyk „til minst lårene parallelt” jest nienaturalny.",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

@@ -1,0 +1,89 @@
+{
+ "jezyk": "id",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1094,
+ "uzycie": {
+  "we": 150024,
+  "wy": 11705
+ },
+ "uwagi": [
+  {
+   "klucz": "core_standing.windmill.mis.topElbow",
+   "rodzaj": "wskazowka",
+   "pl": "Uginanie łokcia górnej ręki.",
+   "tlumaczenie": "Menekuk siku lengan atas.",
+   "poprawka": "Menekuk siku tangan yang di atas.",
+   "powod": "„lengan atas” oznacza ramię (część kończyny), a chodzi o rękę ułożoną wyżej — błędne znaczenie",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "lp.noLock",
+   "rodzaj": "wskazowka",
+   "pl": "Na górze nie blokuj kolan w przeproście.",
+   "tlumaczenie": "Jangan mengunci lutut di atas.",
+   "poprawka": "Di atas, jangan mengunci lutut sampai hiperekstensi.",
+   "powod": "pominięto „w przeproście” — zmienia sens z zakazu przeprostu na zakaz pełnego wyprostu",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "preacher.setup",
+   "rodzaj": "wskazowka",
+   "pl": "Oprzyj tył ramienia o podpórkę modlitewnika, pachą blisko jej krawędzi.",
+   "tlumaczenie": "Letakkan bagian belakang lengan atas di bantalan bangku Scott, ketiak dekat tepinya.",
+   "poprawka": "Letakkan bagian belakang lengan atas di bantalan preacher, ketiak dekat tepinya.",
+   "powod": "niespójna terminologia: w sąsiednim zdaniu ten sam sprzęt to „bantalan preacher”, tu „bangku Scott”",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.mis.fast",
+   "rodzaj": "wskazowka",
+   "pl": "Za szybkie rolowanie.",
+   "tlumaczenie": "Menggulung terlalu cepat.",
+   "poprawka": "Menggulirkan roller terlalu cepat.",
+   "powod": "„menggulung” = zwijać (np. matę); dla rolowania wałkiem w pozostałych wskazówkach używane jest „gulirkan”",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "smr.slow",
+   "rodzaj": "wskazowka",
+   "pl": "Roluj powoli, krótkimi ruchami.",
+   "tlumaczenie": "Gulung perlahan, dengan gerakan pendek.",
+   "poprawka": "Gulirkan roller perlahan, dengan gerakan pendek.",
+   "powod": "„gulung” = zwijać; niespójne z terminem „gulirkan” dla rolowania",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "wm.arm",
+   "rodzaj": "wskazowka",
+   "pl": "Górna ręka z ciężarem prosta, nad barkiem.",
+   "tlumaczenie": "Lengan atas yang memegang beban lurus, di atas bahu.",
+   "poprawka": "Lengan yang di atas dan memegang beban tetap lurus, di atas bahu.",
+   "powod": "„lengan atas” oznacza ramię (część kończyny), a chodzi o rękę ułożoną wyżej — niejednoznaczne",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "rotator_cuff.pullHold",
+   "rodzaj": "wskazowka",
+   "pl": "Chwyć gumę oburącz i trzymaj ręce przed sobą na wysokości klatki.",
+   "tlumaczenie": "Pegang karet resistansi dengan kedua tangan, lengan lurus ke depan setinggi dada.",
+   "poprawka": "Pegang karet dengan kedua tangan, lengan lurus ke depan setinggi dada.",
+   "powod": "„resistansi” to błędna pisownia (resistensi) i niespójne z „karet” w pozostałych wskazówkach",
+   "waga": "niska"
+  },
+  {
+   "klucz": "tri.mis.archBack",
+   "rodzaj": "wskazowka",
+   "pl": "Wyginanie pleców w łuk.",
+   "tlumaczenie": "Melengkungkan punggung bawah.",
+   "poprawka": "Melengkungkan punggung.",
+   "powod": "dodano „bawah” (lędźwie), którego nie ma w źródle „wyginanie pleców w łuk”",
+   "waga": "niska"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}

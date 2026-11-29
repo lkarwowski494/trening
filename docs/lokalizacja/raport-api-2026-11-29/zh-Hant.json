@@ -1,0 +1,44 @@
+{
+ "jezyk": "zh-Hant",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "batch_id": "msgbatch_015SxMgiytsJjeNsTCfuFE5u",
+ "zdan": 1102,
+ "ok": 1099,
+ "uzycie": {
+  "we": 140575,
+  "wy": 11327
+ },
+ "uwagi": [
+  {
+   "klucz": "Pauza",
+   "rodzaj": "nowe",
+   "pl": "Pauza",
+   "tlumaczenie": "暫停",
+   "poprawka": "停頓",
+   "powod": "„Pauza” to tutaj faza ruchu (zatrzymanie w pozycji). „暫停” kojarzy się z przyciskiem pauzy treningu; „停頓” jednoznacznie oznacza zatrzymanie w ruchu.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zmniejsz powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zmniejsz powtórzenia o 1",
+   "tlumaczenie": "減少 1 次",
+   "poprawka": "次數減少 1",
+   "powod": "Etykieta VoiceOver. „減少 1 次” można zrozumieć jako „zmniejsz jeden raz”. Trzeba wprost wskazać, że chodzi o liczbę powtórzeń.",
+   "waga": "średnia"
+  },
+  {
+   "klucz": "Zwiększ powtórzenia o 1",
+   "rodzaj": "nowe",
+   "pl": "Zwiększ powtórzenia o 1",
+   "tlumaczenie": "增加 1 次",
+   "poprawka": "次數增加 1",
+   "powod": "Etykieta VoiceOver. „增加 1 次” można zrozumieć jako „zwiększ jeden raz”. Trzeba wprost wskazać, że chodzi o liczbę powtórzeń.",
+   "waga": "średnia"
+  }
+ ],
+ "brak_odpowiedzi": [],
+ "blad": null,
+ "kontrola_lokalna": []
+}
