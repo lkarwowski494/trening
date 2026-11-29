@@ -188,9 +188,9 @@ describe('przegląd tłumaczeń API: odpowiedź batcha (atrapa)', () => {
     const r = run(`console.log(JSON.stringify({ g: m.GORNA_GRANICA_USD, mt: m.maxTokensDlaGranicy(5001993, 34, 'claude-opus-5-5', 28), maly: m.maxTokensDlaGranicy(100000, 2, 'claude-opus-5-5', 28),
       zero: m.maxTokensDlaGranicy(20000000, 34, 'claude-opus-5-5', 28), dom: m.parsujArgumenty([]).gornaGranica, arg: m.parsujArgumenty(['--gorna-granica', '12']).gornaGranica }))`);
     expect(r.g).toBe(28); expect(r.dom).toBe(28); expect(r.arg).toBe(12);
-    /* liczby z przebiegu 46245426300: wejście 5 001 993 → 10,004 USD; (28 − 10,004) / 34 / (20 USD/mln × 0,5) = 52 929 */
-    expect(r.mt).toBe(52929); expect(r.maly).toBe(64000); expect(r.zero).toBe(0);
-    const g = run(`console.log(JSON.stringify(m.gornaGranicaUsd(5001993, 34, 52929, 'claude-opus-5-5')))`);
+    /* liczby z przebiegu 46245426300: wejście 5 001 993 × zapas 1,02 → 10,204 USD; (28 − 10,204) / 34 / (20 USD/mln × 0,5) = 52 340 (zaokr. w dół) */
+    expect(r.mt).toBe(52340); expect(r.maly).toBe(64000); expect(r.zero).toBe(0);
+    const g = run(`console.log(JSON.stringify(m.gornaGranicaUsd(5001993, 34, 52340, 'claude-opus-5-5')))`);
     expect(g).toBeLessThanOrEqual(28); expect(g).toBeGreaterThan(27.99);
     expect(() => run(`m.parsujArgumenty(['--gorna-granica', '0'])`)).toThrow();
   });
@@ -253,11 +253,11 @@ describe('przegląd tłumaczeń API: przebieg batcha z atrapą fetch', () => {
   };
   test('górna granica w przebiegu (KO-169, 29.11.2026): batch dostaje max_tokens z granicy; za mało miejsca na odpowiedź → STOP (kod 3) bez wysłania batcha', () => {
     const wynik = `[jsonl('en', '{}')].join('\\n')`;
-    /* count_tokens atrapy = 1000 → 0,002 USD; granica 0,2 USD → (0,2 − 0,002) / (20 USD/mln × 0,5) = 19 800 tokenów */
+    /* count_tokens atrapy = 1000 × 1,02 → 0,00204 USD; granica 0,2 USD → (0,2 − 0,00204) / (20 USD/mln × 0,5) = 19 796 tokenów */
     const a = uruchom(wynik, `'--limit', '1', '--gorna-granica', '0.2'`).r;
     const batch = a.wywolania.find((w: any) => w.url.endsWith('/messages/batches'));
-    expect(batch.cialo.requests[0].params.max_tokens).toBe(19800);
-    expect(a.logi.join('\n')).toMatch(/górna granica kosztu \(wejście \+ 1 × max_tokens 19800\): 0\.20 USD/);
+    expect(batch.cialo.requests[0].params.max_tokens).toBe(19796);
+    expect(a.logi.join('\n')).toMatch(/górna granica kosztu \(wejście \+ 1 × max_tokens 19796\): 0\.20 USD/);
     const b = uruchom(wynik, `'--limit', '1', '--gorna-granica', '0.1'`).r;
     expect(b.kodW).toBe(3); expect(b.wywolania.some((w: any) => w.url.endsWith('/messages/batches'))).toBe(false);
   });

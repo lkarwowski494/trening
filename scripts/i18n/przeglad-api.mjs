@@ -31,6 +31,8 @@ export const MAX_TOKENS = 64000;
  *  max_tokens żądań jest obniżany tak, żeby ta granica nie mogła zostać przekroczona; poniżej MIN_MAX_TOKENS — STOP (odpowiedzi byłyby ucinane). */
 export const GORNA_GRANICA_USD = 28;
 export const MIN_MAX_TOKENS = 16000;
+/** Zapas na wejście: count_tokens jest według dokumentacji API szacunkiem, rozliczenie może się nieco różnić. */
+export const ZAPAS_WEJSCIA = 1.02;
 export const OD_DOMYSLNIE = '8273448';
 export const WAGI = ['krytyczna', 'średnia', 'niska'];
 /** Założenia szacunku wyjścia (nie pomiar): zdanie „ok” ≈ 8 tokenów, poprawka ≈ 90; 20% zdań z poprawką; myślenie modelu ≈ 10 000 tokenów na żądanie. */
@@ -251,11 +253,11 @@ export function kosztRzeczywisty(raporty, model) {
 /** Największe max_tokens (≤ MAX_TOKENS), przy którym wejście + n żądań × max_tokens (cena Batch) ≤ granica USD. */
 export function maxTokensDlaGranicy(tokWe, n, model, granicaUsd) {
   const c = CENY[model]; if (!c) throw new Error(`nieznany model dla cennika: ${model}`);
-  const zostaje = granicaUsd - kosztUsd(tokWe, 0, model);
+  const zostaje = granicaUsd - kosztUsd(tokWe * ZAPAS_WEJSCIA, 0, model);
   if (n < 1 || zostaje <= 0) return 0;
   return Math.min(MAX_TOKENS, Math.floor((zostaje / n) / ((c.wy / 1e6) * RABAT_BATCH)));
 }
-export const gornaGranicaUsd = (tokWe, n, maxTok, model) => kosztUsd(tokWe, n * maxTok, model);
+export const gornaGranicaUsd = (tokWe, n, maxTok, model) => kosztUsd(tokWe * ZAPAS_WEJSCIA, n * maxTok, model);
 const cjk = (c) => (c >= 0x3040 && c <= 0x30ff) || (c >= 0x3400 && c <= 0x9fff) || (c >= 0xac00 && c <= 0xd7af) || (c >= 0xf900 && c <= 0xfaff);
 /** Przybliżenie liczby tokenów bez sieci (zawyżone celowo): znaki łacińskie ~2,8 znaku/token, inne alfabety ~1,7, CJK ~1 znak/token. */
 export function przyblizTokeny(tekst) {
