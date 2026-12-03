@@ -26,7 +26,7 @@ function sciaganie(cw, o) {
 export const WYJATKI = {};
 export const PRZYBLIZENIA = {
   'Lat Pulldown': 'przybliżenie: bez poduszki na uda (kontrakt nie ma takiego sprzętu), siedzisko i oparcie jako ławka 85°',
-  'Wide-Grip Pulldown Behind The Neck': 'przybliżenie: bez oparcia za plecami (drążek przechodzi za głową) i bez poduszki na uda; siedzisko jako ławka płaska, tułów pionowo, głowa pochylona w przód w fazie przejścia drążka',
+  'Wide-Grip Pulldown Behind The Neck': 'przybliżenie: bez oparcia za plecami (drążek przechodzi za głową) i bez poduszki na uda; siedzisko jako ławka płaska, tułów pionowo, głowa pochylona w przód w fazie przejścia drążka; kolumna wyciągu przed osobą, bloczek nad drążkiem na wysięgniku',
 };
 
 export function generuj() {
@@ -38,7 +38,7 @@ export function generuj() {
   G['V-Bar Pulldown'] = () => sciaganie('V-Bar Pulldown', { zr: 7, obrot: 0, sprzet: [], wyc: bar() });
   G['Single Arm Lat Pulldown'] = () => sciaganie('Single Arm Lat Pulldown', { zr: 22, obrot: 0, dx1: 16, dy1: -17, jedna: 'R', sprzet: [], wyc: { chwyt: 'uchwyt', trzyma: 'R' } });
   G['Full Range-Of-Motion Lat Pulldown'] = () => sciaganie('Full Range-Of-Motion Lat Pulldown', { zr: 28, obrot: 0, sprzet: [], wyc: { chwyt: 'uchwyt', dwa: true, z: 60, x: 24, y: 222 }, dx1: 14, dy1: -17 });
-  G['Wide-Grip Pulldown Behind The Neck'] = () => sciaganie('Wide-Grip Pulldown Behind The Neck', { zr: 42, dx0: -8, dx1: -12, dy1: 4.2, bump: -6, pulleyX: -38, bezOparcia: true, glowaU: (u) => 18 * Math.sin(Math.PI * u), sprzet: [], wyc: bar() });
+  G['Wide-Grip Pulldown Behind The Neck'] = () => sciaganie('Wide-Grip Pulldown Behind The Neck', { zr: 42, dx0: -8, dx1: -12, dy1: 4.2, bump: -6, pulleyX: 0, bezOparcia: true, glowaU: (u) => 18 * Math.sin(Math.PI * u), sprzet: [], wyc: bar({ kolumna: 65 }) }); /* KO-182 RF (03.12.2026, „1B”): kolumna przed osobą (przed kolanami, między stopami), bloczek nad drążkiem na wysięgniku — linka pionowo; było: bloczek i kolumna za plecami (x −38) */
   /* --- ściąganie prostymi rękami stojąc --- */
   G['Straight Arm Pulldown'] = () => { const p = 15; const m = [0, Y_STOJ]; const S0 = bark(m, p, 1); const zr = 12; const re = Math.sqrt(63.6 ** 2 - (19 - zr) ** 2);
     const fr = (u) => { const th = lerp(135, 15, u) * R; const rece = {}; for (const s of SIDES) { const sg = POL(s); rece[s] = { g: [S0[0] + re * Math.sin(th), S0[1] - re * Math.cos(th), sg * zr], pole: [0, -1, 0.3 * sg], obrot: 0 }; }

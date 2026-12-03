@@ -13,12 +13,14 @@ import type { Contact, Frame, Prop } from './scene';
 
 export const GEAR = ['sztanga', 'slupek', 'podloga', 'skrzynia', 'hantel', 'kettlebell', 'talerz', 'pilka_lekarska', 'smith', 'landmine', 'sciana', 'gryf_szesciokatny', 'lancuchy', 'wyciag', 'lawka', 'guma', 'pilka_gimnastyczna', 'rolka', 'dzwignia', 'modlitewnik', 'zawieszenie', 'lina_pionowa', 'sanie', 'poreczy', 'slizgacze', 'kolko', 'bosu', 'pas', 'walek_nadgarstkow', 'rzymska', 'kloda', 'opona', 'mlot', 'uprzaz_szyja'] as const;
 export type GearName = typeof GEAR[number];
-export type Gear = { rodzaj: GearName; x?: number; y?: number; h?: number; x0?: number; x1?: number; top?: number; talerze?: boolean; podazaZaChwytem?: boolean; trzyma?: 'obie' | 'R' | 'L'; dlugosc?: number; promien?: number; pionowo?: boolean; dzwon?: 'dol' | 'wzdluz' | 'tyl' | 'gora' | 'wzdluz_gora'; przesuniecie?: V3; hak?: number; z?: number; przed?: boolean; dwa?: boolean; chwyt?: typeof CABLE_ATTACH[number]; kat?: number; walki?: boolean; mocowanie?: typeof BAND_MOUNT[number]; tryb?: typeof LEVER_MODE[number]; punkt?: typeof LEVER_POINT[number]; siedzisko?: number; trzymanie?: typeof SLED_HOLD[number] };
+export type Gear = { rodzaj: GearName; x?: number; y?: number; h?: number; x0?: number; x1?: number; top?: number; talerze?: boolean; podazaZaChwytem?: boolean; trzyma?: 'obie' | 'R' | 'L'; dlugosc?: number; promien?: number; pionowo?: boolean; dzwon?: 'dol' | 'wzdluz' | 'tyl' | 'gora' | 'wzdluz_gora'; przesuniecie?: V3; hak?: number; z?: number; przed?: boolean; dwa?: boolean; chwyt?: typeof CABLE_ATTACH[number]; kat?: number; walki?: boolean; mocowanie?: typeof BAND_MOUNT[number]; tryb?: typeof LEVER_MODE[number]; punkt?: typeof LEVER_POINT[number]; siedzisko?: number; trzymanie?: typeof SLED_HOLD[number]; kolumna?: number };
 /** Pola sprzętu wprowadzone po pierwszej wersji kontraktu: dozwolone tylko dla rodzajów, które je wymieniają w `fields`. */
-export const GEAR_EXTRA_FIELDS = ['promien', 'pionowo', 'dzwon', 'przesuniecie', 'hak', 'z', 'przed', 'dwa', 'chwyt', 'kat', 'walki', 'mocowanie', 'tryb', 'punkt', 'siedzisko', 'trzymanie'] as const;
+export const GEAR_EXTRA_FIELDS = ['promien', 'pionowo', 'dzwon', 'przesuniecie', 'hak', 'z', 'przed', 'dwa', 'chwyt', 'kat', 'walki', 'mocowanie', 'tryb', 'punkt', 'siedzisko', 'trzymanie', 'kolumna'] as const;
 /** Długość siedziska ławki (cm). Minimum 2 cm = oparcie maszyny bez siedziska (hack squat, wahadło, przysiad leżąc: nieruchome oparcie pod plecami; recenzja ruchu 1.1, partia 2) — dłuższe siedzisko przenikałoby golenie. */
 export const SEAT_LEN = { min: 2, max: 70 } as const;
 export const BELL_MODES = ['dol', 'wzdluz', 'tyl', 'gora', 'wzdluz_gora'] as const;
+/** Najdłuższy wysięgnik od kolumny wyciągu do bloczka (cm) — konwencja rysunku (uproszczenie ilustracyjne; KO-182 RF, 03.12.2026). */
+export const CABLE_BOOM_MAX = 120;
 /** Osprzęt linki wyciągu: uchwyt (jeden na dłoń), lina (dwa końce), drążek (prosty, między dłońmi), kostka (opaska na kostkę). */
 export const CABLE_ATTACH = ['uchwyt', 'lina', 'drazek', 'kostka'] as const;
 /** Mocowanie gumy oporowej: zaczep (stały punkt x, y, z → dłonie), zaczep_kostki (stały punkt x, y, z → kostki; uginanie nogi, odwodzenie, kickback), stopy (guma pod stopami), kostki (pętla między kostkami), dlonie (guma między dłońmi), sztanga (od końców gryfu do punktu pod/nad). */
@@ -175,8 +177,8 @@ export const GEAR_KINDS: Record<GearName, GearKind> = {
   },
   wyciag: {
     nazwa: 'wyciąg',
-    caps: ['cable.high', 'cable.mid', 'cable.low', 'cable.dual', 'cable.row_seat', 'lat_pulldown', 'ankle_strap', 'cable.handles', 'cable.rope'], fields: ['z', 'dwa', 'chwyt'],
-    opis: 'wyciąg: kolumna z bloczkiem na wysokości y i linka do osprzętu w dłoniach albo na kostce (x, y, z, h, dwa, chwyt, trzyma)',
+    caps: ['cable.high', 'cable.mid', 'cable.low', 'cable.dual', 'cable.row_seat', 'lat_pulldown', 'ankle_strap', 'cable.handles', 'cable.rope'], fields: ['z', 'dwa', 'chwyt', 'kolumna'],
+    opis: 'wyciąg: kolumna z bloczkiem na wysokości y i linka do osprzętu w dłoniach albo na kostce (x, y, z, h, dwa, chwyt, trzyma, kolumna)',
     capLabel: { 'cable.high': 'wyciąg z bloczkiem wysokim', 'cable.mid': 'wyciąg z bloczkiem na średniej wysokości', 'cable.low': 'wyciąg z bloczkiem niskim', 'cable.dual': 'dwa wyciągi', 'cable.row_seat': 'stacja do wiosłowania (bloczek niski)', lat_pulldown: 'wyciąg górny do ściągania (bloczek wysoki)', ankle_strap: 'opaska na kostkę', 'cable.handles': 'uchwyty do linki', 'cable.rope': 'lina do wyciągu' },
     capNeed: { 'cable.high': `bloczek wysoki: y ${CABLE_Y.high[0]}–${CABLE_Y.high[1]} cm`, lat_pulldown: `bloczek wysoki: y ${CABLE_Y.high[0]}–${CABLE_Y.high[1]} cm`, 'cable.mid': `bloczek środkowy: y ${CABLE_Y.mid[0]}–${CABLE_Y.mid[1]} cm`, 'cable.low': `bloczek niski: y ${CABLE_Y.low[0]}–${CABLE_Y.low[1]} cm`, 'cable.row_seat': `bloczek niski: y ${CABLE_Y.low[0]}–${CABLE_Y.low[1]} cm`, 'cable.dual': 'dwa: true (dwa wyciągi)', ankle_strap: 'chwyt: "kostka"', 'cable.handles': 'chwyt: "uchwyt"', 'cable.rope': 'chwyt: "lina"' },
     capOk: (cap, g) => {
@@ -196,12 +198,15 @@ export const GEAR_KINDS: Record<GearName, GearKind> = {
       const x = g.x ?? 0, y = g.y ?? 20, h = g.h ?? 230; const kind = g.chwyt ?? 'uchwyt'; const ss = sidesOf(g);
       const at = (s: Side): V3 => kind === 'kostka' ? ankles[s] : grips[s];
       const attach = kind === 'uchwyt' ? 'handle' as const : kind === 'lina' ? 'rope' as const : kind === 'drazek' ? 'bar' as const : 'strap' as const;
-      if (g.dwa) return ss.flatMap((s): Prop[] => { const z = (s === 'R' ? 1 : -1) * Math.abs(g.z ?? EQUIP.cableSpan); return [{ k: 'tower', x, z, h, solid: true }, { k: 'cable', from: [x, y, z], to: at(s), attach, ends: [at(s)], solid: true }]; });
-      const z = g.z ?? 0; return [{ k: 'tower', x, z, h, solid: true }, { k: 'cable', from: [x, y, z], to: avg(ss.map(at)), attach, ends: ss.map(at), solid: true }];
+      /* KO-182 RF (03.12.2026): kolumna (pole kolumna) może stać gdzie indziej niż bloczek (x) — wysięgnik na wysokości bloczka; bez pola kolumna = x (rekwizyt bez zmian) */
+      const tower = (z: number): Prop => ({ k: 'tower', x: g.kolumna ?? x, z, h, solid: true, ...(g.kolumna !== undefined && g.kolumna !== x ? { wysiegnik: { x, y } } : {}) });
+      if (g.dwa) return ss.flatMap((s): Prop[] => { const z = (s === 'R' ? 1 : -1) * Math.abs(g.z ?? EQUIP.cableSpan); return [tower(z), { k: 'cable', from: [x, y, z], to: at(s), attach, ends: [at(s)], solid: true }]; });
+      const z = g.z ?? 0; return [tower(z), { k: 'cable', from: [x, y, z], to: avg(ss.map(at)), attach, ends: ss.map(at), solid: true }];
     },
     check: g => [
       ...(g.y !== undefined && (g.y < 5 || g.y > 240) ? [`sprzęt: wysokość bloczka y = ${g.y} cm poza przedziałem 5–240 cm`] : []),
       ...(g.h !== undefined && g.y !== undefined && g.h < g.y ? [`sprzęt: kolumna wyciągu h = ${g.h} cm niższa niż bloczek (y = ${g.y} cm)`] : []),
+      ...(g.kolumna !== undefined && Math.abs(g.kolumna - (g.x ?? 0)) > CABLE_BOOM_MAX ? [`sprzęt: kolumna wyciągu (kolumna = ${g.kolumna}) dalej niż ${CABLE_BOOM_MAX} cm od bloczka (x = ${g.x ?? 0}) — wysięgnik za długi`] : []),
       ...(g.chwyt === 'kostka' && !g.dwa && g.trzyma !== 'R' && g.trzyma !== 'L' ? ['sprzęt: opaska na kostkę (chwyt: "kostka") jednego wyciągu wymaga trzyma: "R" albo "L" (kostka tej nogi)'] : []),
     ],
     ref: () => {
@@ -210,6 +215,7 @@ export const GEAR_KINDS: Record<GearName, GearKind> = {
         `wyciag: kolumna stacji wyciągów w x (przód/tył), z (domyślnie 0) o wysokości h (domyślnie 230) z bloczkiem na wysokości y; linka biegnie prosto od bloczka do osprzętu i wyznacza KIERUNEK OPORU (ruch ćwiczenia ma być przeciw temu kierunkowi: linka napięta w całym zakresie). Wysokość bloczka wg możliwości katalogu ćwiczenia: niski y ${r('low')} cm (cable.low, cable.row_seat), środkowy ${r('mid')} cm (cable.mid), wysoki ${r('high')} cm (cable.high, lat_pulldown) — ćwiczenie z możliwości „wysoki” z y poza zakresem jest odrzucane.`,
         `wyciag, osprzęt (pole chwyt): "uchwyt" (domyślnie; kółko przy każdej dłoni), "lina" (dwa końce, lina rozwidla się od punktu między dłońmi), "drazek" (prosty drążek między dłońmi), "kostka" (opaska na kostce: trzyma "R" albo "L" wskazuje nogę; linka kończy się na kostce, kostka = cel linki, nie dłoń). Linka kończy się w punkcie osprzętu: środek między dłońmi (trzyma "obie"), jedna dłoń ("R"/"L") albo kostka.`,
         `wyciag dwa: true = dwa wyciągi, po jednym na dłoń: kolumny i bloczki w z = ±|z| (domyślnie ±${f1(EQUIP.cableSpan)} cm), każda linka do swojej dłoni (rozpiętki, wyciskanie na linkach; wymóg możliwości cable.dual). Jeden wyciąg (domyślnie): jeden bloczek w z (domyślnie 0).`,
+        `wyciag kolumna (opcjonalnie): położenie kolumny w osi x, gdy stoi gdzie indziej niż bloczek (np. ściąganie zza karku: kolumna przed osobą, bloczek nad głową); od kolumny do bloczka biegnie poziomy wysięgnik na wysokości y (najwyżej ${CABLE_BOOM_MAX} cm). Bez pola kolumna stoi pod bloczkiem (x).`,
         `wyciag, kolizje: ciało NIE przenika kolumny (prostopadłościan ${f1(EQUIP.towerW)} × ${f1(EQUIP.towerW)} cm) ani linki (poza ostatnimi ${f1(EQUIP.cableEnd)} cm przy dłoniach/kostce): ustaw osobę tak, by linka od bloczka do dłoni nie przechodziła przez tułów, głowę ani ramię (typowo stań przodem do kolumny w odległości 40–80 cm albo bokiem). Jedna kolumna na jeden wpis; kilka wpisów wyciag = kilka kolumn.`,
       ];
     },

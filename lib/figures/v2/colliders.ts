@@ -5,6 +5,7 @@
 import { distSegSeg, dist, sub, type V2, type V3 } from './math';
 import { BODY, GIRTH, SIDES, soleY, type Skeleton } from './skeleton';
 import { benchPolys, preacherPolys, hyperPolys, rollerAt, EQUIP } from './draw';
+import { TOWER_ARM_T } from './drawTower';
 import type { Collider, Frame, Prop } from './scene';
 
 export const TOL = {
@@ -67,7 +68,8 @@ export function equipColliders(props: Prop[]): Collider[] {
       case 'cable': { /* tylko linka z danych kontraktu (solid); ostatnie EQUIP.cableEnd cm przy osprzęcie (dłonie, kostka) bez kolidera */
         if (!p.solid) break; const d = sub(p.to, p.from); const l = Math.hypot(...d) || 1; const k = Math.max(0, l - (p.free ?? EQUIP.cableEnd)) / l;
         c.push({ k: 'capsule', id: 'cable', a: p.from, b: [p.from[0] + d[0] * k, p.from[1] + d[1] * k, p.from[2] + d[2] * k], r: EQUIP.cableR }); break; }
-      case 'tower': if (p.solid) c.push(prism('tower', rectPoly(p.x - EQUIP.towerW / 2, 0, p.x + EQUIP.towerW / 2, p.h), p.z - EQUIP.towerW / 2, p.z + EQUIP.towerW / 2)); break;
+      case 'tower': if (!p.solid) break; c.push(prism('tower', rectPoly(p.x - EQUIP.towerW / 2, 0, p.x + EQUIP.towerW / 2, p.h), p.z - EQUIP.towerW / 2, p.z + EQUIP.towerW / 2));
+        if (p.wysiegnik) { const t = EQUIP.towerW * TOWER_ARM_T, w = p.wysiegnik; c.push(prism('towerArm', rectPoly(Math.min(w.x, p.x), w.y, Math.max(w.x, p.x), w.y + t), p.z - t / 2, p.z + t / 2)); } break; /* wysięgnik do bloczka (KO-182 RF, 03.12.2026) */
       case 'ball': c.push({ k: 'capsule', id: p.held === false ? 'gymBall' : 'ball', a: p.c, b: p.c, r: p.r ?? (p.held === false ? EQUIP.gymBallR : EQUIP.medBallR) }); break;
       case 'dome': c.push({ k: 'capsule', id: 'gymBall', a: p.c, b: p.c, r: p.r }); break;
       case 'hyper': { const hp = hyperPolys(p); c.push(prism('hyperPad', hp.pad, -EQUIP.hyperW / 2, EQUIP.hyperW / 2)); if (p.roller) c.push({ k: 'capsule', id: 'hyperRoller', a: [p.roller[0], p.roller[1], -EQUIP.rollerHalf], b: [p.roller[0], p.roller[1], EQUIP.rollerHalf], r: EQUIP.rollerR }); break; }
