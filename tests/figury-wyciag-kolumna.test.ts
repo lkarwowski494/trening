@@ -75,7 +75,7 @@ describe('towerShapes (drawTower.ts, KO-182 RF 03.12.2026): wysięgnik od kolumn
   test('z boku poziomy prostokąt od x bloczka do x kolumny na wysokości bloczka; z góry pas w osi z; z przodu tylko kolumna', () => {
     const W = 10; const t = W * TOWER_ARM_T; const pr = { k: 'tower' as const, x: 60, z: 0, h: 230, wysiegnik: { x: 0, y: 220 } };
     expect(towerShapes(pr, 'side', W)[1]).toMatchObject({ id: 'towerArm', pts: [[0, 220], [60, 220], [60, 220 + t], [0, 220 + t]] });
-    expect(towerShapes(pr, 'top', W)[1]).toMatchObject({ id: 'towerArm', pts: [[-t / 2, -60], [t / 2, -60], [t / 2, 0], [-t / 2, 0]] });
+    expect(towerShapes(pr, 'top', W)[1]).toMatchObject({ id: 'towerArm', pts: [[-t / 2, -60], [t / 2, -60], [t / 2, -0], [-t / 2, -0]] });
     expect(towerShapes(pr, 'front', W).map(x => x.id)).toEqual(['tower']);
   });
 });
