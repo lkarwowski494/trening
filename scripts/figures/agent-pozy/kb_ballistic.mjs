@@ -82,9 +82,9 @@ function swing(cw, { jedna = false, sprz }) {
 }
 
 const RACK_R = { psi: -90, th: 132, z: 18 }; /* ciężar przy barku: ramię w dół, przedramię w górę, dłoń na wysokości barku */
-const WOLNA = (psi = -70, th = 25) => ({ psi, th, z: 26 }); /* wolna ręka: wzdłuż tułowia, lekko od ciała */
+const WOLNA = (psi = -90, th = 18) => ({ psi, th, z: 26 }); /* wolna ręka: swobodny zwis wzdłuż ciała, łokieć lekko zgięty (KO-182, 03.12.2026: dawniej −70°/25° — ręka sztywno skośnie w przód przez cały cykl; karta milczy o wolnej ręce — bez twierdzenia o technice) */
 const NAD = { psi: 74, th: 10, z: 19 }; /* ręka prosta nad głową (bark < 170°) */
-const wl = (o) => (o.jedna ? { rl: WOLNA(o.wpsi ?? -70) } : {});
+const wl = (o) => (o.jedna ? { rl: WOLNA(o.wpsi) } : {});
 const dwa = (o, ra) => ({ ra: { ...ra }, ...wl(o) });
 
 /** W1-r2 (recenzja r2, 09.11.2026): ramię w układzie tułowia ({ rel: [w górę wzdłuż tułowia, do przodu] od barku, pole, z }), żeby ciężar w ciągu jechał blisko ciała, a nie po łuku przed nim.
@@ -126,7 +126,7 @@ function naped(o) {
     { al: 12, k: 30, pitch: 22, ra: pociag(o), kz: 0.7, zs: zsN(o) },
     { al: 6, k: 14, pitch: 6, ra: wyprost(o), kz: 0.3, zs: zsN(o) },
   ];
-  const rl = (x) => (o.jedna ? { rl: WOLNA(o.wpsi ?? -70) } : { rl: { ...x.ra } });
+  const rl = (x) => (o.jedna ? { rl: WOLNA(o.wpsi) } : { rl: { ...x.ra } });
   return [0, 0.25, 0.5, 0.75, 1].map((t) => { const x = t <= 0.5 ? mix(S[0], S[1], t * 2) : mix(S[1], S[2], (t - 0.5) * 2); return wR({ ...x, ...rl(x) }); });
 }
 const PRZY_CIELE = { rel: [-36, 14], pole: [0.3, -1, 0.7], z: 19 }; /* łokieć zgięty przy żebrach, ciężar na wysokości mostka tuż przy tułowiu */

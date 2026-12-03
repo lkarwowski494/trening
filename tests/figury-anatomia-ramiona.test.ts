@@ -78,3 +78,17 @@ describe('KO-182 (03.12.2026, „1B”): Lunge Pass Through — łokieć bez prz
     expect(kb[0]).toBeGreaterThan(Math.min(noga.hip[0], noga.knee[0])); expect(kb[0]).toBeLessThan(Math.max(noga.hip[0], noga.knee[0])); /* między biodrem a kolanem */
   });
 });
+
+/* 5. Kettlebell jednorącz — wolna ręka sztywno skośnie w przód-dół przez cały cykl (RW2 75%). Karta milczy o wolnej ręce (kbb.*), więc tylko swobodny zwis
+ *    (ramię blisko pionu, łokieć lekko zgięty we właściwą stronę) — bez twierdzenia o technice; czy ma naśladować zamach kettlebella — otwarte pytanie. */
+const JEDNORACZ_KB = ['Kettlebell Clean', 'Kettlebell Snatch', 'One-Arm Kettlebell Clean and Jerk', 'One-Arm Kettlebell Jerk', 'One-Arm Kettlebell Push Press', 'One-Arm Kettlebell Split Jerk'];
+describe('KO-182 (03.12.2026, „1B”): kettlebell jednorącz — wolna ręka zwisa swobodnie', () => {
+  test.each(JEDNORACZ_KB)('%s: ramię wolnej (lewej) ręki ≤ 10° od pionu w widoku z boku i łokieć zgięty we właściwą stronę', (key) => {
+    const zle: string[] = [];
+    for (const { f, u, e } of klatki(key)) {
+      const A = f.sk.arms.L; const v = sub(A.elbow, A.shoulder); const odPionu = Math.abs((Math.atan2(v[0], -v[1]) * 180) / Math.PI); /* w płaszczyźnie strzałkowej (widok z boku); odwiedzenie do z = 26 cm nie liczy się */ const d = kierunkiStawow(f.sk, 'L').lokiec;
+      if (odPionu > 10 || (d.flex > PROGI_ANATOMII.przeprost && d.dev > PROGI_ANATOMII.lokiecKierunek)) zle.push(`${e ?? 'poprawna'} u=${u}: ramię ${odPionu.toFixed(0)}° od pionu, łokieć ${d.dev.toFixed(0)}°`);
+    }
+    expect(zle).toEqual([]);
+  });
+});
