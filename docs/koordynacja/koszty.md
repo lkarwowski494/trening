@@ -108,3 +108,4 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RA session_01T66VBwdfydnRL6vMbbnGJJ | 08 programista (naprawa grafik: ramiona/gryf/KB) | — (KO-185) | 17,91 | ~80 | 03.12 11:31 → 2 pytania STOP (11:48, 12:01) → 138d1f4c przekazanie 12:51 | odpowiedzi koordynatora ~10 min | 26+3+1+6+2 ćw. naprawione; Clean and Jerk → backlog |
 | RB session_01T66VBzSHCV61df9JbL1qU3 | 08 programista (naprawa grafik: reszta rodzin) | — (KO-185) | 19,27 | ~93 | 03.12 11:31 → pytanie 11:40 → 3a0a62f przekazanie 13:04 | odpowiedź koordynatora ~5 min | 11 pozycji naprawionych; Pulldown → RF |
 | RE session_01T66VBw3qzP9B5f6c63H15G | 08 programista (naprawa grafik: olimpijskie + Seated Barbell Twist) | — (KO-185) | — | — | 03.12 12:54 → | — | w toku |
+| RF session_01T66VBwFXxJFs54rKG7SXpM | 08 programista (naprawa grafik: kolumna wyciągu) | — (KO-185) | — | — | 03.12 13:05 → | — | w toku |
