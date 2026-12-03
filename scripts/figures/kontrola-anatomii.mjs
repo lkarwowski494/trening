@@ -63,7 +63,7 @@ export function kontrolaWszystkich({ v2, K, G }) {
 
 /** Arkusz grafiki v2: 8 klatek cyklu w każdym widoku z nałożonym śladem toru (trailFor), osobny wiersz dla pozy błędu ze znaleziskiem. */
 function arkuszV2(v2, K, pal, g) {
-  const spec = v2.shownFigureSpec(g.cwiczenia[0]); const span = spec.static ? 0 : v2.loopSpan(spec);
+  const spec = K.kontrolowanaSpec(g.cwiczenia[0]); /* także rodziny ukryte do recenzji (wariant C KO-183, 03.12.2026) */ const span = spec.static ? 0 : v2.loopSpan(spec);
   const us = spec.static ? [1] : Array.from({ length: 8 }, (_, i) => Math.round(span * i / 7 * 1000) / 1000);
   const bledy = [...new Set(g.znaleziska.filter(z => z.blad).map(z => z.blad))];
   const rows = [];

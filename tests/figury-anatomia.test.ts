@@ -1,25 +1,26 @@
 /*
  * Strażnik anatomii grafik ćwiczeń (KO-182; decyzja właściciela 03.12.2026: „A ale dla wszystkich ćwiczeń” — automatyczna kontrola geometrii + przegląd
  * wzrokowy; zgłoszenie z TestFlight: Hip Thrust — „ręce są wywinięte. Nie tylko tam.”). Kontrola: lib/figures/kontrolaAnatomii.ts (punkty rysunku,
- * każda próbka animacji co 5%, poza poprawna i pozy błędów). Każda grafika pokazywana w aplikacji i na stronie (v2 z recenzją; v1 bez v2) —
+ * każda próbka animacji co 5%, poza poprawna i pozy błędów). Każda grafika ćwiczenia (v2 z rodziny „ready” — także ukrytej do recenzji, wariant C KO-183
+ * 03.12.2026 — bez V2_WSTRZYMANE; v1 bez v2) —
  * lista znalezisk ćwiczenia musi być równa wpisowi w tests/figury-anatomia-wyjatki.json (nowe znalezisko albo znikający wpis = przegląd i zmiana listy).
  * Raport: docs/research/figury-kontrola-anatomii-2026-12.md (node scripts/figures/kontrola-anatomii.mjs --raport).
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { assignAll, figureWithheld, figureSpec, shownFigureSpec, frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2';
+import { assignAll, figureWithheld, figureSpec, frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2';
 import { resolveFigure, type FigDef } from '@/lib/figures/geom';
 import { FIG_DATA } from '@/lib/figures';
 import { CUE_DATA } from '@/lib/cues';
 import {
-  PROGI_ANATOMII, REGULY, bledyPozy, idZnaleziska, kierunkiStawow, kontrolaKlatki, kontrolaV1, kontrolaV2, podpisGrafiki, probkiU, przeniesionyKierunek, zbiorczo, zgiecie, type Regula,
+  PROGI_ANATOMII, REGULY, bledyPozy, kontrolowanaSpec, idZnaleziska, kierunkiStawow, kontrolaKlatki, kontrolaV1, kontrolaV2, podpisGrafiki, probkiU, przeniesionyKierunek, zbiorczo, zgiecie, type Regula,
 } from '@/lib/figures/kontrolaAnatomii';
 
 type Wpis = { znaleziska: string[]; powod: string };
 const WYJATKI: Record<string, Wpis> = JSON.parse(fs.readFileSync(path.join(__dirname, 'figury-anatomia-wyjatki.json'), 'utf8')).wyjatki;
 const own = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k);
 
-/** Znaleziska każdego ćwiczenia z grafiką (v2 pokazywana albo v1 pokazywana zamiast niej — jak components/ExerciseCues.tsx). */
+/** Znaleziska każdego ćwiczenia z grafiką (v2 objęta kontrolą — kontrolowanaSpec — albo v1 pokazywana zamiast niej — jak components/ExerciseCues.tsx). */
 function wszystkie(): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const key of Object.keys(assignAll()).sort()) {
@@ -54,9 +55,9 @@ describe('KO-182 (03.12.2026): kontrola anatomii wszystkich grafik', () => {
   it('zdrowy przypadek: Biceps Curl (hantle) — bez znalezisk', () => {
     expect(WYNIK['Biceps Curl (hantle)']).toEqual([]);
   });
-  it('sprawdza wszystkie pokazywane grafiki (v2 aplikacja i strona + v1 bez v2)', () => {
+  it('sprawdza wszystkie grafiki (v2 — także rodzin ukrytych do recenzji, wariant C KO-183 03.12.2026 — i v1 bez v2)', () => {
     expect(Object.keys(WYNIK).length).toBeGreaterThan(500);
-    expect(Object.keys(WYNIK).filter(k => !shownFigureSpec(k))).toEqual(['Calf Press (leg press)', 'Rowing Machine', 'Triceps Dips (ławka)']);
+    expect(Object.keys(WYNIK).filter(k => !kontrolowanaSpec(k))).toEqual(['Calf Press (leg press)', 'Rowing Machine', 'Triceps Dips (ławka)']);
   });
   it('lista znalezisk każdego ćwiczenia = wpis w figury-anatomia-wyjatki.json (nowe znalezisko → przegląd; poprawione → usuń wpis)', () => {
     const nowe: string[] = [], znikniete: string[] = [];
@@ -100,7 +101,7 @@ describe('KO-182: zasady kontroli (geometria)', () => {
   });
   it('podpis, próbki i pozy błędów: ta sama grafika = ten sam podpis; 21 próbek pętli co 5%', () => {
     const a = KONTROLNY;
-    expect(podpisGrafiki(a)).toBe(podpisGrafiki(a)); expect(podpisGrafiki(a)).not.toBe(podpisGrafiki(shownFigureSpec('Biceps Curl (hantle)')!));
+    expect(podpisGrafiki(a)).toBe(podpisGrafiki(a)); expect(podpisGrafiki(a)).not.toBe(podpisGrafiki(figureSpec('Biceps Curl (hantle)')!));
     expect(probkiU()).toHaveLength(21); expect(probkiU(2)[20]).toBe(2);
     expect(bledyPozy(a).length).toBeGreaterThan(0);
   });
