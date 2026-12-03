@@ -2,7 +2,7 @@
 // Pozy WYLICZONE z modelu: układ klatki piersiowej z silnika (trunkAxes: skłon boczny, skręt, obrót), chwyty rąk wyrażone w tym układzie (ciężar podąża za klatką), miednica i nogi nieruchome (nogi z hipY).
 // Błędów katalogu rodzina nie ma (mis.jerk to tempo, bez animacji): bledy: [].
 import { v2, BODY, R, r1, lerp, lerp3, ease, HIP, K, poza, PODLOGA, hipY, klatkaPiersiowa, kolano2D, dNogi, rPlan } from './dol.mjs';
-import { dChwytu, BODY as BODY_ } from './model.mjs';
+import { dChwytu, BODY as BODY_, chwytPlecy } from './model.mjs';
 
 export const RODZINA = 'core_standing';
 const US = [0, 0.25, 0.5, 0.75, 1];
@@ -27,6 +27,9 @@ const nieDalej = (S, g, d = D) => { const v = sub(g, S); const l = Math.hypot(..
 const rekaWisi = (S, z, d = D) => { const dz = z - S[2]; const ly = Math.sqrt(Math.max(1, d * d - dz * dz)); return [S[0], S[1] - ly, z]; };
 const biodro = (st, sg) => ({ g: [st.m[0] + 2, st.m[1] + 2, sg * (HIP() + 11)], pole: [0, -0.3, sg] });
 const sprzetBaza = () => [PODLOGA(-130, 150)];
+/** Sztanga na plecach (KO-182, 03.12.2026): rozstaw dłoni i biegun łokcia z szablonu wspólnego (chwytPlecy = rig przysiadu przy tułowiu pionowym), biegun obrócony
+ *  z klatką piersiową (skręt, skłon boczny) — dawniej kopia ±32 cm i biegun w świecie [−0,7, −1, 0,5] (łokieć przed klatką). */
+const plecy = (c, sg) => { const b = chwytPlecy(0, sg); const P = b.pole; return { z: b.z, pole: [0, 1, 2].map((i) => c.front[i] * P[0] + c.up[i] * P[1] + c.right[i] * P[2]) }; };
 
 /** Pozy z funkcji klatek: fr(u) → klatka kontraktu. */
 const zloz = (cw, sprzet, fr, us = US) => poza(RODZINA, cw, sprzet, us.map(fr), []);
@@ -42,7 +45,7 @@ function sklonHantel(cw, o = {}) {
 /** Skłon boczny ze sztangą na barkach (chwyt szeroko), skłon w prawo. */
 function sklonSztanga(cw) {
   const st = stanie(14);
-  const fr = (u) => { const lean = 28 * a01(u); const c = klatkaPiersiowa(st.m, 0, { lean }); const y0 = c.pt(2, -12.8, 0)[1]; const g = (sg) => { const q = c.pt(2, -12.8, sg * 32); return { g: [q[0], y0, q[2]], pole: [-0.7, -1, sg * 0.5] }; }; /* sztanga pozostaje pozioma (chwyt ±0,6 cm od osi), tułów się pochyla */
+  const fr = (u) => { const lean = 28 * a01(u); const c = klatkaPiersiowa(st.m, 0, { lean }); const y0 = c.pt(-3, -12.8, 0)[1]; const g = (sg) => { const b = plecy(c, sg); const q = c.pt(-3, -12.8, b.z); return { g: [q[0], y0, q[2]], pole: b.pole }; }; /* sztanga pozostaje pozioma (chwyt ±0,6 cm od osi), tułów się pochyla */
     return K({ u, m: st.m, p: 0, head: 0, lean, R: st.R, L: st.L, hr: g(1), hl: g(-1) }); };
   return zloz(cw, [...sprzetBaza(), { rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }], fr);
 }
@@ -88,7 +91,7 @@ function russianTwist(cw) {
 }
 function skretSztanga(cw) {
   const top = 46; const m = [0, top + 11.8]; const ak = (sg) => ({ a: [40, 7, sg * 10], pod: 0, rot: 10, pole: [1, 0.4, sg * 0.05] });
-  const fr = (u) => { const tw = lerp(-36, 36, a01(u)); const c = klatkaPiersiowa(m, 0, { twist: tw }); const g = (sg) => ({ g: c.pt(2, -12.8, sg * 32), pole: [-0.7, -1, sg * 0.5] });
+  const fr = (u) => { const tw = lerp(-36, 36, a01(u)); const c = klatkaPiersiowa(m, 0, { twist: tw }); const g = (sg) => { const b = plecy(c, sg); return { g: c.pt(-3, -12.8, b.z), pole: b.pole }; }; /* gryf 3 cm pod linią barków, jak w lunge i calf_raise */
     return K({ u, m, p: 0, head: 0, twist: tw, R: ak(1), L: ak(-1), hr: g(1), hl: g(-1) }); };
   return zloz(cw, [PODLOGA(-120, 140), { rodzaj: 'skrzynia', x0: -30, x1: 8, top }, { rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }], fr);
 }

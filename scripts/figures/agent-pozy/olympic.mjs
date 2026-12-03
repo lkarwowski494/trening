@@ -53,6 +53,10 @@ function kor(p) {
 const PODEXT = -48; /* podbicie pięty przy wyproście na palcach, rwania (stopień) */
 const PODEXT_ZARZUT = -40; /* zarzuty: mniejsze podbicie, bo przesunięcie kostki (palce stoją, R6) nie może pochylić nogi tak, by biodro prostowało się > 10° po zgięciu łokci (reguła rece_proste_do_wyprostu); pomiar 04.11.2026: -40…-44 daje 24/24, -36 i mniej pada */
 const BAR0 = 22.5;
+/** Biegun łokcia w ciągu (KO-182, 03.12.2026, „1B”; karta olympic.legsFirst: „ręce zostają proste”): ręka z zasięgiem 63,2 cm ma ok. 18° zgięcia, więc biegun wyznacza, w którą
+ *  stronę „wygina się” łokieć. Dawny [0; −1; 0,25] leżał prawie wzdłuż ramienia i przyśrodkowo od skośnej linii bark–dłoń (rwanie: dłonie 40 cm od osi) → łokieć wygięty do środka,
+ *  przedramię ku tyłowi ramienia (kontrola anatomii: 16–19° w złą stronę w 11 ćwiczeniach). Biegun w tył i na zewnątrz — łokcie skierowane na boki, jak przy prostych rękach w nachwycie. */
+const POLE_CIAG = [-0.3, -1, 1];
 const SHRUG_STANIE = { al: 3, k: 12, x: 13 }; const SHRUG_UGIECIE = { al: 8, k: 26, x: 12 }; const SHRUG_Y = [78, 73];
 const SHRUG = 5; /* uniesienie barków (cm) w wzruszeniu: w granicach kontraktu (−3…+6) */ /* środek sztangi na podłodze (promień talerza) */
 
@@ -83,6 +87,7 @@ function ciag(o) {
     W.push(ext({ pitch: e.pitch, shrug: SHRUG, A: stopa(PE, 0.1, 1), bar: bar((sn ? 96 : 91) - 2.1, 18.5) })); /* wzruszenie na końcu: palce na podłodze (≤ 1 cm) */
     for (const w of W) w.shrug = w.shrug ?? 0; /* pole uniesienieBarkow w każdej klatce (brak pola = wartość z najbliższej klatki, nie zero) */
   }
+  for (const w of W) if (w !== e && w.ra.pole[1] === -1) w.ra.pole = POLE_CIAG; /* KO-182: ciąg (ręce proste) — łokieć w tył i na zewnątrz; klatka wyprostu bez zmian (obrót pod sztangę) */
   return W;
 }
 
@@ -124,12 +129,12 @@ function podSztangeNadMuscle(W, kon, z) {
   W.push(wp({ al: 13, k: 42, pod: 0, A: [0, 7], w: 0.15, bar: [14, 150], rel: [48, 16], pitch: 4, z, pole: [0, -0.3, 1], zs: kon.zbR }));
   W.push(kon);
 }
-const gotowe = (cw, sprz, W) => {
+const gotowe = (cw, sprz, W, n = 12) => {
   const tk = wczytajTeksty(); for (const c of bledyCwiczenia(cw)) POMINIETE_BLEDY[cw] = (POMINIETE_BLEDY[cw] ? POMINIETE_BLEDY[cw] + '; ' : '') + (tk[c] ? `błąd „${c}” (rząd błędu do wygenerowania — grupa błędu nieokreślona w danych sensu dla tego ćwiczenia)` : `błąd „${c}” bez opisu w lib/cues/text/pl.json — nie rysowany (reguła jakości etykieta_bledu); generator narysuje go po wdrożeniu tekstu`);
   const wagi = W.slice(1).map((w, i) => (W[i].ra.w === 1 && w.ra.w === 1 ? 2 : 1)); /* odcinki z prostymi rękami (sztanga w świecie): więcej klatek, bo kąt łokcia nieliniowo zależy od interpolacji */
   /* uniesienie barków (poza@2): barki jadą w górę, więc chwyt zakotwiczony w świecie unosi się o tyle samo (ręce zostają proste, sztanga wisi na rękach) */
   const buduj = (p0) => { const p = kor(p0); if (p.shrug === undefined) return P(p); if (!p.shrug) { const k0 = P(p); for (const s of ['R', 'L']) k0.rece[s].uniesienieBarkow = 0; return k0; } const ra = { ...p.ra, g: [p.ra.g[0], p.ra.g[1] + p.shrug], w: Math.min(p.ra.w, 0.998) }; /* w < 0,999: pochylenie tułowia z parametru, nie z zasięgu (P) */ const k = P({ ...p, ra, rl: ra }); for (const s of ['R', 'L']) k.rece[s].uniesienieBarkow = r1(p.shrug); return k; };
-  const r = ruch(W, buduj, { rodzina: RODZINA, cw, sprzet: sprz, wagiOdcinkow: wagi });
+  const r = ruch(W, buduj, { rodzina: RODZINA, cw, sprzet: sprz, wagiOdcinkow: wagi, n });
   if (process.env.DBG_OLY) console.error(cw, 'szczyt', r.szczyt.toFixed(1), 'droga', r.suma.toFixed(0), 'klatek', r.klatki.length);
   return zbuduj({ rodzina: RODZINA, cwiczenie: cw, sprzet: sprz, klatki: r.klatki, bledy: [] });
 };
@@ -201,12 +206,18 @@ function muscleSnatch(cw) {
   return gotowe(cw, SPRZ(), W);
 }
 function cleanJerk(cw) {
-  const W = ciag({ start: 'podloga', koniec: 'rack', extDy: 0.9 }); /* poprawka 3: wspięcie 0,9 cm nad stykiem (cały ciąg w 16% ruchu: interpolacja pięty przy 0,4 cm podcinała palce pod podłogę) */ podSztanga(W, lapRack("power")); W.splice(5, 1); W[5].ra.pole = [0.75, -0.3, -0.2]; W[5].ra.rel = [9.5, 11.4]; W[5].ra.g = [13.4, W[5].ra.g[1]]; /* C&J (bez pierwszego kroku wejścia): drugi krok bliżej przyjęcia, łokcie jak w zarzucie i gryf 1,8 cm dalej od tułowia: interpolacja do przyjęcia nie przecina ramienia ani tułowia (poprawka 3) */
+  /* KO-182 (03.12.2026, „1B”): zarzut jak Power Clean, z pełnym wejściem pod sztangę — podciągnięcie „łokcie wysoko i na boki” (biegun [0,2; −0,9; 0,3] → [0,7; −0,3; 0,9]), potem
+   * łokcie obracają się do przodu pod gryf. Wcześniej (limit 12 klatek) krok podciągnięcia był usunięty i biegun łokcia przechodził wprost z „w dół” do „przód i do środka”
+   * przez prawie prostą rękę → łokieć do 105° w złą stronę (RW2) i ramię przez gryf. Ruch z deklaracją „dynamiczne” ma limit klatek CONTRACT.frames.maxDynamic (20). */
+  const W = ciag({ start: 'podloga', koniec: 'rack', extDy: 0.9 }); /* poprawka 3: wspięcie 0,9 cm nad stykiem (interpolacja pięty przy 0,4 cm podcinała palce pod podłogę) */ podSztanga(W, lapRack('power'));
   const zs16 = (w) => { w.zbR = 16; w.zbL = 16; return w; }; /* R6: rozstaw stóp jak w przyjęciu zarzutu (16 cm) — stopy stoją, nie suną się na boki */
-  W.push(zs16(RACK_STOJ({ al: 4, k: 12, pitch: 2, pole: RACK_POLE }))); /* po zarzucie: wstanie ze sztangą na barkach (recenzja p4a: podrzut nie rusza wprost z przysiadu) */
+  /* po zarzucie: wstanie ze sztangą na barkach (recenzja p4a: podrzut nie rusza wprost z przysiadu); łokcie schodzą do ustawienia podrzutu już przy wstawaniu (jak w Power Jerk:
+   * RACK_POLE_PODRZUT) — razem z ruchem miednicy, nie osobno w ugięciu, żeby droga najszybszego punktu zmieściła się w limicie ciągłości (16 cm na 1/48 ruchu) */
+  W.push(zs16(RACK_STOJ({ al: 4, k: 12, pitch: 2 })));
   W.push(zs16(DIP(38)), zs16(WYBICIE()), lapNad('split', 25)); lotPodrzutu(W, 'split');
-  return gotowe(cw, SPRZ(), W);
+  return gotowe(cw, SPRZ(), W, CJ_KLATKI);
 }
+const CJ_KLATKI = 20; /* = CONTRACT.frames.maxDynamic; przy 16–18 klatkach skok 18–19 cm na 1/48 ruchu (pomiar 03.12.2026) */
 
 export function generuj() {
   const G = {};

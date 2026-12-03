@@ -8,43 +8,8 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Barbell Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Bent Press": {
    "znaleziska": [
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Block Clean": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Block Power Clean": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Block Power Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Block Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
     "lokiec-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
@@ -67,13 +32,6 @@
    "znaleziska": [
     "kolano-kierunek/L",
     "kolano-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Clean and Jerk": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   },
@@ -107,20 +65,6 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Hang Clean": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Hang Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Kettlebell Windmill": {
    "znaleziska": [
     "lokiec-kierunek/R"
@@ -128,20 +72,6 @@
    "powod": "do naprawy — KO-182"
   },
   "Kneeling High Pulley Row": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Muscle Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Power Snatch": {
    "znaleziska": [
     "lokiec-kierunek/L",
     "lokiec-kierunek/R"
@@ -177,20 +107,6 @@
   "Single Arm RDL (hantel/linka)": {
    "znaleziska": [
     "roundBack:lokiec-kierunek/L"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Snatch Pull": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Split Snatch": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   },
