@@ -107,15 +107,6 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Glute Bridge (sztanga)": {
-   "znaleziska": [
-    "data:0:lokiec-kierunek/L",
-    "data:0:lokiec-kierunek/R",
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Hang Clean": {
    "znaleziska": [
     "lokiec-kierunek/L",
@@ -125,15 +116,6 @@
   },
   "Hang Snatch": {
    "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Hip Thrust (sztanga)": {
-   "znaleziska": [
-    "data:0:lokiec-kierunek/L",
-    "data:0:lokiec-kierunek/R",
     "lokiec-kierunek/L",
     "lokiec-kierunek/R"
    ],
@@ -204,15 +186,6 @@
   "Single Arm RDL (hantel/linka)": {
    "znaleziska": [
     "roundBack:lokiec-kierunek/L"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Smith Machine Hip Thrust": {
-   "znaleziska": [
-    "data:0:lokiec-kierunek/L",
-    "data:0:lokiec-kierunek/R",
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   },

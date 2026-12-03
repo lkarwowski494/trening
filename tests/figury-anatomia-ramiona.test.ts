@@ -49,3 +49,16 @@ describe('KO-182 (03.12.2026, „1B”): sztanga na plecach — łokcie w dół 
     }
   });
 });
+
+/* 2. Most biodrowy ze sztangą — łokcie wygięte odwrotnie (zgłoszenie właściciela z TestFlight: „ręce są wywinięte”; RW2 95%): biegun łokcia ku sufitowi. */
+describe('KO-182 (03.12.2026, „1B”): Hip Thrust / Glute Bridge ze sztangą — łokieć ku podłodze (tył ramienia), przedramię ku przodowi ciała', () => {
+  test.each(['Hip Thrust (sztanga)', 'Glute Bridge (sztanga)', 'Smith Machine Hip Thrust'])('%s: łokieć po stronie pleców od linii bark–dłoń i zgięty we właściwą stronę', (key) => {
+    const zle: string[] = [];
+    for (const { f, u, e } of klatki(key)) for (const s of SIDES) {
+      const A = f.sk.arms[s]; const mid = [(A.shoulder[0] + A.grip[0]) / 2, (A.shoulder[1] + A.grip[1]) / 2, (A.shoulder[2] + A.grip[2]) / 2] as [number, number, number];
+      const tyl = dot(sub(A.elbow, mid), f.sk.front); const d = kierunkiStawow(f.sk, s).lokiec;
+      if (tyl > 0 || (d.flex > PROGI_ANATOMII.przeprost && d.dev > PROGI_ANATOMII.lokiecKierunek)) zle.push(`${e ?? 'poprawna'} u=${u} ${s}: łokieć ${tyl.toFixed(1)} cm ku przodowi, odchylenie ${d.dev.toFixed(0)}°`);
+    }
+    expect(zle).toEqual([]);
+  });
+});
