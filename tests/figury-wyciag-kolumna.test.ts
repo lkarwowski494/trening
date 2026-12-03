@@ -12,6 +12,7 @@ import { figureSpec, frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2
 import { propsFrom, gearFieldIssues } from '@/lib/figures/v2/gear';
 import { propShapes, EQUIP } from '@/lib/figures/v2/draw';
 import { equipColliders } from '@/lib/figures/v2/colliders';
+import { towerShapes, TOWER_ARM_T } from '@/lib/figures/v2/drawTower';
 import { probkiU } from '@/lib/figures/kontrolaAnatomii';
 import type { Prop, View } from '@/lib/figures/v2/scene';
 import type { V3 } from '@/lib/figures/v2/math';
@@ -67,5 +68,14 @@ describe('pole `kolumna` wyciągu: domyślnie kolumna = x bloczka, rekwizyt i ry
     expect(gearFieldIssues({ rodzaj: 'wyciag', x: 0, y: 220, h: 230, kolumna: 60 })).toEqual([]);
     expect(gearFieldIssues({ rodzaj: 'wyciag', x: 0, y: 220, h: 230, kolumna: 150 }).join(' ')).toMatch(/kolumna/);
     expect(gearFieldIssues({ rodzaj: 'hantel', kolumna: 10 }).join(' ')).toMatch(/kolumna/);
+  });
+});
+
+describe('towerShapes (drawTower.ts, KO-182 RF 03.12.2026): wysięgnik od kolumny do bloczka', () => {
+  test('z boku poziomy prostokąt od x bloczka do x kolumny na wysokości bloczka; z góry pas w osi z; z przodu tylko kolumna', () => {
+    const W = 10; const t = W * TOWER_ARM_T; const pr = { k: 'tower' as const, x: 60, z: 0, h: 230, wysiegnik: { x: 0, y: 220 } };
+    expect(towerShapes(pr, 'side', W)[1]).toMatchObject({ id: 'towerArm', pts: [[0, 220], [60, 220], [60, 220 + t], [0, 220 + t]] });
+    expect(towerShapes(pr, 'top', W)[1]).toMatchObject({ id: 'towerArm', pts: [[-t / 2, -60], [t / 2, -60], [t / 2, 0], [-t / 2, 0]] });
+    expect(towerShapes(pr, 'front', W).map(x => x.id)).toEqual(['tower']);
   });
 });
