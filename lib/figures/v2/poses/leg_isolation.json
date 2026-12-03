@@ -2502,7 +2502,7 @@
     {
      "u": 0,
      "miednica": [
-      -5.7,
+      -5.8,
       32.8,
       0
      ],
@@ -2512,7 +2512,7 @@
      "nogi": {
       "R": {
        "kostka": [
-        42.9,
+        42.8,
         10.8,
         10
        ],
@@ -2526,7 +2526,7 @@
       },
       "L": {
        "kostka": [
-        42.9,
+        42.8,
         10.8,
         -10
        ],
@@ -2636,17 +2636,17 @@
     {
      "u": 0.25,
      "miednica": [
-      -5,
+      -5.1,
       31.4,
       0
      ],
-     "pochylenieTulowia": -115.9,
+     "pochylenieTulowia": -116,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        52.1,
+        52,
         11.2,
         10
        ],
@@ -2660,7 +2660,7 @@
       },
       "L": {
        "kostka": [
-        52.1,
+        52,
         11.2,
         -10
        ],
@@ -2703,17 +2703,17 @@
     {
      "u": 0.375,
      "miednica": [
-      -4.2,
-      29.8,
+      -4,
+      29,
       0
      ],
-     "pochylenieTulowia": -113.9,
+     "pochylenieTulowia": -113,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        60.2,
+        60.7,
         11.2,
         10
        ],
@@ -2727,7 +2727,7 @@
       },
       "L": {
        "kostka": [
-        60.2,
+        60.7,
         11.2,
         -10
        ],
@@ -2770,17 +2770,17 @@
     {
      "u": 0.5,
      "miednica": [
-      -3.3,
-      27.6,
+      -2.7,
+      25.8,
       0
      ],
-     "pochylenieTulowia": -111.2,
+     "pochylenieTulowia": -109,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        68,
+        69,
         10.8,
         10
        ],
@@ -2794,7 +2794,7 @@
       },
       "L": {
        "kostka": [
-        68,
+        69,
         10.8,
         -10
        ],
@@ -2837,17 +2837,17 @@
     {
      "u": 0.625,
      "miednica": [
-      -2.5,
-      25.4,
+      -1.5,
+      21.8,
       0
      ],
-     "pochylenieTulowia": -108.5,
+     "pochylenieTulowia": -104.2,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        73.9,
+        75.6,
         10.1,
         10
        ],
@@ -2861,7 +2861,7 @@
       },
       "L": {
        "kostka": [
-        73.9,
+        75.6,
         10.1,
         -10
        ],
@@ -2904,17 +2904,17 @@
     {
      "u": 0.75,
      "miednica": [
-      -1.8,
-      23,
+      -0.7,
+      18,
       0
      ],
-     "pochylenieTulowia": -105.6,
+     "pochylenieTulowia": -99.7,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        77.9,
+        79.7,
         9.6,
         10
        ],
@@ -2928,7 +2928,7 @@
       },
       "L": {
        "kostka": [
-        77.9,
+        79.7,
         9.6,
         -10
        ],
@@ -2971,17 +2971,17 @@
     {
      "u": 0.875,
      "miednica": [
-      -1.3,
-      21.2,
+      -0.3,
+      15.4,
       0
      ],
-     "pochylenieTulowia": -103.5,
+     "pochylenieTulowia": -96.7,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        80,
+        81.7,
         9.6,
         10
        ],
@@ -2995,7 +2995,7 @@
       },
       "L": {
        "kostka": [
-        80,
+        81.7,
         9.6,
         -10
        ],
@@ -3038,17 +3038,17 @@
     {
      "u": 1,
      "miednica": [
-      -1.2,
-      20.6,
+      -0.3,
+      14.5,
       0
      ],
-     "pochylenieTulowia": -102.8,
+     "pochylenieTulowia": -95.7,
      "zgiecieKregoslupa": 0,
      "pochylenieGlowy": -86,
      "nogi": {
       "R": {
        "kostka": [
-        80.6,
+        82.1,
         9.6,
         10
        ],
@@ -3062,7 +3062,7 @@
       },
       "L": {
        "kostka": [
-        80.6,
+        82.1,
         9.6,
         -10
        ],

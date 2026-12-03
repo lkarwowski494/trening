@@ -3,6 +3,7 @@
 import { lezyPrzodem } from './gora.mjs';
 import { jednokierunkowa } from './dyn.mjs';
 import { v2, BODY, R, r1, lerp, Y_STOJ, SPRZET, poza, nogiStoj, naLawce, buduj, bark, ramieFK, kier, rekaProsta, noga3, wyc, U9, U12, wolna } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'delt_raise';
 const POL = (s) => (s === 'R' ? 1 : -1);
@@ -166,5 +167,5 @@ export function generuj() {
   G['Straight Raises on Incline Bench'] = () => przodemLezac('Straight Raises on Incline Bench', { sprzet: [SPRZET.sztanga()] });
   /* --- siedząc plecami do oparcia ławki skośnej (45–60°): hantle od zwisu przy udach do wysokości barków (2 źródła szczebla 4 + opis katalogu, 27.10.2026; wcześniej rysunek błędnie pokazywał leżenie przodem) --- */
   G['Front Incline Dumbbell Raise'] = () => { const B = naLawce(60, 43, { zr: 24 }); return wlasna('Front Incline Dumbbell Raise', { sprzet: [{ rodzaj: 'lawka', x: 0, top: 43, kat: 60, dlugosc: 75 }, H], tulow: { m: B.m, p: B.p, glowa: B.glowa }, nogi: B.nogi, rece: ruch([4, 92], [30, 0], { pl: 1, obrot: [0, 0] }) }); };
-  return G;
+  return zPoprawkamiKO182(G);
 }

@@ -3,6 +3,7 @@
 // Układ: x = przód, y = góra, z = prawa strona; pozy statyczne = dwie identyczne klatki. Liczby bez źródła (kąty, rozstawy) to uproszczenie ilustracyjne.
 import { fkRamie } from './mob.mjs';
 import { BODY, R, r1, PODLOGA, poza, HIP, lerp, ease, nrm, add, statyczna, Y_PODLOGA, kolanoIK, lokiecIK, sieganie, kostkaY, sonda, ramka, rekiDo, prosta, stoj, glowaSrodek } from './mob.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'mobility_stand';
 const SP = [PODLOGA(-170, 170)];
@@ -93,7 +94,7 @@ export const PRZYBLIZENIA = {
   'Overhead Triceps Stretch': 'przybliżenie: krok 1 źródła (ACE #174) zawiera rękę pomocniczą (lewa dłoń na prawym ramieniu „just above the elbow”, lekki nacisk), rysunek ją pomija — dosięgnięcie łokcia nad głową wymaga barku L 192° (limit modelu 171°) albo przedramienia przechodzącego ≈ 3 cm przez głowę (pomiar 27.10.2026); lewa ręka zwisa; dłoń prawa na górze pleców za szyją (zasięg ręki), nie „na środku pleców” (źródło: „middle of your back”)',
 };
 export function generuj() {
-  return {
+  return zPoprawkamiKO182({
     ...Object.fromEntries(Object.keys(WYJATKI).map((k) => [k, () => { throw new Error('wyjątek'); }])),
     'Chin To Chest Stretch': () => chinToChest('Chin To Chest Stretch'),
     'Side Neck Stretch': () => sideNeck('Side Neck Stretch'),
@@ -103,6 +104,6 @@ export function generuj() {
     'Wall Calf Stretch': () => wallCalf('Wall Calf Stretch'),
     'Standing Soleus And Achilles Stretch': () => soleus('Standing Soleus And Achilles Stretch'),
     'Standing Lateral Stretch': () => lateral('Standing Lateral Stretch'),
-  };
+  });
 }
 export const WYJATKI_OPISU = {};

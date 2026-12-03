@@ -1,6 +1,7 @@
 // Generator póz rodziny cable_row po stronie agenta (26.10.2026): wiosłowanie siedząc i stojąc na wyciągu, maszyny do wiosłowania (dźwignia obrotowa), face pull.
 // Tułów stoi pionowo i nie rusza się (tulow_stabilny), plecy neutralne; łokcie z prawie prostych (≤ 20°) do ≥ 70° i za linią barku (≥ 5 cm). Błędów rysowanych brak (jedyny błąd katalogu to szarpanie = tempo).
 import { v2, BODY, R, r1, lerp, Y_STOJ, SPRZET, poza, nogiStoj, noga3, bark, buduj, wyc, U9 } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'cable_row';
 const POL = (s) => (s === 'R' ? 1 : -1);
@@ -74,5 +75,5 @@ export function generuj() {
   G['Kneeling High Pulley Row'] = () => cw_('Kneeling High Pulley Row', { tulow: klek, sprzet: [wyc({ chwyt: 'drazek', x: 120, y: 190 })], ruch: { zr: 11, dy0: 4, dy1: -26, x1: 14, obrot: 0 } });
   G['Machine Row'] = () => maszyna('Machine Row', { h0: [63.2, -2.5], h1: [12, -28], r: 70, zr: 19 });
   G['Leverage High Row'] = () => maszyna('Leverage High Row', { h0: [62, 13], h1: [16, -22], r: 70, zr: 19 });
-  return G;
+  return zPoprawkamiKO182(G);
 }

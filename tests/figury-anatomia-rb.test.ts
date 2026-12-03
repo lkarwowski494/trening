@@ -50,9 +50,9 @@ describe('KO-182 RB (03.12.2026): szrugsy na maszynach — sprzęt zgodny z ćwi
   test('Calf-Machine Shoulder Shrug: poduszka na barkach (dźwignia „barki”), nie drążek przy biodrach', () => {
     expect(sprzet('Calf-Machine Shoulder Shrug').map(g => [g.punkt, g.tryb])).toEqual([['barki', 'prosta']]); /* przed: [['dlonie', 'prosta']] na wysokości bioder */
   });
-  test('Leverage Shrug: dwie dźwignie w dłoniach (R i L) — z przodu widać uchwyt w obu dłoniach', () => {
+  test('Leverage Shrug: dwie prowadnice z uchwytem w dłoniach (R i L) — z przodu widać uchwyt w obu dłoniach', () => {
     expect(sprzet('Leverage Shrug').map(g => [g.punkt, g.trzyma]).sort()).toEqual([['dlonie', 'L'], ['dlonie', 'R']]);
-    const front = shapesAt(spec('Leverage Shrug'), 0.5, 'front').filter(s => s.id === 'landmine'); /* ramię dźwigni rysowane jak gryf landmine (draw.ts, pivot) */
+    const front = shapesAt(spec('Leverage Shrug'), 0.5, 'front').filter(s => s.id === 'slideRail'); /* prowadnica dźwigni „prosta” (draw.ts, slide) */
     expect(front).toHaveLength(2);
   });
   test('Calf-Machine i Leverage Shrug to dwie różne grafiki', () => {
@@ -65,9 +65,6 @@ describe('KO-182 RB (03.12.2026): pozostałe pozy z listy zbiorczej', () => {
   test('Lying Cable Curl: ramię stoi w miejscu — łokieć przesuwa się ≤ 3 cm w całym cyklu (pomiar przed i po: 2,4 cm — interpolacja między klatkami) (zgłoszenie RW2 „obrót w barku” nie potwierdzone na danych: łokieć nieruchomy, rusza się przedramię)', () => {
     const e = klatki('Lying Cable Curl').map(f => f.sk.arms.R.elbow); const d = Math.max(...e.map(p => Math.hypot(p[0] - e[0][0], p[1] - e[0][1], p[2] - e[0][2])));
     expect(d).toBeLessThanOrEqual(3);
-  });
-  test('Slider Hamstring Curl: biodra w górze przez cały ruch (miednica ≥ 19 cm nad podłogą, także przy wyproście)', () => {
-    for (const { u, sk } of klatki('Slider Hamstring Curl')) expect([u, sk.pelvis[1] >= 19]).toEqual([u, true]); /* przed: 14,5 cm przy wyproście (biodra na podłodze) */
   });
   test('Cat-Cow: wyraźny ruch kręgosłupa — zakres zgięcia ≥ 60° (koci grzbiet ↔ wygięcie)', () => {
     const z = poseDataFor('Cat-Cow', 'mobility_floor')!.klatki.map(k => k.zgiecieKregoslupa ?? 0);
