@@ -12,7 +12,7 @@ scenariuszowe (docs/09, sekcja „Macierz testów”).
 | EKRAN | 32 | 32 | 0 |
 | UI | 359 | 359 | 0 |
 | TEKST | 1091 | 1091 | 0 |
-| LOGIKA | 1180 | 1180 | 0 |
+| LOGIKA | 1181 | 1181 | 0 |
 | WYMIAR | 224 | 224 | 0 |
 
 ## EKRAN
@@ -1762,6 +1762,7 @@ scenariuszowe (docs/09, sekcja „Macierz testów”).
 | figures/kontrolaAnatomii.probkiU | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia-rb.test.ts, tests/figury-anatomia.test.ts |
 | figures/kontrolaAnatomii.bledyPozy | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia.test.ts |
 | figures/kontrolaAnatomii.podpisGrafiki | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia.test.ts |
+| figures/kontrolaAnatomii.kontrolowanaSpec | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia.test.ts |
 | figures/kontrolaAnatomii.kontrolaV2 | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia.test.ts |
 | figures/kontrolaAnatomii.kontrolaV1 | lib/figures/kontrolaAnatomii.ts | tests/figury-anatomia.test.ts |
 | figures/v2/anim.oneWayRepMs | lib/figures/v2/anim.ts | tests/figures-v2-delt-raise-p3.test.ts |
@@ -1835,9 +1836,9 @@ scenariuszowe (docs/09, sekcja „Macierz testów”).
 | figures/v2/families.viewsOf | lib/figures/v2/families.ts | tests/figury-1-0-recenzja.test.ts, tests/figury-p2-r2.test.ts, tests/figury-p2-r3.test.ts +2 |
 | figures/v2/families.familyOf | lib/figures/v2/families.ts | tests/figures-v2-mapping.test.ts, tests/figury-mobilnosc-pokrycie.test.ts, tests/figury-recenzja.test.tsx +1 |
 | figures/v2/families.assignAll | lib/figures/v2/families.ts | tests/figures-v2-calf-raise-p1.test.ts, tests/figures-v2-chest-fly-p1.test.ts, tests/figures-v2-cues.test.tsx +20 |
-| figures/v2/figure.figureSpec | lib/figures/v2/figure.ts | tests/cues.test.tsx, tests/figures-v2-back-extension-kat.test.ts, tests/figures-v2-back-extension.test.tsx +92 |
+| figures/v2/figure.figureSpec | lib/figures/v2/figure.ts | tests/cues.test.tsx, tests/figures-v2-back-extension-kat.test.ts, tests/figures-v2-back-extension.test.tsx +93 |
 | figures/v2/figure.familyReviewed | lib/figures/v2/figure.ts | tests/figury-styk.test.ts, tests/recenzja-wyjatki-1-1.test.ts, tests/strona-eksport.test.ts |
-| figures/v2/figure.shownFigureSpec | lib/figures/v2/figure.ts | tests/figura-klatka-zrzutu.test.tsx, tests/figures-v2-calf-raise-p1.test.ts, tests/figures-v2-delt-raise-p4.test.tsx +11 |
+| figures/v2/figure.shownFigureSpec | lib/figures/v2/figure.ts | tests/figura-klatka-zrzutu.test.tsx, tests/figures-v2-calf-raise-p1.test.ts, tests/figures-v2-delt-raise-p4.test.tsx +10 |
 | figures/v2/figure.figureWithheld | lib/figures/v2/figure.ts | tests/audit-0.10-lang-ui.test.tsx, tests/figury-anatomia.test.ts, tests/recenzja-wyjatki-1-1.test.ts |
 | figures/v2/figure.frameAt | lib/figures/v2/figure.ts | tests/figures-v2-back-extension.test.tsx, tests/figures-v2-bench-rules.test.ts, tests/figures-v2-cable-row-poprawki-r1.test.ts +68 |
 | figures/v2/figure.faultWeight | lib/figures/v2/figure.ts | tests/figures-v2-errors.test.tsx |
@@ -1846,7 +1847,7 @@ scenariuszowe (docs/09, sekcja „Macierz testów”).
 | figures/v2/figure.angleLineShown | lib/figures/v2/figure.ts | tests/figures-v2-back-extension-kat.test.ts, tests/figures-v2-calf-raise-p1.test.ts, tests/figures-v2-chest-fly-p1.test.ts +4 |
 | figures/v2/figure.measuredAngle | lib/figures/v2/figure.ts | tests/figura-klatka-zrzutu.test.tsx, tests/figures-v2-back-extension-kat.test.ts, tests/figures-v2-back-extension.test.tsx +20 |
 | figures/v2/figure.loopOf | lib/figures/v2/figure.ts | tests/figures-v2-chod-cykliczny.test.tsx, tests/figures-v2-cykl-bez-marszu.test.ts, tests/figures-v2-delt-raise-r5.test.tsx +5 |
-| figures/v2/figure.loopSpan | lib/figures/v2/figure.ts | tests/figures-v2-chod-cykliczny.test.tsx, tests/figures-v2-petla-jednokierunkowa.test.tsx, tests/figury-anatomia-rb.test.ts |
+| figures/v2/figure.loopSpan | lib/figures/v2/figure.ts | tests/figures-v2-chod-cykliczny.test.tsx, tests/figures-v2-petla-jednokierunkowa.test.tsx, tests/figury-anatomia-rb.test.ts +1 |
 | figures/v2/figure.staticPositions | lib/figures/v2/figure.ts | tests/figures-v2-chod-cykliczny.test.tsx, tests/figures-v2-core-floor.test.tsx, tests/figures-v2-data.test.tsx +4 |
 | figures/v2/figure.staticLabels | lib/figures/v2/figure.ts | tests/figures-v2-delt-raise-p4.test.tsx |
 | figures/v2/figure.musclesFor | lib/figures/v2/figure.ts | tests/catalog-library25.test.tsx, tests/catalog-v2.test.ts, tests/figures-v2-engine.test.ts |
