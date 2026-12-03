@@ -2,6 +2,7 @@
 // Pozy WYLICZONE z modelu: odległość biodro–kostka z prawa cosinusów (kolano wyznacza IK silnika), tylna stopa na palcach (kostka z podbiciePalcow), ciężar w rękach wynika z chwytu.
 // Błąd z cue (lunge.mis.kneeIn / sq.mis.kneesIn): kolano uciekające do środka — delta odchylenia kolana przedniej nogi; łamie wyłącznie regułę „kolano_nad_stopa” (grupa kolana).
 import { v2, BODY, R, r1, lerp, ease, HIP, SH, ZASIEG_R, dNogi, rPlan, hipY, tp, S, reka, K, poza, PODLOGA, przeciecie, bladKolanaDoSrodka, podAuto, miednicaZNog, znajdzY, katXY, kolano2D, kostkaStopyY } from './dol.mjs';
+import { chwytPlecy } from './model.mjs';
 
 export const RODZINA = 'lunge';
 const ODCH = 6; /* odchylenie kolana na zewnątrz (stopnie): kolano prawie w linii stopy; ucieczka do środka = delta ujemna */
@@ -14,7 +15,7 @@ function obciazenie(tryb, m, p, bend = 0) {
   switch (tryb) {
     case 'hantle': { const f = reka(Sx, { z: 26, d: ZASIEG_R() - 1.5, dx: 2 }); return { hr: f(1), hl: f(-1), sprzet: [{ rodzaj: 'hantel' }] }; }
     case 'kb': { const g = (sg) => ({ g: [Sx[0] + 3, Sx[1] - 57, sg * 4], pole: [0.2, -1, sg * 0.3] }); return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'kettlebell', dzwon: 'dol' }] }; } /* oba ręce na rączce, kettlebell zwisa pod barkami */
-    case 'sztanga': case 'smith': { const g = (sg) => ({ g: tp(m, p, BODY().trunk - 3, -12.8, zo + sg * 32), pole: [-0.7, -1, sg * 0.5] }); return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
+    case 'sztanga': case 'smith': { const g = (sg) => { const c = chwytPlecy(p, sg); return { g: tp(m, p, BODY().trunk - 3, -12.8, zo + c.z), pole: c.pole }; }; return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
     case 'linki': { const f = reka(Sx, { z: 24, d: ZASIEG_R() - 4 }); return { hr: f(1), hl: f(-1), sprzet: [] }; }
     case 'piers': { const g = (sg) => ({ g: [Sx[0] + 17, Sx[1] - 13, zo + sg * 4], pole: [0, -1, sg * 0.4] }); return { hr: g(1), hl: g(-1), sprzet: [] }; } /* dłonie złączone przed klatką */
     case 'przod': { const g = (sg) => ({ g: [Sx[0] + 58, Sx[1] - 4, zo + sg * 10], pole: [0, -1, sg * 0.3] }); return { hr: g(1), hl: g(-1), sprzet: [] }; } /* ręce przed sobą (równowaga) */

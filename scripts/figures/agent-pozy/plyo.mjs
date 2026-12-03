@@ -184,7 +184,7 @@ function siedzacy(cw) {
   return zbuduj({ rodzina: RODZINA, cwiczenie: cw, sprzet: sprz, klatki: r.klatki, bledy: [] });
 }
 
-const SZTANGA_PLECY = { rel: [-3, -12.7], z: 32 };
+const SZTANGA_PLECY = { rel: [-3, -12.7], plecy: true }; /* KO-182: rozstaw dłoni i biegun łokcia z rigu przysiadu (chwytPlecy) */
 const SPRZET_SZTANGA = () => SPR({ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }, { rodzaj: 'slupek', x: -70, h: 215, hak: 140 });
 
 export function generuj() {

@@ -34,7 +34,7 @@ const RACK = () => ({ rodzaj: 'slupek', x: -75, h: 215, hak: 140 });
  * z rozstaw chwytu (połowa), pole łokcia, AL (lewa stopa, IK; wykrok), zs rozstaw kostek.
  */
 function wp(o) {
-  const A = o.A ?? [0, 7]; const ra = { g: o.bar ?? [0, 0], rel: o.rel ?? [0, 0], w: o.w ?? 1, z: o.z ?? 25, pole: o.pole ?? [0, -1, 0.25], reach: o.reach ?? 63.2 };
+  const A = o.A ?? [0, 7]; const ra = { g: o.bar ?? [0, 0], rel: o.rel ?? [0, 0], w: o.w ?? 1, z: o.z ?? 25, pole: o.pole ?? [0, -1, 0.25], reach: o.reach ?? 63.2, ...(o.plecy ? { plecy: true } : {}) };
   const hip = biodroZKostki(A, -90 - o.al + o.k, o.k); const pitch = o.pitch ?? pitchDoChwytu(hip, ra, 0);
   const w = { A, al: o.al, k: o.k, pod: o.pod ?? 0, pitch, ra, ...(o.shrug !== undefined ? { shrug: o.shrug } : {}), kz: o.kz ?? 0.12, zR: (o.zs ?? 14) + dzKostki(o.pod ?? 0), zL: (o.zs ?? 14) + dzKostki(o.podL ?? (o.AL ? -60 : (o.pod ?? 0))), head: o.head ?? pitch * 0.4 };
   w.AL = o.AL ?? [A[0], A[1]]; w.podL = o.podL ?? (o.AL ? -60 : (o.pod ?? 0)); /* lewa stopa zawsze opisana (ciągłość: brak klucza w jednym punkcie zwrotnym = skok) */
@@ -188,10 +188,10 @@ function snatchBalance(cw) {
   /* R1 Ś3: start z gryfem na górze pleców w styku (kapsuła tułowia 9,5 + gryf 1,6 → 11,1 cm za osią; wcześniej 14 cm i 2,9 cm szpary), ciało stoi prosto nad stopami; gryf jedzie prawie pionowo nad środek stopy (rozrzut poziomy ≤ 10 cm) */
   const sprz = SPRZ(RACK()); const z = 40; const kz = 0.9;
   const x0 = biodroZKostki([0, 7], -90 - 8 + 8, 8)[0];
-  const tyl = (o = {}) => wp({ al: 8, k: 8, pitch: 2, w: 0, rel: [2, -11.5], bar: [0, 0], z, pole: [0, -1, 0.8], zs: 18, kz, ...o }); /* R6: rozstaw stóp stały (18 cm) przez cały ruch */
+  const tyl = (o = {}) => wp({ al: 8, k: 8, pitch: 2, w: 0, rel: [2, -11.5], bar: [0, 0], z, plecy: true, zs: 18, kz, ...o }); /* KO-182: biegun łokcia sztangi na plecach z rigu przysiadu */ /* R6: rozstaw stóp stały (18 cm) przez cały ruch */
   const W = [tyl(), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
-    tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3, rel: [44, -11.5] }), /* gryf unosi się pionowo za głową, zanim pójdzie do przodu */
-    tyl({ al: 20, k: 70, pitch: 14, rel: [54, -3], zs: 18 }),
+    tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3, rel: [44, -11.5], plecy: false, pole: [0, -1, 0.8] }), /* gryf unosi się pionowo za głową, zanim pójdzie do przodu */
+    tyl({ al: 20, k: 70, pitch: 14, rel: [54, -3], zs: 18, plecy: false, pole: [0, -1, 0.8] }), /* gryf nad głową: łokcie na boki (biegun sztangi na plecach tylko, gdy gryf leży na plecach) */
     wp({ al: 30, k: 100, pitch: 12, A: [0, 7], w: 0, rel: [56, 1], bar: [0, 0], z, pole: [0, -0.5, 1], zs: 18, kz }), lapNad('pelny', z, { zs: 18, kz })];
   return gotowe(cw, sprz, W);
 }

@@ -14,6 +14,9 @@ export function silnik() {
   return cache;
 }
 export const v2 = () => silnik().v2;
+/** Sztanga na plecach (KO-182, 03.12.2026): połowa rozstawu dłoni (z, znak strony) i biegun łokcia z rigu przysiadu (SQUAT.gripHalf.highBar, backBarPole — układ tułowia
+ *  przy pochyleniu `pitch`), jeden szablon dla wszystkich rodzin; dawniej każdy generator kopiował ±32 cm i biegun w układzie świata [−0,7, −1, 0,5] (łokieć przed klatką). */
+export function chwytPlecy(pitch, sg) { const V = v2(); const p = V.backBarPole(pitch); return { z: sg * V.SQUAT.gripHalf.highBar, pole: [p[0], p[1], sg * p[2]] }; }
 export const BODY = () => v2().BODY;
 export const R = Math.PI / 180;
 /** Zaokrąglenie do jednego miejsca po przecinku (kontrakt: co najwyżej 1 miejsce). */

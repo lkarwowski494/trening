@@ -1,0 +1,51 @@
+/*
+ * KO-182 / KO-183 (decyzja właściciela 03.12.2026: „1B” — naprawiamy wszystko z listy zbiorczej kontroli anatomii grafik), sesja RA: ręce przy gryfie,
+ * biodrach i kettlebellu. Każdy test odtwarza błąd z recenzji wzrokowej (docs/koordynacja/ko-182 na gałęzi koordynacja) na punktach rysunku — ten sam
+ * szkielet, który rysuje aplikacja i strona (frameAt, poza poprawna i każda poza błędu, próbki co 5% pętli).
+ */
+import { frameAt, loopSpan, shownFigureSpec, type FigureSpec } from '@/lib/figures/v2';
+import { bledyPozy, kierunkiStawow, probkiU, PROGI_ANATOMII } from '@/lib/figures/kontrolaAnatomii';
+import { SIDES } from '@/lib/figures/v2/skeleton';
+import { dot, sub } from '@/lib/figures/v2/math';
+import type { Frame } from '@/lib/figures/v2/scene';
+
+/** Wszystkie klatki grafiki: poza poprawna i pozy błędów, próbki pętli co 5%. */
+function klatki(key: string): { f: Frame; u: number; e?: string }[] {
+  const spec = shownFigureSpec(key) as FigureSpec; expect(spec).toBeTruthy();
+  const out: { f: Frame; u: number; e?: string }[] = [];
+  for (const e of [undefined, ...bledyPozy(spec)]) for (const u of probkiU(loopSpan(spec))) out.push({ f: frameAt(spec, u, e), u, e });
+  return out;
+}
+
+/* 1. Sztanga (jarzmo) na plecach — widok z boku: łokieć przed klatką, przedramię wraca przez tułów do gryfu (RW1, RW3, RW4; koordynator — Back Squat, kadr 4×). */
+const SZTANGA_NA_PLECACH = [
+  'Back Squat', 'Box Squat', 'Box Squat with Bands', 'Box Squat with Chains', 'Reverse Band Box Squat', 'Reverse Band Power Squat', 'Smith Machine Squat',
+  'Squat with Bands', 'Squat with Chains', 'Good Morning', 'Band Good Morning', 'Good Morning off Pins', 'Weighted Jump Squat', 'Yoke Walk', 'Seated Good Mornings',
+  'Barbell Side Split Squat', 'Barbell Step Up', 'Barbell Walking Lunge', 'Lunges (sztanga)', 'Bulgarian Split Squat (sztanga)', 'Elevated Back Lunge',
+  'Smith Machine Bulgarian Split Squat', 'Smith Machine Pistol Squat', 'Calf Raise (sztanga)', 'Smith Machine Calf Raise', 'Snatch Balance',
+];
+
+describe('KO-182 (03.12.2026, „1B”): sztanga na plecach — łokcie w dół i w tył, pod/za gryfem', () => {
+  test.each(SZTANGA_NA_PLECACH)('%s: gdy gryf leży za barkami, łokieć nie wychodzi przed bark (przód klatki) i zgina się we właściwą stronę', (key) => {
+    let sprawdzone = 0; const zle: string[] = [];
+    for (const { f, u, e } of klatki(key)) for (const s of SIDES) {
+      const A = f.sk.arms[s]; const front = f.sk.front;
+      if (dot(sub(A.grip, A.shoulder), front) > -5) continue; /* gryf nad głową albo przed barkiem (Snatch Balance po wyciśnięciu) — inna poza rąk */
+      sprawdzone++;
+      const lokiecPrzod = dot(sub(A.elbow, A.shoulder), front); const d = kierunkiStawow(f.sk, s).lokiec;
+      if (lokiecPrzod > 0 || d.dev > PROGI_ANATOMII.lokiecKierunek) zle.push(`${e ?? 'poprawna'} u=${u} ${s}: łokieć ${lokiecPrzod.toFixed(1)} cm przed barkiem, odchylenie ${d.dev.toFixed(0)}°`);
+    }
+    expect(sprawdzone).toBeGreaterThan(0);
+    expect(zle).toEqual([]);
+  });
+
+  test('szablon wspólny: rozstaw dłoni szerzej niż barki (karta sq.bar) i biegun łokcia w układzie tułowia', () => {
+    const { SQUAT, backBarPole } = jest.requireActual('@/lib/figures/v2/rigs/squat');
+    expect(SQUAT.gripHalf.highBar).toBeGreaterThan(19);
+    /* tułów pionowy: biegun w dół i w tył; pochylony o 60° (dzień dobry): biegun obraca się z tułowiem (nadal ku tyłowi klatki) */
+    for (const tau of [0, 30, 60]) {
+      const p = backBarPole(tau); const r = (tau * Math.PI) / 180; const przod = [Math.cos(r), -Math.sin(r), 0];
+      expect(p[0] * przod[0] + p[1] * przod[1]).toBeLessThan(0);
+    }
+  });
+});

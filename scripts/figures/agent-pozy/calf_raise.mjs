@@ -2,6 +2,7 @@
 // Pozy WYLICZONE z modelu: stopa obraca się wokół czubka palców stojących na podłodze (albo na brzegu stopnia): kostka z długości stopy i podbicia, miednica z odległości biodro–kostka (kolano IK).
 // Błąd z cue (calf.mis.partial): płytkie wspięcie — podbicie na górze tylko −12° (reguła wspiecie wymaga ≤ −15°); łamie wyłącznie grupę „zakres”.
 import { v2, BODY, R, r1, lerp, ease, HIP, SH, ZASIEG_R, hipY, tp, S, reka, K, poza, PODLOGA, kolano2D, katXY, bladZTrajektorii, delta } from './dol.mjs';
+import { chwytPlecy } from './model.mjs';
 
 export const RODZINA = 'calf_raise';
 const ZS = 10;
@@ -22,7 +23,7 @@ export const kostkaZPalcow = (xT, top, pod, xE = null) => {
 function rece(tryb, m, p, o = {}) {
   const Sx = S(m, p);
   switch (tryb) {
-    case 'sztanga': { const g = (sg) => ({ g: tp(m, p, BODY().trunk - 3, -12.8, sg * 32), pole: [-0.7, -1, sg * 0.5] }); return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
+    case 'sztanga': { const g = (sg) => { const c = chwytPlecy(p, sg); return { g: tp(m, p, BODY().trunk - 3, -12.8, c.z), pole: c.pole }; }; return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
     case 'hantle': { const f = reka(Sx, { z: 26, d: ZASIEG_R() - 1.5, dx: 2 }); return { hr: f(1), hl: f(-1), sprzet: [{ rodzaj: 'hantel' }] }; }
     case 'bok': { const f = reka(Sx, { z: 24, d: ZASIEG_R() - 3 }); return { hr: f(1), hl: f(-1), sprzet: [] }; }
     case 'biodra': { const g = (sg) => ({ g: [m[0] - 3, m[1] + 10, sg * 21], pole: [-0.5, 0, sg] }); return { hr: g(1), hl: g(-1), sprzet: [] }; }

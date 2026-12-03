@@ -38,7 +38,12 @@ export const SQUAT = {
   midfoot: (BODY.toeFwd - BODY.heelBack) / 2,
   /** Pochylenie tułowia w pozycji stojącej dla ciężaru własnego i dół (harmonogram), stopnie. */
   tauBody: [3, 32] as [number, number],
-  gripHalf: { highBar: 32, frontBar: 21, overhead: 36, goblet: 5, zercher: 8 },
+  /** highBar: chwyt 42 cm od osi (karta sq.bar: „chwyt szerzej niż barki”; barki ±19). Przy 32 cm ręka była złożona 147° i łokieć wypadał przed klatką (KO-182, 03.12.2026). */
+  gripHalf: { highBar: 42, frontBar: 21, overhead: 36, goblet: 5, zercher: 8 },
+  /** Sztanga na plecach (KO-182, decyzja właściciela 03.12.2026 „1B”): biegun łokcia w UKŁADZIE TUŁOWIA (wzdłuż tułowia, ku przodowi klatki, na zewnątrz) —
+   *  łokieć w dół, w tył i na bok, pod/za gryfem w każdym pochyleniu tułowia (dzień dobry, wykrok). Dawniej biegun w układzie świata [−0,7, −1, 0,5]: przy pochylonym
+   *  tułowiu łokieć szedł przed klatkę, a przedramię wracało przez tułów do gryfu. Uproszczenie ilustracyjne (konwencja rysunku). */
+  backBarPole: [-1, -0.6, 0.6] as V3,
   /** Środek gryfu w układzie tułowia: odsunięcie od osi (cm) wysoko/nisko na plecach i z przodu (powierzchnia tułowia + promień gryfu). */
   barBack: { high: 12.8 }, barFront: 9.0,
   /** Gryf w racku przedniej leży 6 cm powyżej stawu barkowego (na obojczykach i przednich akromionach, nie na wysokości stawu): ramię może iść w przód pod gryfem, bez przenikania. */
@@ -62,6 +67,9 @@ export const SQUAT = {
 } as const;
 
 const SHIN: ShinRule = { stand: SQUAT.shinStand, perKnee: SQUAT.shinPerKnee, max: SQUAT.shinMax };
+/** Biegun łokcia (strona prawa, +z) dla sztangi na plecach przy pochyleniu tułowia `tau` (°): SQUAT.backBarPole z układu tułowia do układu świata. Lewa strona: z ze znakiem minus. */
+export function backBarPole(tau: number): V3 { const p = SQUAT.backBarPole; const w = trunkPoint([0, 0, 0], tau, p[0], p[1], 0); return [w[0], w[1], p[2]]; }
+
 /** Wysokość stawu biodrowego i pozycje kolana dla kąta zgięcia kolana K (stopa płasko, kostka w x = 0). */
 export function legChain(K: number, rule: ShinRule = SHIN, dz = 0, ankleY: number = BODY.ankleH): { knee: V3; hip: V3; sigma: number } { return legFK(K, rule, [0, ankleY, 0], dz); }
 
@@ -122,12 +130,11 @@ export function squatFrame(p: SquatParams, u: number, fault?: Fault): Frame {
   const barAt = (kind: 'high' | 'front', t: number, off: number = SQUAT.barFront, up = 1): V3 => kind === 'high' ? trunkPoint(hipC(), t, BODY.trunk - 3, -SQUAT.barBack.high, 0) : trunkPoint(hipC(), t, BODY.trunk + up, off, 0);
   const balanceTau = (anchor: (t: number) => V3, off: number): number => wallSit ? 0 : solveRoot(t => anchor(t)[0] - target(off), -5, 80);
   const barOff = p.smith ? -14 : (p.barBack ?? 0);
-  const poleBack: V3 = [-0.7, -1, 0.5];
 
   switch (p.load) {
     case 'highBar': {
       tau = balanceTau(t => barAt('high', t), barOff); load = barAt('high', tau);
-      arms = armsHeld(load, gh.highBar, poleBack); break;
+      arms = armsHeld(load, gh.highBar, backBarPole(tau)); break;
     }
     case 'frontBar': {
       tau = balanceTau(t => barAt('front', t, SQUAT.barFront, SQUAT.barFrontRackUp), barOff); load = barAt('front', tau, SQUAT.barFront, SQUAT.barFrontRackUp);
