@@ -17,7 +17,7 @@ import { checkFrame } from './v2/colliders';
 import type { Frame } from './v2/scene';
 import { dot, len, norm, sub, type V3 } from './v2/math';
 import { poseBetween, type Figure, type Points, type Pt } from './geom';
-import { faultApplicable, frameAt, loopSpan, shownFigureSpec, type FigureSpec } from './v2/figure';
+import { V2_WSTRZYMANE, faultApplicable, figureSpec, frameAt, loopSpan, type FigureSpec } from './v2/figure';
 import { ERRORS, dataErrorId, type ErrorId, type FigError } from './v2/errors';
 
 /** Progi kontroli — jedno miejsce (CLAUDE.md: liczby w jednym miejscu). Wszystkie: konwencja KO-182, 03.12.2026. */
@@ -171,8 +171,16 @@ export function podpisGrafiki(spec: FigureSpec): string {
   return hash(parts.join('|'));
 }
 /** Kontrola figury v2 ćwiczenia (pokazywanej w aplikacji): poza poprawna i pozy błędów, każda próbka pętli. null = ćwiczenie nie pokazuje figury v2. */
+/**
+ * Figura v2 objęta kontrolą: każda z rodziny „ready” (figureSpec), także czasowo ukryta do recenzji (bramka 4: rodzina bez aktualnej recenzji ruchu) — decyzja
+ * właściciela KO-182 (03.12.2026) „A ale dla wszystkich ćwiczeń”, wariant C koordynatora (KO-183, 03.12.2026): strażnik ma potwierdzać naprawy także przed recenzją.
+ * Bez figur wstrzymanych z nazwy (V2_WSTRZYMANE) — te są świadomie wyłączone z pokazywania.
+ */
+export function kontrolowanaSpec(key: string): FigureSpec | null {
+  return Object.prototype.hasOwnProperty.call(V2_WSTRZYMANE, key) ? null : figureSpec(key);
+}
 export function kontrolaV2(key: string): { spec: FigureSpec; podpis: string; znaleziska: Zbiorczo[] } | null {
-  const spec = shownFigureSpec(key); if (!spec) return null;
+  const spec = kontrolowanaSpec(key); if (!spec) return null;
   const all: (Znalezisko & { blad?: string })[] = [];
   /* izometria: poza poprawna to jedna klatka (u = 1), a błąd jest ruchem — próbki całej pętli */
   for (const e of [undefined, ...bledyPozy(spec)]) for (const u of spec.static && !e ? [1] : probkiU(loopSpan(spec))) {
