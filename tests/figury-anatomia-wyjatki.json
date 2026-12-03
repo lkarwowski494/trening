@@ -1,0 +1,499 @@
+{
+ "_opis": "Znane nieprawidłowości grafik ćwiczeń z kontroli anatomii (KO-182, decyzja właściciela 03.12.2026, wariant A dla wszystkich ćwiczeń). Strażnik tests/figury-anatomia.test.ts: lista znalezisk każdego ćwiczenia musi być DOKŁADNIE równa wpisowi — nowe znalezisko albo znikający wpis (np. po poprawce figury) wymaga przeglądu i zmiany tego pliku. Identyfikator: [poza błędu:]reguła[/strona] (reguły: lib/figures/kontrolaAnatomii.ts REGULY). Raport: docs/research/figury-kontrola-anatomii-2026-12.md.",
+ "wyjatki": {
+  "Back Squat": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Band Good Morning": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R",
+    "roundBack:lokiec-kierunek/L",
+    "roundBack:lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Band Pull Apart": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Barbell Side Split Squat": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Barbell Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Barbell Step Up": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Barbell Walking Lunge": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Bent Press": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Block Clean": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Block Power Clean": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Block Power Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Block Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Box Squat": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Box Squat with Bands": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Box Squat with Chains": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Bulgarian Split Squat (sztanga)": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Butterfly Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Cable Reverse Fly": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Calf Raise (sztanga)": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Child's Pose": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Clean and Jerk": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Double Kettlebell Windmill": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Dumbbell Lying One-Arm Rear Lateral Raise": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Elevated Back Lunge": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Frog Sit-Ups": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Front Squat": {
+   "znaleziska": [
+    "heels:lokiec-zakres/L",
+    "heels:lokiec-zakres/R",
+    "kneesIn:lokiec-zakres/L",
+    "kneesIn:lokiec-zakres/R",
+    "lokiec-zakres/L",
+    "lokiec-zakres/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Glute Bridge (sztanga)": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Good Morning": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R",
+    "roundBack:lokiec-kierunek/L",
+    "roundBack:lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Good Morning off Pins": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R",
+    "roundBack:lokiec-kierunek/L",
+    "roundBack:lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Hang Clean": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Hang Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Hip Thrust (sztanga)": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Kettlebell Windmill": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Kneeling High Pulley Row": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Lunge Pass Through": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Lunges (sztanga)": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Muscle Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Power Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Reverse Band Box Squat": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Reverse Band Power Squat": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Reverse Pec Deck": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Seal Row (sztanga)": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Seated Floor Hamstring Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Seated Good Mornings": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Single Arm Overhead Press (hantel)": {
+   "znaleziska": [
+    "lokiec-kierunek/L"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Single Arm RDL (hantel/linka)": {
+   "znaleziska": [
+    "roundBack:lokiec-kierunek/L"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Smith Machine Bulgarian Split Squat": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Smith Machine Calf Raise": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Smith Machine Hip Thrust": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Smith Machine Pistol Squat": {
+   "znaleziska": [
+    "data:0:lokiec-kierunek/L",
+    "data:0:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Smith Machine Squat": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Snatch Balance": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Snatch Pull": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Split Snatch": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Squat with Bands": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Squat with Chains": {
+   "znaleziska": [
+    "heels:lokiec-kierunek/L",
+    "heels:lokiec-kierunek/R",
+    "kneesIn:lokiec-kierunek/L",
+    "kneesIn:lokiec-kierunek/R",
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Sumo Deadlift (kettlebell)": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R",
+    "roundBack:kolano-kierunek/L",
+    "roundBack:kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Sumo Squat (hantel)": {
+   "znaleziska": [
+    "heels:kolano-kierunek/L",
+    "heels:kolano-kierunek/R",
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Toe Touchers": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Weighted Jump Squat": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Yoke Walk": {
+   "znaleziska": [
+    "lokiec-kierunek/L",
+    "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  }
+ }
+}
