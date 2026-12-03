@@ -3927,11 +3927,12 @@
     },
     {
      "rodzaj": "wyciag",
-     "x": -38,
+     "x": 0,
      "y": 222,
      "z": 0,
      "h": 235,
-     "chwyt": "drazek"
+     "chwyt": "drazek",
+     "kolumna": 65
     }
    ],
    "klatki": [
