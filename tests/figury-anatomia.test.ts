@@ -7,7 +7,7 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { assignAll, figureWithheld, shownFigureSpec, frameAt } from '@/lib/figures/v2';
+import { assignAll, figureWithheld, figureSpec, shownFigureSpec, frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2';
 import { resolveFigure, type FigDef } from '@/lib/figures/geom';
 import { FIG_DATA } from '@/lib/figures';
 import { CUE_DATA } from '@/lib/cues';
@@ -33,9 +33,23 @@ function wszystkie(): Record<string, string[]> {
 }
 const WYNIK = wszystkie();
 
+/* Przypadek kontrolny złego łokcia (KO-183, 03.12.2026, wariant A koordynatora): zamrożona poza Hip Thrust (sztanga) z c75b527e (rodzina hip_bridge, biegun łokcia
+ * ku sufitowi) — tests/fixtures/hip-thrust-lokiec-odwrotny.json. Poza w katalogu jest naprawiona, więc kontrola nie może już opierać się na żywym katalogu. */
+const KONTROLNY: FigureSpec = (() => {
+  const base = figureSpec('Hip Thrust (sztanga)')!;
+  const poza = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/hip-thrust-lokiec-odwrotny.json'), 'utf8')).poza;
+  return { ...base, variant: { ...base.variant, data: poza } as FigureSpec['variant'] };
+})();
+/** Znaleziska figury ze specyfikacji (to samo, co kontrolaV2 dla klucza katalogu). */
+function znaleziskaSpec(spec: FigureSpec): string[] {
+  const all: Parameters<typeof zbiorczo>[0] = [];
+  for (const e of [undefined, ...bledyPozy(spec)]) for (const u of probkiU(loopSpan(spec))) for (const z of kontrolaKlatki(frameAt(spec, u, e), u)) all.push(e ? { ...z, blad: e } : z);
+  return zbiorczo(all).map(z => z.id);
+}
+
 describe('KO-182 (03.12.2026): kontrola anatomii wszystkich grafik', () => {
-  it('przypadek kontrolny: Hip Thrust (sztanga) — łokcie wygięte w złą stronę (obie strony, poza poprawna i poza błędu)', () => {
-    expect(WYNIK['Hip Thrust (sztanga)']).toEqual(expect.arrayContaining(['lokiec-kierunek/R', 'lokiec-kierunek/L']));
+  it('przypadek kontrolny: Hip Thrust (sztanga) sprzed KO-183 (fixture) — łokcie wygięte w złą stronę (obie strony, poza poprawna i poza błędu)', () => {
+    expect(znaleziskaSpec(KONTROLNY)).toEqual(expect.arrayContaining(['lokiec-kierunek/R', 'lokiec-kierunek/L', 'data:0:lokiec-kierunek/R', 'data:0:lokiec-kierunek/L']));
   });
   it('zdrowy przypadek: Biceps Curl (hantle) — bez znalezisk', () => {
     expect(WYNIK['Biceps Curl (hantle)']).toEqual([]);
@@ -78,14 +92,14 @@ describe('KO-182: zasady kontroli (geometria)', () => {
     const w = przeniesionyKierunek([0, -1, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1]); expect(w[0]).toBeCloseTo(-1, 6);
     expect(przeniesionyKierunek([0, -1, 0], [0, -1, 0], [1, 0, 0], [0, 0, 1])).toEqual([1, 0, 0]);
   });
-  it('kierunkiStawow i kontrolaKlatki na klatce v2 Hip Thrust: łokieć poza progiem, kolano w porządku', () => {
-    const f = frameAt(shownFigureSpec('Hip Thrust (sztanga)')!, 0.5);
+  it('kierunkiStawow i kontrolaKlatki na klatce v2 Hip Thrust sprzed KO-183 (fixture): łokieć poza progiem, kolano w porządku', () => {
+    const f = frameAt(KONTROLNY, 0.5);
     const d = kierunkiStawow(f.sk, 'R');
     expect(d.lokiec.dev).toBeGreaterThan(PROGI_ANATOMII.lokiecKierunek); expect(d.kolano.dev).toBeLessThan(PROGI_ANATOMII.kolanoKierunek);
     expect(kontrolaKlatki(f, 0.5).map(z => idZnaleziska(z))).toEqual(['lokiec-kierunek/R', 'lokiec-kierunek/L']);
   });
   it('podpis, próbki i pozy błędów: ta sama grafika = ten sam podpis; 21 próbek pętli co 5%', () => {
-    const a = shownFigureSpec('Hip Thrust (sztanga)')!;
+    const a = KONTROLNY;
     expect(podpisGrafiki(a)).toBe(podpisGrafiki(a)); expect(podpisGrafiki(a)).not.toBe(podpisGrafiki(shownFigureSpec('Biceps Curl (hantle)')!));
     expect(probkiU()).toHaveLength(21); expect(probkiU(2)[20]).toBe(2);
     expect(bledyPozy(a).length).toBeGreaterThan(0);
