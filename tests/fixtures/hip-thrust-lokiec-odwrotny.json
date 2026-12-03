@@ -1,0 +1,396 @@
+{
+ "_opis": "Przypadek kontrolny kontroli anatomii (KO-182/KO-183, 03.12.2026): zamrożona poza Hip Thrust (sztanga) z rodziny hip_bridge w stanie c75b527e (figury/kontrola-anatomii) — biegun łokcia [0,2; 0,8] ku sufitowi, łokcie wygięte w złą stronę (zgłoszenie z TestFlight). Poza w katalogu jest naprawiona (KO-183), ten plik zostaje jako znany zły przypadek dla tests/figury-anatomia.test.ts.",
+ "poza": {
+  "kontrakt": "figury-v2/poza@2",
+  "rodzina": "hip_bridge",
+  "cwiczenie": "Hip Thrust (sztanga)",
+  "sprzet": [
+   {
+    "rodzaj": "podloga",
+    "x0": -120,
+    "x1": 103
+   },
+   {
+    "rodzaj": "sztanga",
+    "talerze": true,
+    "podazaZaChwytem": true,
+    "dlugosc": 220
+   },
+   {
+    "rodzaj": "skrzynia",
+    "x0": -110,
+    "x1": -54.5,
+    "top": 43
+   }
+  ],
+  "klatki": [
+   {
+    "u": 0,
+    "miednica": [
+     -8.1,
+     25.3,
+     0
+    ],
+    "pochylenieTulowia": -57,
+    "zgiecieKregoslupa": 0,
+    "pochylenieGlowy": -86,
+    "nogi": {
+     "R": {
+      "kostka": [
+       43,
+       7,
+       10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       0.08
+      ]
+     },
+     "L": {
+      "kostka": [
+       43,
+       7,
+       -10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       -0.08
+      ]
+     }
+    },
+    "rece": {
+     "R": {
+      "chwyt": [
+       -4.3,
+       38.3,
+       30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       0.5
+      ]
+     },
+     "L": {
+      "chwyt": [
+       -4.3,
+       38.3,
+       -30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       -0.5
+      ]
+     }
+    }
+   },
+   {
+    "u": 0.25,
+    "miednica": [
+     -5.8,
+     29.1,
+     0
+    ],
+    "pochylenieTulowia": -62.2,
+    "zgiecieKregoslupa": 0,
+    "pochylenieGlowy": -86,
+    "nogi": {
+     "R": {
+      "kostka": [
+       43,
+       7,
+       10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       0.08
+      ]
+     },
+     "L": {
+      "kostka": [
+       43,
+       7,
+       -10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       -0.08
+      ]
+     }
+    },
+    "rece": {
+     "R": {
+      "chwyt": [
+       -3.3,
+       42.5,
+       30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       0.5
+      ]
+     },
+     "L": {
+      "chwyt": [
+       -3.3,
+       42.5,
+       -30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       -0.5
+      ]
+     }
+    }
+   },
+   {
+    "u": 0.5,
+    "miednica": [
+     -2.1,
+     38.3,
+     0
+    ],
+    "pochylenieTulowia": -73.5,
+    "zgiecieKregoslupa": 0,
+    "pochylenieGlowy": -86,
+    "nogi": {
+     "R": {
+      "kostka": [
+       43,
+       7,
+       10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       0.08
+      ]
+     },
+     "L": {
+      "kostka": [
+       43,
+       7,
+       -10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       -0.08
+      ]
+     }
+    },
+    "rece": {
+     "R": {
+      "chwyt": [
+       -2.2,
+       51.9,
+       30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       0.5
+      ]
+     },
+     "L": {
+      "chwyt": [
+       -2.2,
+       51.9,
+       -30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       -0.5
+      ]
+     }
+    }
+   },
+   {
+    "u": 0.75,
+    "miednica": [
+     -0.2,
+     48,
+     0
+    ],
+    "pochylenieTulowia": -84.8,
+    "zgiecieKregoslupa": 0,
+    "pochylenieGlowy": -86,
+    "nogi": {
+     "R": {
+      "kostka": [
+       43,
+       7,
+       10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       0.08
+      ]
+     },
+     "L": {
+      "kostka": [
+       43,
+       7,
+       -10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       -0.08
+      ]
+     }
+    },
+    "rece": {
+     "R": {
+      "chwyt": [
+       -3,
+       61.3,
+       30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       0.5
+      ]
+     },
+     "L": {
+      "chwyt": [
+       -3,
+       61.3,
+       -30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       -0.5
+      ]
+     }
+    }
+   },
+   {
+    "u": 1,
+    "miednica": [
+     0,
+     52.5,
+     0
+    ],
+    "pochylenieTulowia": -90,
+    "zgiecieKregoslupa": 0,
+    "pochylenieGlowy": -86,
+    "nogi": {
+     "R": {
+      "kostka": [
+       43,
+       7,
+       10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       0.08
+      ]
+     },
+     "L": {
+      "kostka": [
+       43,
+       7,
+       -10
+      ],
+      "podbicie": 0,
+      "rotacjaStopy": 10,
+      "biegunKolana": [
+       0.1,
+       1,
+       -0.08
+      ]
+     }
+    },
+    "rece": {
+     "R": {
+      "chwyt": [
+       -4,
+       65.5,
+       30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       0.5
+      ]
+     },
+     "L": {
+      "chwyt": [
+       -4,
+       65.5,
+       -30
+      ],
+      "biegunLokcia": [
+       0.2,
+       0.8,
+       -0.5
+      ]
+     }
+    }
+   }
+  ],
+  "bledy": [
+   {
+    "cue": "ht.mis.arch",
+    "znacznik": "back",
+    "dotyczy": [
+     "elbow",
+     "shoulder",
+     "spine"
+    ],
+    "klatki": [
+     {
+      "u": 0
+     },
+     {
+      "u": 0.25,
+      "zgiecieKregoslupa": -5.5
+     },
+     {
+      "u": 0.5,
+      "zgiecieKregoslupa": -17.5
+     },
+     {
+      "u": 0.75,
+      "zgiecieKregoslupa": -29.5
+     },
+     {
+      "u": 1,
+      "zgiecieKregoslupa": -35
+     }
+    ]
+   }
+  ]
+ }
+}
