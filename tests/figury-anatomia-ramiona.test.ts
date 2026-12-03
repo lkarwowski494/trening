@@ -3,8 +3,8 @@
  * biodrach i kettlebellu. Każdy test odtwarza błąd z recenzji wzrokowej (docs/koordynacja/ko-182 na gałęzi koordynacja) na punktach rysunku — ten sam
  * szkielet, który rysuje aplikacja i strona (frameAt, poza poprawna i każda poza błędu, próbki co 5% pętli).
  */
-import { frameAt, loopSpan, shownFigureSpec, type FigureSpec } from '@/lib/figures/v2';
-import { bledyPozy, kierunkiStawow, probkiU, PROGI_ANATOMII } from '@/lib/figures/kontrolaAnatomii';
+import { frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2';
+import { bledyPozy, kierunkiStawow, kontrolowanaSpec as shownFigureSpec, probkiU, PROGI_ANATOMII } from '@/lib/figures/kontrolaAnatomii'; /* także rodziny ukryte do recenzji po KO-183 (wariant C) */
 import { SIDES } from '@/lib/figures/v2/skeleton';
 import { dot, sub } from '@/lib/figures/v2/math';
 import type { Frame } from '@/lib/figures/v2/scene';

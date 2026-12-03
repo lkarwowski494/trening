@@ -22,7 +22,7 @@ export type SquatParams = {
   depth: number;
   /** Połowa rozstawu kostek (cm) i rotacja zewnętrzna stóp (stopnie). */
   stance: number; toeOut: number;
-  /** Kierunek kolana (biegun, stopnie na zewnątrz); domyślnie 2 × toeOut. Sumo: dobrany tak, by kolano w dole szło w linii palców (karta sq.kneesToes; KO-182, 03.12.2026: przy 2 × 40° kolana szły 51–70° poza stopy). */
+  /** Biegun kolana (stopnie na zewnątrz), domyślnie 2 × toeOut; sumo: kolano w linii palców (sq.kneesToes, KO-182 03.12.2026). */
   kneeOut?: number;
   /** Reguła podudzia (domyślnie przysiad); dzień dobry używa pionowego podudzia. */
   shin?: ShinRule;
@@ -40,11 +40,9 @@ export const SQUAT = {
   midfoot: (BODY.toeFwd - BODY.heelBack) / 2,
   /** Pochylenie tułowia w pozycji stojącej dla ciężaru własnego i dół (harmonogram), stopnie. */
   tauBody: [3, 32] as [number, number],
-  /** highBar: chwyt 42 cm od osi (karta sq.bar: „chwyt szerzej niż barki”; barki ±19). Przy 32 cm ręka była złożona 147° i łokieć wypadał przed klatką (KO-182, 03.12.2026). */
+  /** highBar 42: karta sq.bar „szerzej niż barki” (KO-182). */
   gripHalf: { highBar: 42, frontBar: 21, overhead: 36, goblet: 5, zercher: 8 },
-  /** Sztanga na plecach (KO-182, decyzja właściciela 03.12.2026 „1B”): biegun łokcia w UKŁADZIE TUŁOWIA (wzdłuż tułowia, ku przodowi klatki, na zewnątrz) —
-   *  łokieć w dół, w tył i na bok, pod/za gryfem w każdym pochyleniu tułowia (dzień dobry, wykrok). Dawniej biegun w układzie świata [−0,7, −1, 0,5]: przy pochylonym
-   *  tułowiu łokieć szedł przed klatkę, a przedramię wracało przez tułów do gryfu. Uproszczenie ilustracyjne (konwencja rysunku). */
+  /** Sztanga na plecach (KO-182): biegun łokcia w układzie tułowia — łokieć w dół, w tył i na bok. */
   backBarPole: [-1, -0.6, 0.6] as V3,
   /** Środek gryfu w układzie tułowia: odsunięcie od osi (cm) wysoko/nisko na plecach i z przodu (powierzchnia tułowia + promień gryfu). */
   barBack: { high: 12.8 }, barFront: 9.0,
@@ -69,7 +67,7 @@ export const SQUAT = {
 } as const;
 
 const SHIN: ShinRule = { stand: SQUAT.shinStand, perKnee: SQUAT.shinPerKnee, max: SQUAT.shinMax };
-/** Biegun łokcia (strona prawa, +z) dla sztangi na plecach przy pochyleniu tułowia `tau` (°): SQUAT.backBarPole z układu tułowia do układu świata. Lewa strona: z ze znakiem minus. */
+/** Biegun łokcia (strona R) sztangi na plecach przy pochyleniu `tau` — SQUAT.backBarPole w układzie świata. */
 export function backBarPole(tau: number): V3 { const p = SQUAT.backBarPole; const w = trunkPoint([0, 0, 0], tau, p[0], p[1], 0); return [w[0], w[1], p[2]]; }
 
 /** Wysokość stawu biodrowego i pozycje kolana dla kąta zgięcia kolana K (stopa płasko, kostka w x = 0). */
