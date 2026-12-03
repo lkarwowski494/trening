@@ -62,3 +62,19 @@ describe('KO-182 (03.12.2026, „1B”): Hip Thrust / Glute Bridge ze sztangą �
     expect(zle).toEqual([]);
   });
 });
+
+/* 4. Lunge Pass Through — przeprost łokcia z kettlebell (RW2 80%: 51–64°) i kettlebell nie przechodzi pod nogą z ręki do ręki (nazwa ćwiczenia). */
+describe('KO-182 (03.12.2026, „1B”): Lunge Pass Through — łokieć bez przeprostu, kettlebell przekładany pod przednim udem', () => {
+  test('łokcie zgięte we właściwą stronę w każdej próbce (poza poprawna i poza błędu)', () => {
+    const zle: string[] = [];
+    for (const { f, u, e } of klatki('Lunge Pass Through')) for (const s of SIDES) { const d = kierunkiStawow(f.sk, s).lokiec; if (d.flex > PROGI_ANATOMII.przeprost && d.dev > PROGI_ANATOMII.lokiecKierunek) zle.push(`${e ?? 'poprawna'} u=${u} ${s}: ${d.flex.toFixed(0)}° / ${d.dev.toFixed(0)}°`); }
+    expect(zle).toEqual([]);
+  });
+  test('w dole wykroku obie dłonie spotykają się na kettlebell pod przednim udem (przekazanie z ręki do ręki)', () => {
+    const f = frameAt(shownFigureSpec('Lunge Pass Through')!, 1); const R = f.sk.arms.R.grip, L = f.sk.arms.L.grip; const noga = f.sk.legs.R;
+    expect(Math.hypot(R[0] - L[0], R[1] - L[1], R[2] - L[2])).toBeLessThan(10);
+    const kb = [(R[0] + L[0]) / 2, (R[1] + L[1]) / 2, (R[2] + L[2]) / 2];
+    expect(kb[1]).toBeLessThan(Math.min(noga.hip[1], noga.knee[1])); /* pod udem */
+    expect(kb[0]).toBeGreaterThan(Math.min(noga.hip[0], noga.knee[0])); expect(kb[0]).toBeLessThan(Math.max(noga.hip[0], noga.knee[0])); /* między biodrem a kolanem */
+  });
+});

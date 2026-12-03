@@ -157,8 +157,10 @@ export function skrzyniaJednonoz(cw, o = {}) {
 /** Przekładanie kettlebell pod przednim udem: kettlebell w prawej dłoni zwisa na zewnątrz uda (z = 29), w pozycji dolnej przechodzi pod udem (z = 6, x za kolanem); lewa ręka czeka z drugiej strony. */
 function przekladanie(m, u) {
   const p = lerp(6, 35, ease(u)); const Sx = S(m, p); const k = ease(Math.max(0, (u - 0.78) / 0.22));
-  const gz = lerp(29, 6, k); const gx = Sx[0] + 2 - 10 * k; const gy = Sx[1] - 57;
-  return { hr: { g: [gx, gy, gz], pole: [0.2, -1, 0.3] }, hl: { g: [gx - 2, gy + 3, lerp(-24, -7, k)], pole: [0.2, -1, -0.3] }, sprzet: [{ rodzaj: 'kettlebell', dzwon: 'dol', trzyma: 'R' }] };
+  /* KO-182 (03.12.2026): ręka prawie prosta (zasięg −3 cm) i biegun łokcia w tył (łokieć za linią bark–dłoń) — dawniej [0,2, −1, ±0,3] przy 57 cm wyginał łokcie
+   * w przód (przeprost 51–64°); w dole wykroku lewa dłoń chwyta rączkę obok prawej pod przednim udem (przekazanie z ręki do ręki — nazwa ćwiczenia) */
+  const gz = lerp(29, 4, k); const gx = Sx[0] + 2 - 13 * k; const gy = Sx[1] - (ZASIEG_R() - 3);
+  return { hr: { g: [gx, gy, gz], pole: [-0.4, -1, 0.3] }, hl: { g: [gx - 2 * (1 - k), gy + 3 * (1 - k), lerp(-24, -4, k)], pole: [-0.4, -1, -0.3] }, sprzet: [{ rodzaj: 'kettlebell', dzwon: 'dol', trzyma: 'R' }] };
 }
 
 
