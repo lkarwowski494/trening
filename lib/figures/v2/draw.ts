@@ -315,11 +315,9 @@ export function propShapes(props: Prop[], view: View, hideLever = false): Shape[
         break;
       }
       case 'dipbars': {
-        const zb = zKey(LAYER.backEquip, -20); const R = E.dipR;
-        if (side) S.push({ k: 'line', a: [pr.x0, pr.h], b: [pr.x1, pr.h], w: R * 2, role: 'steel', z: zb, id: 'dipBar' });
-        /* z przodu poręcz to przekrój (kółko) zasłonięty dłonią — słupek od podłogi do poręczy pokazuje, na czym ćwiczący się opiera (kontrola anatomii KO-182, „1B” 03.12.2026: Chest Dip i Triceps Dip bez widocznych poręczy) */
-        else if (view === 'front') for (const sg of [-1, 1]) { S.push({ k: 'line', a: [sg * pr.z, 0], b: [sg * pr.z, pr.h], w: R * 2, role: 'steel', z: zb, id: 'dipPost' }); S.push({ k: 'circle', c: [sg * pr.z, pr.h], r: R * 1.6, fill: 'steel', z: zb, id: 'dipBar' }); }
-        else for (const sg of [-1, 1]) S.push({ k: 'line', a: [sg * pr.z, -pr.x0], b: [sg * pr.z, -pr.x1], w: R * 2, role: 'steel', z: zb, id: 'dipBar' });
+        const L = (a: V2, b: V2): void => { S.push({ k: 'line', a, b, w: E.dipR * 2, role: 'steel', z: zKey(LAYER.backEquip, -20), id: 'dipBar' }); };
+        /* z przodu słupek od podłogi do poręczy (KO-182 „1B”, 03.12.2026: sam przekrój zasłaniała dłoń) */
+        if (side) L([pr.x0, pr.h], [pr.x1, pr.h]); else for (const sg of [-1, 1]) if (view === 'front') L([sg * pr.z, 0], [sg * pr.z, pr.h]); else L([sg * pr.z, -pr.x0], [sg * pr.z, -pr.x1]);
         break;
       }
       case 'slider': {

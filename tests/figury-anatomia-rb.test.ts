@@ -89,7 +89,7 @@ describe('KO-182 RB (03.12.2026): pozostałe pozy z listy zbiorczej', () => {
     for (const { u, sk } of f) expect([u, Math.abs(sk.arms.R.elbow[2]) <= 30]).toEqual([u, true]); /* przed: łokieć do 37,5 cm w bok (zmienna szerokość ramion z przodu) */
   });
   test.each(['Chest Dip', 'Triceps Dip'])('%s: z przodu widać poręcze (słupki od podłogi do poręczy po obu stronach)', k => {
-    const p = shapesAt(spec(k), 0.5, 'front').filter(s => s.id === 'dipPost'); expect(p).toHaveLength(2); /* przed: tylko kółka przekroju zasłonięte dłońmi */
+    const p = shapesAt(spec(k), 0.5, 'front').filter(s => s.id === 'dipBar' && s.k === 'line' && Math.abs(s.a[1] - s.b[1]) > 100); expect(p).toHaveLength(2); /* przed: tylko kółka przekroju zasłonięte dłońmi */
   });
   test('progi kontroli bez zmian (testy RB nie luzują strażnika)', () => {
     expect([PROGI_ANATOMII.lokiecKierunek, PROGI_ANATOMII.kolanoKierunek, PROGI_ANATOMII.przeprost]).toEqual([120, 90, 10]);
