@@ -127,12 +127,26 @@
    ],
    "powod": "do naprawy — KO-182"
   },
+  "Butterfly Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
   "Calf Raise (sztanga)": {
    "znaleziska": [
     "data:0:lokiec-kierunek/L",
     "data:0:lokiec-kierunek/R",
     "lokiec-kierunek/L",
     "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Child's Pose": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   },
@@ -155,6 +169,13 @@
     "data:0:lokiec-kierunek/R",
     "lokiec-kierunek/L",
     "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Frog Sit-Ups": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   },
@@ -274,6 +295,12 @@
     "kneesIn:lokiec-kierunek/R",
     "lokiec-kierunek/L",
     "lokiec-kierunek/R"
+   ],
+   "powod": "do naprawy — KO-182"
+  },
+  "Seated Floor Hamstring Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L"
    ],
    "powod": "do naprawy — KO-182"
   },
