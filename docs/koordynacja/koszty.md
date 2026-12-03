@@ -105,5 +105,5 @@ Przegląd przepływu 2026-11-28 (14:00 UTC): sesje podrzędne BP 1,43 + BQ 7,56 
 | RW3 session_01T66VBwqAnPbwqohWCDFv1W | 07 audit (3/4, 143 grafiki) | 6 (STOP 8) | 4,96 | ~33 | 10:32 → 10:40 | — | zarchiwizowana |
 | RW4 session_01T66VByWXfmHn4x3BEmPHyb | 07 audit (4/4, 56 grafik + 18 póz błędu) | 6 (STOP 8) | 4,54 | ~26 | 10:32 → 10:41 | — | zarchiwizowana |
 Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 53,53 + CB 13,25 ≈ 67 USD + koordynator (z recenzjami audytora); API: strona 36,57 + trening 14,34 = 50,91/80 USD. Największa strata: CA — rundy poprawek doklejane do długiej sesji (kontekst ~690 tys. tokenów czytany co turę) → WG-29.
-| RA session_01T66VBwdfydnRL6vMbbnGJJ | 08 programista (naprawa grafik: ramiona/gryf/KB) | — (KO-185) | — | — | 03.12 11:31 → | — | w toku |
+| RA session_01T66VBwdfydnRL6vMbbnGJJ | 08 programista (naprawa grafik: ramiona/gryf/KB) | — (KO-185) | 17,91 | ~80 | 03.12 11:31 → 2 pytania STOP (11:48, 12:01) → 138d1f4c przekazanie 12:51 | odpowiedzi koordynatora ~10 min | 26+3+1+6+2 ćw. naprawione; Clean and Jerk → backlog |
 | RB session_01T66VBzSHCV61df9JbL1qU3 | 08 programista (naprawa grafik: reszta rodzin) | — (KO-185) | — | — | 03.12 11:31 → | — | w toku |
