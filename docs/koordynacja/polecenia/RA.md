@@ -1,0 +1,11 @@
+# RA — ręce przy gryfie, biodrach i kettlebellu (gałąź `figury/anatomia-ramiona`)
+Najpierw przeczytaj: git show origin/koordynacja:docs/koordynacja/polecenia/RA-RB-wspolne.md (zasady wspólne — obowiązują).
+Zakres plików: lib/figures/v2/rigs/* (squat, hinge, common, benchPress tylko jeśli wspólna logika ramion), lib/figures/v2/rodziny/{squat?,lunge,plyo,strongman,kneeling_hinge,calf_raise,olympic,hip_bridge,kb_ballistic}.ts i odpowiadające poses/*.json.
+Do naprawy:
+1. Gryf/uchwyt na plecach, widok z boku: łokieć przed klatką, przedramię wraca przez tułów (widok z przodu poprawny — rozjazd 3D). Back Squat, Box Squat, Box Squat with Bands/Chains, Reverse Band Box Squat, Reverse Band Power Squat, Smith Machine Squat, Squat with Bands, Squat with Chains, Good Morning, Band Good Morning, Good Morning off Pins, Weighted Jump Squat, Yoke Walk, Seated Good Mornings; sprawdź i napraw ten sam układ w: Barbell Side Split Squat, Barbell Step Up, Barbell Walking Lunge, Bulgarian Split Squat (sztanga), Elevated Back Lunge, Smith Bulgarian, Smith Pistol Squat, Calf Raise (sztanga), Smith Calf Raise, Snatch Balance. Cel: łokcie w dół i lekko w tył, za/pod gryfem, po bokach tułowia; przedramię nie przecina tułowia w żadnym widoku. Najpewniej wspólny szablon — napraw u źródła.
+2. Hip Thrust (sztanga), Glute Bridge (sztanga), Smith Machine Hip Thrust — łokcie wygięte odwrotnie (biegunLokcia w hip_bridge kieruje łokieć do sufitu).
+3. Clean and Jerk — przeprost łokcia w podciąganiu (u≈0,25–0,43). Olympic: przeprost 16–19° w 11 ćwiczeniach (niewidoczny) — usuń, jeśli tanio.
+4. Lunge Pass Through — przeprost łokcia z KB; kettlebell ma przechodzić pod nogą z ręki do ręki (zgodnie z nazwą i kartą).
+5. Wolna ręka sztywno skośnie przez cały cykl: KB Clean, KB Snatch, One-Arm KB Clean and Jerk, Jerk, Push Press, Split Jerk (sprawdź kartę: w Jerk/Push Press/Split Jerk to zwykle sztanga oburącz — jeśli grafika ma jedną rękę, opisz).
+6. Dumbbell Seated One-Leg Calf Raise, Seated Calf Raise (hantle) — hantel ma leżeć na udzie przy kolanie, nie wisieć.
+7. Sumo Squat (hantel) — kolana 51–70° szerzej niż stopy (także w pozie poprawnej); Sumo Deadlift (kettlebell) — 59–74°. Kolana mają iść w linii stóp.
