@@ -13,21 +13,21 @@ angielski tekst zastępczy nie liczy się jako przekład.
 
 | Co | Ćwiczeń | Udział |
 |---|---:|---:|
-| Figura v2 w aplikacji (rodzina gotowa) | 359 | 50,7% |
+| Figura v2 w aplikacji (rodzina gotowa) | 344 | 48,6% |
 | Figura v1 w aplikacji (bez v2) | 3 | 0,4% |
-| Bez figury w aplikacji | 346 | 48,9% |
-| — z czego: dane póz v2 są, rodzina jeszcze niewłączona | 118 | 16,7% |
-| — z czego: wyjątek bez animacji (brak źródła techniki, powód w danych) | 111 | 15,7% |
-| Animowany błąd | 182 | 25,7% |
+| Bez figury w aplikacji | 361 | 51% |
+| — z czego: dane póz v2 są, rodzina jeszcze niewłączona | 133 | 18,8% |
+| — z czego: wyjątek bez animacji (brak źródła techniki, powód w danych) | 116 | 16,4% |
+| Animowany błąd | 174 | 24,6% |
 | Własne wskazówki (źródłowe) | 310 | 43,8% |
 | — z czego z częstymi błędami | 198 | 28% |
-| Zestaw ogólny wskazówek wzorca ruchu | 176 | 24,9% |
-| Bez tekstu wskazówek | 222 | 31,4% |
-| Częste błędy (własne albo zestaw ogólny) | 365 | 51,6% |
+| Zestaw ogólny wskazówek wzorca ruchu | 168 | 23,7% |
+| Bez tekstu wskazówek | 230 | 32,5% |
+| Częste błędy (własne albo zestaw ogólny) | 357 | 50,4% |
 | Role mięśni | 513 | 72,5% |
 | **Pełna karta** | 308 | 43,5% |
 | **Pełna karta + błąd** | 162 | 22,9% |
-| Figura z aktualną recenzją ruchu (bramka 4) | 359 | 50,7% |
+| Figura z aktualną recenzją ruchu (bramka 4) | 344 | 48,6% |
 
 ## Cele wersji
 
@@ -41,15 +41,15 @@ Cel osiągnięty: **nie** (38 z 47 liczb).
 
 | Metryka | Cel | Stan | Brakuje |
 |---|---:|---:|---:|
-| figura v2 w aplikacji | 528 | 359 | 169 |
-| figura w aplikacji (v2 albo v1) | 531 | 362 | 169 |
+| figura v2 w aplikacji | 528 | 344 | 184 |
+| figura w aplikacji (v2 albo v1) | 531 | 347 | 184 |
 | ćwiczenia z danymi figury v2 (włączonymi albo nie) | 534 | 477 | 57 |
-| animowany błąd | 274 | 182 | 92 |
-| wskazówki (własne lub zestaw ogólny) | 570 | 486 | 84 |
-| częste błędy (tekst) | 443 | 365 | 78 |
+| animowany błąd | 274 | 174 | 100 |
+| wskazówki (własne lub zestaw ogólny) | 570 | 478 | 92 |
+| częste błędy (tekst) | 443 | 357 | 86 |
 | role mięśni | 586 | 513 | 73 |
 | pełna karta | 523 | 308 | 215 |
-| figura z aktualną recenzją ruchu | 528 | 359 | 169 |
+| figura z aktualną recenzją ruchu | 528 | 344 | 184 |
 
 ## Rodziny ruchu
 
@@ -70,7 +70,7 @@ Cel osiągnięty: **nie** (38 z 47 liczb).
 | `overhead_press` | gotowa | 23 | 21 | 0 | 0 | 11 | 10 | 2 | 21 | 21 |
 | `mobility_floor` | gotowa | 22 | 9 | 0 | 0 | 9 | 4 | 9 | 9 | 9 |
 | `chest_fly` | gotowa | 20 | 17 | 0 | 0 | 3 | 13 | 4 | 16 | 17 |
-| `core_standing` | gotowa | 19 | 15 | 1 | 0 | 6 | 8 | 5 | 0 | 15 |
+| `core_standing` | gotowa | 19 | 0 | 16 | 0 | 6 | 0 | 13 | 0 | 0 |
 | `sled_throw` | gotowa | 19 | 8 | 0 | 0 | 7 | 3 | 9 | 0 | 8 |
 | `kb_ballistic` | gotowa | 17 | 0 | 16 | 0 | 9 | 0 | 8 | 0 | 0 |
 | `cardio` | do zrobienia | 16 | 0 | 0 | 1 | 5 | 0 | 11 | 0 | 0 |
@@ -145,13 +145,13 @@ Kart z tekstami (wskazówki albo role mięśni): **633**. „Komplet” = karta 
 
 Pełnych kart: 308 (z błędem: 162). Poniżej ćwiczenia, którym brakuje jednego elementu pełnej karty (grupy dłuższe niż 25 — tylko liczba).
 
-- Brakuje tylko: wskazówki (własne albo zrecenzowany zestaw ogólny) — 5: Cable Crunch With Side Bends (półkula balansowa), Cocoons, Crucifix, Dip Machine, Smith Machine Shoulder Press
+- Brakuje tylko: wskazówki (własne albo zrecenzowany zestaw ogólny) — 4: Cocoons, Crucifix, Dip Machine, Smith Machine Shoulder Press
 - Brakuje tylko: figura v2 w aplikacji — 114
-- Brakuje tylko: role mięśni — 43
+- Brakuje tylko: role mięśni — 30
 
 | Brakujących elementów pełnej karty | Ćwiczeń |
 |---:|---:|
 | 0 | 308 |
-| 1 | 162 |
-| 2 | 178 |
-| 3 | 60 |
+| 1 | 148 |
+| 2 | 183 |
+| 3 | 69 |
