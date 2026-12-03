@@ -92,3 +92,18 @@ describe('KO-182 (03.12.2026, „1B”): kettlebell jednorącz — wolna ręka z
     expect(zle).toEqual([]);
   });
 });
+
+/* 7. Sumo — kolana 51–74° szerzej niż stopy (RW1 80% / 75%), także w pozie poprawnej. Karta: sq.kneesToes / sumo.kneesOut — „kolana w linii palców stóp”. */
+describe('KO-182 (03.12.2026, „1B”): sumo z hantlem i kettlebell — kolana w linii palców stóp', () => {
+  test.each(['Sumo Squat (hantel)', 'Sumo Deadlift (kettlebell)'])('%s: poza poprawna — rzut podudzia na podłogę w kierunku stopy (≤ 20°), gdy kolano zgięte > 30°', (key) => {
+    const zle: string[] = [];
+    for (const { f, u, e } of klatki(key)) { if (e) continue; for (const s of SIDES) {
+      const L = f.sk.legs[s]; if (kierunkiStawow(f.sk, s).kolano.flex < 30) continue;
+      const k = [L.knee[0] - L.ankle[0], L.knee[2] - L.ankle[2]], st = [L.toe[0] - L.heel[0], L.toe[2] - L.heel[2]];
+      const kat = Math.abs(((Math.atan2(k[1], k[0]) - Math.atan2(st[1], st[0])) * 180) / Math.PI);
+      if (Math.hypot(k[0], k[1]) < 10) continue; /* podudzie prawie pionowe (martwy ciąg) — rzut za krótki, kierunek nieokreślony */
+      if (kat > 20) zle.push(`u=${u} ${s}: kolano ${kat.toFixed(0)}° poza linią stopy`);
+    } }
+    expect(zle).toEqual([]);
+  });
+});

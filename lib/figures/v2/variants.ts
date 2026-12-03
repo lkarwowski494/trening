@@ -78,7 +78,7 @@ export const VARIANTS: Record<string, Variant> = {
   'Zercher Squat': SQ('zercher', 'barbell', { depth: 115 }),
   'Double Kettlebell Front Squat': SQ('kbRack', 'kb'),
   'Landmine Squat': SQ('landmine', 'barbell'),
-  'Sumo Squat (hantel)': SQ('dbSumo', 'db', { stance: 32, toeOut: 40, depth: 115 }),
+  'Sumo Squat (hantel)': SQ('dbSumo', 'db', { stance: 32, toeOut: 40, kneeOut: 50, depth: 115 }), /* KO-182 (03.12.2026): kolana w linii palców (karta sq.kneesToes); biegun 50° przy stopie 40° — szeroki rozstaw sam kładzie kolano do środka; 80° (2 × toeOut) dawało kolana 51–70° poza stopy */
   'Box Squat with Bands': SQ('highBar', 'barbell', { box: 45, band: true }),
   'Box Squat with Chains': SQ('highBar', 'barbell', { box: 45, chain: true }),
   'Reverse Band Box Squat': SQ('highBar', 'barbell', { box: 45, band: true, reverse: true }),
@@ -135,7 +135,7 @@ export const VARIANTS: Record<string, Variant> = {
   'Single Leg RDL (linki)': HG('singleLeg', 'cable', { ...RDL_KOLANA, grip: 13 }),
   'Cable Pull Through': HG('pullThrough', 'cable', { grip: 6, pull: true, sx: [-2, HINGE.rdlSxEnd] }),
   'Single Arm RDL (hantel/linka)': HG('rdl', 'db', { oneArm: true, grip: 24 }),
-  'Sumo Deadlift (kettlebell)': HG('floor', 'kb', { ...SUMO, yStart: 26, grip: 6 }),
+  'Sumo Deadlift (kettlebell)': HG('floor', 'kb', { ...SUMO, kneeOut: 45, yStart: 26, grip: 6 }), /* KO-182 (03.12.2026): kolana w linii palców (karta sumo.kneesOut) — w dole 35° przy stopie 40°; domyślne 2 × toeOut dawało 59–74° poza stopy */
   'Axle Deadlift': HG('floor', 'barbell', DL_KOLANA),
   'Deadlift with Bands': HG('floor', 'barbell', { ...DL_KOLANA, band: true }),
   'Deadlift with Chains': HG('floor', 'barbell', { ...DL_KOLANA, chain: true }),

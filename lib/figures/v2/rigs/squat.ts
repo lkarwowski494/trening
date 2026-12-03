@@ -22,6 +22,8 @@ export type SquatParams = {
   depth: number;
   /** Połowa rozstawu kostek (cm) i rotacja zewnętrzna stóp (stopnie). */
   stance: number; toeOut: number;
+  /** Kierunek kolana (biegun, stopnie na zewnątrz); domyślnie 2 × toeOut. Sumo: dobrany tak, by kolano w dole szło w linii palców (karta sq.kneesToes; KO-182, 03.12.2026: przy 2 × 40° kolana szły 51–70° poza stopy). */
+  kneeOut?: number;
   /** Reguła podudzia (domyślnie przysiad); dzień dobry używa pionowego podudzia. */
   shin?: ShinRule;
   /** Przesunięcie gryfu względem śródstopia (cm, ujemne = do tyłu, ku pięcie): dzień dobry w staniu ma tułów blisko pionu (gryf nad piętą dopuszczalny). */
@@ -195,7 +197,7 @@ export function squatFrame(p: SquatParams, u: number, fault?: Fault): Frame {
       load = g; arms = armsHeld(g, 7, [0, -1, 0.5]);
     }
   }
-  const kneeOut0 = p.toeOut * 2; const kneeOut = fault?.m.kneeOutTo !== undefined ? kneeOut0 + (fault.m.kneeOutTo - kneeOut0) * fault.w : kneeOut0;
+  const kneeOut0 = p.kneeOut ?? p.toeOut * 2; const kneeOut = fault?.m.kneeOutTo !== undefined ? kneeOut0 + (fault.m.kneeOutTo - kneeOut0) * fault.w : kneeOut0;
   const pose: PoseIn = { pelvis: hipC(), trunkPitch: tau, spineBend: (fault?.m.spineBend ?? 0) * (fault?.w ?? 0), legs: { R: { ankle: ankles.R, toeOut: p.toeOut, footPitch: pitch, kneeOut: kneeOut }, L: { ankle: ankles.L, toeOut: p.toeOut, footPitch: pitch, kneeOut: kneeOut } }, arms: arms! };
   info.load = load!; info.hip = hipC(); info.midfoot = [ankleX + mid, 0, 0];
   if (p.impl === 'db' && p.load === 'dbSides') info.load = [load![0], load![1], BODY.shHalf + 13]; /* hantle po bokach: ślad toru przy hantlu (widok z przodu), nie w osi ciała */

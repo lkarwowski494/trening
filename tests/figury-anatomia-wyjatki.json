@@ -194,24 +194,6 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Sumo Deadlift (kettlebell)": {
-   "znaleziska": [
-    "kolano-kierunek/L",
-    "kolano-kierunek/R",
-    "roundBack:kolano-kierunek/L",
-    "roundBack:kolano-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Sumo Squat (hantel)": {
-   "znaleziska": [
-    "heels:kolano-kierunek/L",
-    "heels:kolano-kierunek/R",
-    "kolano-kierunek/L",
-    "kolano-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Toe Touchers": {
    "znaleziska": [
     "kolano-kierunek/L",
