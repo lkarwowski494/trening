@@ -77,7 +77,7 @@ function bosuCrunch(cw, o = {}) {
   const { mx = 40, my = 13, p0 = -58, p1 = -30, b0 = -40, b1 = 10, lean1 = 24, ax = 58 } = o;
   const m = [mx, my]; const ak = (sg) => ({ a: [mx + ax, 7, sg * 16], pod: 0, rot: 10, pole: [0.3, 1, sg * 0.1] });
   const fr = (u) => { const a = a01(u); const p = lerp(p0, p1, a), bend = lerp(b0, b1, a), lean = lean1 * a; const c = klatkaPiersiowa(m, p, { lean, bend });
-    const g = (sg) => ({ g: c.pt(21, -6, sg * 16), pole: [0, 0, sg] }); return K({ u, m, p, bend, head: p * 0.6, lean, R: ak(1), L: ak(-1), hr: g(1), hl: g(-1) }); };
+    const g = (sg) => ({ g: c.pt(21, -6, sg * 16), pole: [0, 0, sg] }); return K({ u, m, p, bend, head: p * 0.6 + bend * 0.5, lean, R: ak(1), L: ak(-1), hr: g(1), hl: g(-1) }); }; /* głowa za zgięciem kręgosłupa (R2, RJ KO-182, 06.12.2026): zaokrąglenie przy spięciu = broda bliżej klatki */
   return zloz(cw, [PODLOGA(-110, 120), { rodzaj: 'bosu', x: 0, z: 0 }, { rodzaj: 'wyciag', dwa: true, x: -85, y: 25, z: 55, chwyt: 'uchwyt' }], fr);
 }
 

@@ -59,7 +59,7 @@ function obrot(cw, o) {
   const reka = { g: H.map(r1), pole: pl.map((v) => r1((v / pn) * 100) / 100) };
   const dolna = { g: [r1(T.sh.L[0] - 22), r1(LEZ.top + 4.5), r1(T.sh.L[2])], pole: [0, 0.04, -1] };
   const hL = T.hip.L, hR = T.hip.R; const yL = LEZ.top + 7.2; const dx = Math.sqrt(Math.max(1, (b.thigh + b.shank - 6) ** 2 - (hL[1] - yL) ** 2));
-  const nogi = { L: { a: [r1(hL[0] + dx), r1(yL), r1(hL[2])], pod: 0, rot: 60, pole: [0.2, 0, -1] }, R: { a: [r1(hL[0] + dx), r1(yL + 10), r1(hR[2])], pod: 0, rot: -60, pole: [0.2, 0, -1] } };
+  const nogi = { L: { a: [r1(hL[0] + dx), r1(yL), r1(hL[2])], pod: 0, rot: 60, pole: [0.2, 0, -1] }, R: { a: [r1(hL[0] + dx), r1(yL + 14), r1(hR[2])], pod: 0, rot: -60, pole: [0.2, 0, -1] } }; /* górna noga leży na dolnej: kostka 14 cm wyżej — styk ud i goleni ok. 0,6 cm, bez przenikania (dawniej +10: przenikanie 1 cm; RJ KO-182, 06.12.2026) */
   const fr = (u) => { const k = K({ u, m, p: -90, head: -90, roll: ext.roll, lean: ext.lean, R: nogi.R, L: nogi.L, hr: { ...reka, obrot: lerp(o.obrot[0], o.obrot[1], u) }, hl: dolna }); k.przechylGlowy = BOK.HEAD_TILT; return k; };
   return pozaD(RODZINA, cw, [SPRZET.podloga(-130, 130), { rodzaj: 'lawka', x: LEZ.x, top: LEZ.top, kat: 0, dlugosc: LEZ.dlugosc, siedzisko: LEZ.siedzisko }, { ...SPRZET.hantle(), trzyma: 'R' }], U5.map(fr), []);
 }
