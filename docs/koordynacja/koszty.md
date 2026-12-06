@@ -110,8 +110,8 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RE session_01T66VBw3qzP9B5f6c63H15G | 08 programista (naprawa grafik: olimpijskie + Seated Barbell Twist) | — (KO-185) | — | — | 03.12 12:54 → | — | w toku |
 | RF session_01T66VBwFXxJFs54rKG7SXpM | 08 programista (naprawa grafik: kolumna wyciągu) | — (KO-185) | — | — | 03.12 13:05 → | — | w toku |
 | RG session_01BM51oe3hTZkgHTEXcrf4KK | 08 programista (hantel, KO-186) | — (KO-185) | 4,89 | ~22 | 06.12 17:34 → 29dd9ce5 przekazanie 17:53 | — | 2 ćw. naprawione; zarchiwizowana 18:35 |
-| RC session_01BM51oeWZEbXirqecDfZJAM | 08 programista (scalenie KO-182/183) | — (KO-185) | — | — | 06.12 17:34 → | — | w toku |
-| RH1 session_01BM51oeEVb42cJXGuPx4yN5 | 08 programista (niepewne <70%: nogi/maszyny/olimp., KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
+| RC session_01BM51oeWZEbXirqecDfZJAM | 08 programista (scalenie KO-182/183) | — (KO-185) | 8,25 | ~27 | 06.12 17:34 → 3c77109e przekazanie 18:40 | — | scalenie + klasy A–D; zarchiwizowana 19:36 |
+| RH1 session_01BM51oeEVb42cJXGuPx4yN5 | 08 programista (niepewne <70%: nogi/maszyny/olimp., KO-188) | — (KO-185) | 7,52 | ~27 | 06.12 18:21 → 709db147/885aa78e przekazanie 19:08 | — | 12 werdyktów, reszta → RH1b/RH1c; zarchiwizowana 19:36 |
 | RH2 session_01BM51oeRab8EtmNPVjbPMyf | 08 programista (niepewne <70%: górna/przedramiona/core, KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
 | RH1b session_01BM51of1wZuX47iWLPj4Zwi | 08 programista (Hack/Belt Squat, siedzące wspięcia, KO-189) | — (KO-185) | — | — | 06.12 19:09 → | — | w toku |
 | RH1c session_01BM51oedtkYDSkpnjGvzfA7 | 08 programista (RH pkt 7–10 + regresje olympic) | — (KO-185) | — | — | 06.12 19:09 → | — | w toku |
