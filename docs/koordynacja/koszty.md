@@ -111,3 +111,5 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RF session_01T66VBwFXxJFs54rKG7SXpM | 08 programista (naprawa grafik: kolumna wyciągu) | — (KO-185) | — | — | 03.12 13:05 → | — | w toku |
 | RG session_01BM51oe3hTZkgHTEXcrf4KK | 08 programista (hantel, KO-186) | — (KO-185) | — | — | 06.12 17:34 → | — | w toku |
 | RC session_01BM51oeWZEbXirqecDfZJAM | 08 programista (scalenie KO-182/183) | — (KO-185) | — | — | 06.12 17:34 → | — | w toku |
+| RH1 session_01BM51oeEVb42cJXGuPx4yN5 | 08 programista (niepewne <70%: nogi/maszyny/olimp., KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
+| RH2 session_01BM51oeRab8EtmNPVjbPMyf | 08 programista (niepewne <70%: górna/przedramiona/core, KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
