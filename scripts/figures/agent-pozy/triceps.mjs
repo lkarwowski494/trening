@@ -101,7 +101,8 @@ export function generuj() {
   G['Reverse Grip Triceps Pushdown'] = () => pushdown('Reverse Grip Triceps Pushdown', { sprzet: [wyc({ chwyt: 'drazek', ...hg })], zr: 12, obrot: 75 });
   G['Single Arm Triceps Pushdown'] = () => pushdown('Single Arm Triceps Pushdown', { sprzet: [wyc({ chwyt: 'uchwyt', ...hg, trzyma: 'R' })], zr: 14, jedna: 'R', obrot: 0 });
   /* --- odwodzenie w tył --- */
-  G['Triceps Kickback'] = () => kickback('Triceps Kickback', { sprzet: [SPRZET.hantle()], jedna: 'R' });
+  /* KO-188 RH2 (06.12.2026): wolna ręka oparta o udo tuż nad kolanem (karta kick.setup: wolna ręka na ławce albo udzie; rysunek bez ławki) — było: ręka zwisała w powietrzu (tests/figury-anatomia-rh2.test.ts) */
+  G['Triceps Kickback'] = () => kickback('Triceps Kickback', { sprzet: [SPRZET.hantle()], jedna: 'R', wolna: { g: [12, 57.9, -12.7], pole: [-0.39756105187770746, 0.48069255447485193, -0.7815880488481975], obrot: 0 } });
   G['Two-Arm Dumbbell Kickback'] = () => kickback('Two-Arm Dumbbell Kickback', { sprzet: [SPRZET.hantle()] });
   G['Triceps Kickback (linki)'] = () => kickback('Triceps Kickback (linki)', { sprzet: [wyc({ chwyt: 'uchwyt', x: 80, y: 40, z: 30, trzyma: 'R' })], jedna: 'R' });
   return G;

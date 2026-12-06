@@ -17,24 +17,31 @@ function siedz(px = 12, flex = 117, ey = 61.6, sz = 16) {
 }
 /** Uginanie nadgarstków: przedramię poziomo na udzie. o: { nadg: [początek, koniec], obrot, sprzet, jedna, zr (|z| chwytu), blad }. Łokieć = punkt na udzie; przedramię wzdłuż +x. */
 function nadgarstek(cw, o) {
-  const T = siedz(); const sh = T.sh; const E = (s) => [T.E[0], T.E[1], s * T.E[2]];
+  const T = siedz(12, FLEX_NADG); const sh = T.sh; const E = (s) => [T.E[0], T.E[1], s * T.E[2]];
   const fr = (u, zle) => {
     const lift = zle ? lerp(0, o.zle ?? 22, u) : 0; /* błąd: przedramię (z łokciem) unosi się od uda o `lift` stopni w barku */
     const rece = {}; const nad = o.nadg ? lerp(o.nadg[0], o.nadg[1], u) : undefined;
     for (const sd of ['R', 'L']) {
       const sg = POL(sd); const pracuje = !o.jedna || o.jedna === sd; const Sd = [sh[0], sh[1], sg * sh[2]];
       const d1 = norm3([E(sg)[0] - Sd[0], E(sg)[1] - Sd[1], E(sg)[2] - Sd[2]]); const d1r = rotY(d1, lift, sg);
-      const Eq = [Sd[0] + 31 * d1r[0], Sd[1] + 31 * d1r[1], Sd[2] + 31 * d1r[2]]; const d2 = rotY([1, 0, 0], lift, sg);
+      const Eq = [Sd[0] + 31 * d1r[0], Sd[1] + 31 * d1r[1], Sd[2] + 31 * d1r[2]]; const d2 = rotY(PRZEDR_NADG, lift, sg);
       const nn = (pracuje && nad !== undefined ? nad : 0) * R; const upv = rotY([0, 1, 0], lift, sg); const znak = (o.obrot ?? 0) >= 0 ? 1 : -1; /* dłoń zgina się ku stronie dłoni: nachwytem (obrót < 0) w dół, podchwytem w górę */
       const dh = [Math.cos(nn) * d2[0] + Math.sin(nn) * znak * upv[0], Math.cos(nn) * d2[1] + Math.sin(nn) * znak * upv[1], Math.cos(nn) * d2[2] + Math.sin(nn) * znak * upv[2]];
       const g = [Eq[0] + 26 * d2[0] + 7 * dh[0], Eq[1] + 26 * d2[1] + 7 * dh[1], Eq[2] + 26 * d2[2] + 7 * dh[2]];
-      rece[sd] = { g, pole: [0, -1, sg * 0.2], obrot: o.obrot, nadg: pracuje ? nad : 0 }; /* biegun łokcia w dół: strona zamykania łokcia (dłoń) do góry, więc obrót +78° = dłoń w górę */
+      rece[sd] = { g, pole: POLE_NADG(sg), obrot: o.obrot, nadg: pracuje ? nad : 0 };
     }
     return poza({ u, tulow: { m: T.m, p: T.p, glowa: T.p * 0.6 }, nogi: T.nogi, rece });
   };
   const sprz = o.sprzet.map((g) => (o.jedna && g.rodzaj === 'hantel' ? { ...g, trzyma: o.jedna } : g));
   return buduj({ rodzina: RODZINA, cw, sprzet: [SPRZET.podloga(-80, 150), LAW, ...sprz], fr, us: U5, blad: o.blad ? { cue: 'wr.mis.lift', postawa: false, znacznik: 'bar' } : undefined });
 }
+/* KO-188 RH2 (06.12.2026): biegun łokcia w tył (ku biodru) i lekko w dół — łokieć leży na udzie w punkcie E. Było [0, −1, ±0,2]: biegun prawie wzdłuż osi bark–nadgarstek,
+   więc IK wyrzucał łokieć na zewnątrz uda (z ≈ 31 cm), a przedramię wisiało 4–12 cm nad udem wbrew karcie wr.forearms (tests/figury-anatomia-rh2.test.ts). */
+const POLE_NADG = (sg) => [-1, -0.3, -sg * 0.1];
+/* przedramię wzdłuż uda (udo opada ku kolanu ok. 7°), nie poziomo — inaczej nadgarstek wisi ok. 4 cm nad kolanem */
+const PRZEDR_NADG = [Math.cos(-7 * R), Math.sin(-7 * R), 0];
+/* zgięcie łokcia 108° (było 117°): łokieć i nadgarstek dalej do przodu, hantel przy zgiętym nadgarstku mija kolano (bez przenikania hantla w udo) */
+const FLEX_NADG = 108;
 const norm3 = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
 /** Obrót wektora wokół osi z (w płaszczyźnie strzałkowej) o `deg` stopni „w górę” (przód → góra). */
 const rotY = (v, deg, sg) => { const d = deg * R; void sg; return [v[0] * Math.cos(d) - v[1] * Math.sin(d), v[0] * Math.sin(d) + v[1] * Math.cos(d), v[2]]; };
