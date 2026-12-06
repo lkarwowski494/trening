@@ -394,9 +394,15 @@ describe('silnik figur dla przeglądarki (scripts/strona/silnik-build.mjs)', () 
   afterAll(() => fs.rmSync(eng, { recursive: true, force: true }));
   test('MANIFEST przypina silnik do wersji i commitu; moduły ES mają importy z rozszerzeniem .js; nie ma w nim katalogu, rodzin ani rigów; rozmiar < 40 KB', () => {
     const m = JSON.parse(fs.readFileSync(path.join(eng, 'silnik/MANIFEST.json'), 'utf8'));
-    expect(m.app.commit).toBe('abc1234def'); expect(m.files).toEqual(['anim.js', 'draw.js', 'figura.js', 'math.js', 'render.js', 'scene.js', 'skeleton.js']);
+    expect(m.app.commit).toBe('abc1234def'); expect(m.files).toEqual(['anim.js', 'draw.js', 'drawTower.js', 'figura.js', 'math.js', 'render.js', 'scene.js', 'skeleton.js']);
     for (const f of m.files) { const src = fs.readFileSync(path.join(eng, 'silnik', f), 'utf8'); for (const im of src.matchAll(/from\s*"(\.[^"]+)"/g)) expect([f, im[1]]).toEqual([f, expect.stringMatching(/\.js$/)]); expect(src).not.toMatch(/catalog|families|CATALOG/); }
     expect(m.files.reduce((n: number, f: string) => n + fs.statSync(path.join(eng, 'silnik', f)).size, 0)).toBeLessThan(40000);
+  });
+  test('KO-187 (06.12.2026): każdy import względny modułu silnika wskazuje plik wysłany w MANIFEST — moduł dodany do draw.ts (drawTower.ts, KO-182 RF 03.12.2026) bez wpisu w MODULES psuł stronę (ERR_MODULE_NOT_FOUND)', () => {
+    const m = JSON.parse(fs.readFileSync(path.join(eng, 'silnik/MANIFEST.json'), 'utf8'));
+    const brak: string[] = [];
+    for (const f of m.files) for (const im of fs.readFileSync(path.join(eng, 'silnik', f), 'utf8').matchAll(/from\s*"\.\/([^"]+)"/g)) if (!m.files.includes(im[1])) brak.push(`${f} → ${im[1]}`);
+    expect(brak).toEqual([]);
   });
   test('role kolorów silnika = klucze figurePalette aplikacji; paleta zmiennych CSS', () => {
     const r = engine([]); expect([...r.roles].sort()).toEqual(Object.keys(figurePalette(light)).sort()); expect(r.varSkin).toBe('var(--f-skin)');
