@@ -119,5 +119,9 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RH2b session_01BM51ogcQWm3FfrF8A3sMe5 | 08 programista (pulldown/triceps/forearm, KO-192) | — (KO-185) | 7,03 | ~30 | 06.12 19:55 → 7fd08c16 przekazanie 20:42 | — | 5 BŁĄD + 1 NIE BŁĄD; zarchiwizowana 21:03 |
 | RH2c session_01BM51of9yWMr1AX4yH26jm6 | 08 programista (rope rows/Bent Press/Bosu, KO-192) | — (KO-185) | 9,88 | ~32 | 06.12 19:55 → 2e494457 przekazanie 20:43 | — | 3 BŁĄD; zarchiwizowana 21:03 |
 | RH1e session_01BM51oeWH77FNXv1jareiJm | 08 programista (testy po naprawach RH1b) | — (KO-185) | 6,36 | ~27 | 06.12 20:23 → ea4cece8/91c579a6 przekazanie 21:09 | — | calf_raise generator, testy, KO-193 (b); zarchiwizowana 21:19 |
-| RI session_01BM51ocRc1teqM6n7DbKfJ6 | 08 programista (scalenie tury RH) | — (KO-185) | — | — | 06.12 20:42 → | — | w toku |
+| RI session_01BM51ocRc1teqM6n7DbKfJ6 | 08 programista (scalenie tury RH) | — (KO-185) | 6,51 | ~25 | 06.12 20:42 → 1f025a92 przekazanie 22:16 | — | scalenie tury RH, klasy A–D; zarchiwizowana 22:19 |
 | RH1f session_01BM51ogWvMbrWjLM631HeBd | 08 programista (Pendulum KO-193, generator leg_machine) | — (KO-185) | 5,42 | ~26 | 06.12 21:01 → 7ce15485 przekazanie 21:17 | — | generator leg_machine; zarchiwizowana 21:19 |
+| RJ session_01BM51ocpEJyxQfHyHCjtLky | 08 programista (klasy C po RI: Bosu R2, Lying Pronation nogi) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD1 session_01BM51odsak6WKJteMkL8kzG | 07 audytor (recenzja: squat, hinge, lunge, leg_machine, back_extension, kneeling_hinge) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD2 session_01BM51ofWwKycf1xeoyPNipK | 07 audytor (recenzja: calf_raise, hip_bridge, glute_floor, olympic, thruster, strongman, kb_ballistic) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD3 session_01BM51ofaUf7SUhXmm3K7Rfr | 07 audytor (recenzja: plyo, mobility_floor, mobility_stand, core_floor) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
