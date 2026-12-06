@@ -21,8 +21,10 @@ describe('ślad dźwigni poza dłońmi = punkt styku (09.11.2026)', () => {
   });
   /* W-02 (11.11.2026, P1-CALF-1, recenzja w02-calf_raise-roznica-audytor-2026-11-11.md „wyswietlana”): Standing Calf Raise ma punkt „barki”
    * (dawniej „miednica”), a Seated Calf Raise punkt „uda” (dawniej „kostki”) — ślad = poduszka na barku/udzie strony `trzyma` (leverBodyFrom), nie miednica ani kostka. */
-  test('kostki (Leg Extension) → kostka strony trzyma; miednica (Hack Squat, Machine Hip Thrust) → miednica; barki (Standing Calf Raise) → poduszka na barku; uda (Seated Calf Raise) → poduszka na udzie', () => {
-    const cases: [string, string, 'ankle' | 'pelvis' | 'barki' | 'uda'][] = [['leg_isolation', 'Leg Extension', 'ankle'], ['calf_raise', 'Seated Calf Raise', 'uda'], ['leg_machine', 'Hack Squat', 'pelvis'], ['calf_raise', 'Standing Calf Raise', 'barki'], ['hip_bridge', 'Machine Hip Thrust', 'pelvis']];
+  /* KO-188 RH1b / KO-189 (06.12.2026): Hack Squat ma prowadnicę −65° wzdłuż oparcia z poduszką w poprzek barków — punkt „barki” (dawniej „miednica”, dźwignia obrotowa
+   * z osią przed figurą przecinała uda); ślad = poduszka na barku, nie miednica. Zmiana testu: RH1e, 06.12.2026. */
+  test('kostki (Leg Extension) → kostka strony trzyma; miednica (Machine Hip Thrust) → miednica; barki (Standing Calf Raise, Hack Squat od 06.12.2026) → poduszka na barku; uda (Seated Calf Raise) → poduszka na udzie', () => {
+    const cases: [string, string, 'ankle' | 'pelvis' | 'barki' | 'uda'][] = [['leg_isolation', 'Leg Extension', 'ankle'], ['calf_raise', 'Seated Calf Raise', 'uda'], ['leg_machine', 'Hack Squat', 'barki'], ['calf_raise', 'Standing Calf Raise', 'barki'], ['hip_bridge', 'Machine Hip Thrust', 'pelvis']];
     for (const [fam, k, pt] of cases) {
       const d = poses(fam)[k]; expect([k, !!d]).toEqual([k, true]);
       const lever = d.sprzet.find(g => g.rodzaj === 'dzwignia') as { trzyma?: string; punkt?: string }; const side = lever.trzyma === 'L' ? 'L' : 'R';

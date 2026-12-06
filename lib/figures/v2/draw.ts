@@ -384,6 +384,7 @@ export function propShapes(props: Prop[], view: View, hideLever = false): Shape[
         break; }
       case 'slide': {
         const a = proj(pr.from, view); const e = proj(add(pr.from, mul(pr.dir, pr.len)), view); const b = proj(pr.to, view); const zk = zKey(LAYER.backEquip, -25);
+        if (pr.pas) { S.push({ k: 'line', a, b, w: 1.2, role: 'steel', dash: [0.8, 1.4], z: zKey(LAYER.frontEquip, 0), id: 'slideChain' }); S.push({ k: 'circle', c: b, r: 3, fill: 'steel', z: zKey(LAYER.frontEquip, 1), id: 'slidePad' }); break; } /* belt squat: łańcuch od obciążenia do pasa (KO-188 RH1b) */
         S.push({ k: 'line', a, b: e, w: 2, role: 'frame', z: zk, id: 'slideRail' });
         if (side) { const dx = e[0] - a[0], dy = e[1] - a[1]; const l = Math.hypot(dx, dy) || 1; const n: V2 = [-dy / l, dx / l]; S.push({ k: 'line', a: [b[0] - n[0] * E.machinePad / 2, b[1] - n[1] * E.machinePad / 2], b: [b[0] + n[0] * E.machinePad / 2, b[1] + n[1] * E.machinePad / 2], w: 3, role: 'steel', z: zKey(LAYER.frontEquip, 1), id: 'slidePad' }); }
         else S.push({ k: 'circle', c: b, r: 3, fill: 'steel', z: zKey(LAYER.frontEquip, 1), id: 'slidePad' });

@@ -73,11 +73,14 @@ describe('P1-CALF-1: Seated Calf Raise — poduszka na udach nad kolanami (W2)',
 
 describe('P1-CALF-1: pozostałe ćwiczenia z dźwignią bez zmian (baza z 11.11.2026, przed poprawką)', () => {
   const baza = JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/dzwignia-punkty-bazowe.json'), 'utf8')) as Record<string, { punkt: string; tryb: string; u: { from?: number[]; to?: number[]; len?: number; trail: number[] | null }[] }>;
-  const ZMIENIONE = ['calf_raise|Standing Calf Raise', 'calf_raise|Seated Calf Raise'];
+  /* Zmiana celowa 06.12.2026 (KO-188 RH1/RH1b): maszyny przysiadu z oparciem — prowadnica wzdłuż oparcia na barkach (Lying Machine Squat, Hack Squat), Belt Squat — pas z łańcuchem;
+   * pilnuje ich tests/figury-ko182-rh1.test.ts, werdykty docs/research/figury-ko182-niepewne-rh1.md i -rh1b.md. */
+  const ZMIENIONE_KO188 = ['leg_machine|Lying Machine Squat', 'leg_machine|Hack Squat', 'leg_machine|Belt Squat Machine'];
+  const ZMIENIONE = ['calf_raise|Standing Calf Raise', 'calf_raise|Seated Calf Raise', ...ZMIENIONE_KO188];
   const klucze = Object.keys(baza).filter(k => !ZMIENIONE.includes(k));
   test('baza obejmuje wszystkie ćwiczenia z dźwignią w paczce póz (34); zmienione tylko dwa maszynowe', () => {
     const teraz: string[] = []; for (const fam of FAMILIES) { if (!hasPoseFile(fam.id)) continue; const pf = poseFile(fam.id)!; for (const k of poseKeys(fam.id)) if (pf.cwiczenia[k].sprzet.some(g => g.rodzaj === 'dzwignia')) teraz.push(`${fam.id}|${k}`); }
-    expect(teraz.sort()).toEqual(Object.keys(baza).sort()); expect(klucze.length).toBe(32);
+    expect(teraz.sort()).toEqual(Object.keys(baza).sort()); expect(klucze.length).toBe(32 - ZMIENIONE_KO188.length);
   });
   test.each(klucze)('%s: punkt mocowania, ślad i prowadnica jak w bazie (u = 0, 0,5, 1)', klucz => {
     const [fam, cw] = klucz.split('|'); const d = poseFile(fam)!.cwiczenia[cw]; const b = baza[klucz];
