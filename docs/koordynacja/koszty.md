@@ -119,3 +119,4 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RH2b session_01BM51ogcQWm3FfrF8A3sMe5 | 08 programista (pulldown/triceps/forearm, KO-192) | — (KO-185) | — | — | 06.12 19:55 → | — | w toku |
 | RH2c session_01BM51of9yWMr1AX4yH26jm6 | 08 programista (rope rows/Bent Press/Bosu, KO-192) | — (KO-185) | — | — | 06.12 19:55 → | — | w toku |
 | RH1e session_01BM51oeWH77FNXv1jareiJm | 08 programista (testy po naprawach RH1b) | — (KO-185) | — | — | 06.12 20:23 → | — | w toku |
+| RI session_01BM51ocRc1teqM6n7DbKfJ6 | 08 programista (scalenie tury RH) | — (KO-185) | — | — | 06.12 20:42 → | — | w toku |
