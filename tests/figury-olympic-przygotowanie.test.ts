@@ -357,3 +357,30 @@ describe('olympic poprawka 2: Clean Shrug i Snatch Shrug — tułów pionowy, ru
     }
   });
 });
+
+/* RK (KO-196, 06.12.2026; Ś1 recenzji RD2 podniesione przez koordynatora do WYSOKIEGO — rysunek przeczy karcie): Snatch Balance, karta olympic.sbMove „Krótko ugnij kolana,
+ * wybij sztangę z pleców i wejdź pod nią […]; złap ją na prostych rękach w dole przysiadu”, błąd karty olympic.mis.slowDrop „Zbyt wolne zejście pod sztangę”. Do 06.12.2026 gryf szedł
+ * 37 cm w górę (142 → 179 cm, u 0,40–0,65) przy stałym kolanie ok. 38° i zgiętym łokciu (wyciskanie zza karku), a dopiero potem przysiad z gryfem opadającym 36 cm.
+ * Miary: (1) gryf nie rośnie > 4 cm w oknie, w którym kolano zmienia się ≤ 6° (brak wyciskania przy stałych nogach); (2) gryf co najwyżej 12 cm nad startem, a od najwyższego
+ * punktu do przechwytu opada ≤ 8 cm (gryf w miejscu albo nieco wyżej, ciało schodzi pod niego); (3) ≥ 80% prostowania łokcia przypada na próbki, w których miednica schodzi. */
+describe('RK (KO-196, 06.12.2026): Snatch Balance — wybicie i szybkie wejście pod gryf, nie wyciskanie zza karku i przysiad', () => {
+  const k = 'Snatch Balance';
+  type Seria = { kolano: number[]; gryf: number[]; lokiec: number[]; miednica: number[] };
+  const seria = (p: PoseData): Seria => { const fs = US.map(u => keyframeFrame(p, u)); return { kolano: fs.map(f => jointAngles(f.sk, 'R').knee), gryf: fs.map(f => pt(f)[1]), lokiec: fs.map(f => jointAngles(f.sk, 'R').elbow), miednica: fs.map(f => f.sk.pelvis[1]) }; };
+  /** Największy przyrost wysokości gryfu (cm) w oknie, w którym zgięcie kolana mieści się w 6°. */
+  const wyciskanie = (s: Seria) => { let m = 0; for (let i = 0; i < s.gryf.length; i++) { let lo = s.kolano[i], hi = s.kolano[i]; for (let j = i + 1; j < s.gryf.length; j++) { lo = Math.min(lo, s.kolano[j]); hi = Math.max(hi, s.kolano[j]); if (hi - lo > 6) break; m = Math.max(m, s.gryf[j] - s.gryf[i]); } } return m; };
+  const nadStartem = (s: Seria) => Math.max(...s.gryf) - s.gryf[0];
+  const opadanie = (s: Seria) => { const i = s.gryf.indexOf(Math.max(...s.gryf)); return s.gryf[i] - Math.min(...s.gryf.slice(i)); };
+  /** Udział prostowania łokcia (spadek zgięcia) w próbkach, w których miednica schodzi (≥ 0,05 cm na próbkę). */
+  const lokiecZZejsciem = (s: Seria) => { let all = 0, zz = 0; for (let i = 1; i < s.lokiec.length; i++) { const d = s.lokiec[i - 1] - s.lokiec[i]; if (d <= 0) continue; all += d; if (s.miednica[i] < s.miednica[i - 1] - 0.05) zz += d; } return all ? zz / all : 1; };
+  test('gryf nie jedzie w górę przy stałym ugięciu kolan (≤ 4 cm w oknie ≤ 6° kolana)', () => { expect(wyciskanie(seria(P[k]))).toBeLessThanOrEqual(4); });
+  test('gryf ≤ 12 cm nad startem, od najwyższego punktu do przechwytu opada ≤ 8 cm', () => { const s = seria(P[k]); expect(nadStartem(s)).toBeLessThanOrEqual(12); expect(opadanie(s)).toBeLessThanOrEqual(8); });
+  test('łokieć prostuje się w tej samej fazie, w której schodzi miednica (≥ 80% prostowania)', () => { expect(lokiecZZejsciem(seria(P[k]))).toBeGreaterThanOrEqual(0.8); });
+  test('przechwyt na prostych rękach w dole przysiadu: łokieć ≤ 21°, kolano ≥ 110° w u = 1', () => { const s = seria(P[k]); expect(s.lokiec[s.lokiec.length - 1]).toBeLessThanOrEqual(21); expect(s.kolano[s.kolano.length - 1]).toBeGreaterThanOrEqual(110); });
+  test('miary potrafią paść na przebiegu sprzed 06.12.2026 (pomiar RD2: kolano 38° stałe, gryf 137 → 179 cm, łokieć 136 → 76° przy stałej miednicy, potem przysiad z gryfem 179 → 143 cm)', () => {
+    const lin = (a: number, b: number, n: number) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+    const stara: Seria = { kolano: [...lin(0, 38, 10), ...lin(38, 38, 10), ...lin(38, 128, 10)], gryf: [...lin(142, 137, 10), ...lin(137, 179, 10), ...lin(179, 143, 10)],
+      lokiec: [...lin(136, 136, 10), ...lin(136, 76, 10), ...lin(76, 19, 10)], miednica: [...lin(89.6, 84.8, 10), ...lin(84.8, 84.8, 10), ...lin(84.8, 37.8, 10)] };
+    expect(wyciskanie(stara)).toBeGreaterThan(4); expect(nadStartem(stara)).toBeGreaterThan(12); expect(opadanie(stara)).toBeGreaterThan(8); expect(lokiecZZejsciem(stara)).toBeLessThan(0.8);
+  });
+});

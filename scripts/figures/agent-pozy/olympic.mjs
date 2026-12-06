@@ -197,12 +197,21 @@ function snatchBalance(cw) {
   const sprz = SPRZ(RACK()); const z = 40; const kz = 0.9;
   const x0 = biodroZKostki([0, 7], -90 - 8 + 8, 8)[0];
   const tyl = (o = {}) => wp({ al: 8, k: 8, pitch: 2, w: 0, rel: [2, -11.5], bar: [0, 0], z, plecy: true, zs: 18, kz, ...o }); /* KO-182: biegun łokcia sztangi na plecach z rigu przysiadu */ /* R6: rozstaw stóp stały (18 cm) przez cały ruch */
-  const W = [tyl(), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
-    tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3, rel: [44, -11.5], plecy: false, pole: [0, -1, 0.8] }), /* gryf unosi się pionowo za głową, zanim pójdzie do przodu */
-    tyl({ al: 20, k: 70, pitch: 14, rel: [54, -3], zs: 18, plecy: false, pole: [0, -1, 0.8] }), /* gryf nad głową: łokcie na boki (biegun sztangi na plecach tylko, gdy gryf leży na plecach) */
-    wp({ al: 30, k: 100, pitch: 12, A: [0, 7], w: 0, rel: [56, 1], bar: [0, 0], z, pole: [0, -0.5, 1], zs: 18, kz }), lapNad('pelny', z, { zs: 18, kz })];
+  /* RK (KO-196, 06.12.2026, Ś1 RD2 podniesione do WYSOKIEGO): karta olympic.sbMove — krótkie ugięcie, wybicie nóg (gryf zeskakuje z pleców kilka cm w górę), szybkie wejście pod gryf
+   * do przysiadu: ciało schodzi pod sztangę, a ręce prostują się w tej samej fazie, w której schodzi miednica (gryf prawie w miejscu). Wcześniej gryf szedł 37 cm w górę przy stałym kolanie
+   * 142° i łokciu 104° (u 0,40–0,65), a dopiero potem przysiad — rysunek wyciskania zza karku i przysiadu nad głową (błąd karty olympic.mis.slowDrop). */
+  const A1 = stopa(SB_POD, 0.6, 1);
+  const W = [tyl({ al: alPion(SB_KW, [0, 7], x0), k: SB_KW }), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
+    tyl({ al: alPion(SB_KW, A1, x0), k: SB_KW, pod: SB_POD, A: A1, pitch: 3, rel: SB_WYBICIE, bar: SB_BAR[0], plecy: false, pole: SB_POLE_PLECY }), /* wybicie: nogi proste na palcach, gryf zeskakuje z pleców */
+    wp({ al: alPion(SB_ZEJSCIE[0].k, [0, 7], SB_ZEJSCIE[0].mx), k: SB_ZEJSCIE[0].k, pitch: SB_ZEJSCIE[0].pitch, w: 0.99, bar: SB_BAR[1], rel: SB_ZEJSCIE[0].rel, z, pole: SB_ZEJSCIE[0].pole, zs: 18, kz }), /* zejście pod gryf: miednica w dół, łokcie się prostują */
+    wp({ al: alPion(SB_ZEJSCIE[1].k, [0, 7], SB_ZEJSCIE[1].mx), k: SB_ZEJSCIE[1].k, pitch: SB_ZEJSCIE[1].pitch, w: 0.99, bar: SB_BAR[2], rel: SB_ZEJSCIE[1].rel, z, pole: SB_ZEJSCIE[1].pole, zs: 18, kz }),
+    lapNad('pelny', z, { zs: 18, kz })];
   return gotowe(cw, sprz, W);
 }
+const SB_POLE_PLECY = [-0.65, -0.97, 0.6]; /* biegun łokcia, jaki rig daje sztandze na plecach (klatki startu): wybicie zaczyna od niego liczbowo, bez przeskoku przy zmianie trybu */
+const SB_POD = -15; const SB_KW = 14; /* kolano po wybiciu (°): noga prawie prosta, ale nie w granicy IK — przy 8° kolano „przeskakuje” na starcie zejścia */ const SB_WYBICIE = [2.5, -11]; /* gryf w układzie tułowia po wybiciu [w górę, do przodu] (cm) */
+const SB_ZEJSCIE = [{ mx: -3, k: 70, pitch: 16, rel: [24, -8], pole: [-0.45, -1, 0.7] }, { mx: -8, k: 100, pitch: 16, rel: [39, -4], pole: [-0.15, -1, 0.5] }]; /* mx: x miednicy (zejście prawie pionowo, kolana w przód) */
+const SB_BAR = [[-2.5, 148], [-1, 147], [2.5, 145.5]]; /* gryf w świecie: po wybiciu i w punktach zejścia (cm); przechwyt 143 cm */ /* punkty zejścia: gryf w świecie ok. 150 → 147 → 143 cm */
 function muscleSnatch(cw) {
   const W = ciag({ start: 'zawis', chwyt: 'szeroki', koniec: 'rack', stopyWisza: true }); const kon = wp({ al: 3, k: 12, pitch: 3, w: 0, rel: nadGlowa(3, [59.2, 6.5]), bar: [0, 150], z: 40, pole: [0, -1, 0.3], zs: 14 });
   podSztangeNadMuscle(W, kon, 40); W[W.length - 2].k = 12; W[W.length - 2].al = 3; W[W.length - 3].k = 10;
