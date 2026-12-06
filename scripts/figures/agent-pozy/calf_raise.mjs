@@ -65,6 +65,20 @@ const SIEDZ_DOL = { ankle: [42, 11.1], pod: 10 };
 const SIEDZ_M = [0, 52.1];
 /** Ręce wariantów w siadzie zostają jak w wersji bez podestu (kolano liczone dla stopy na podłodze, miednica y 48), przesunięte o różnicę siedziska 5,3 cm (zatwierdzone pozy). */
 const SIEDZ_REKA_DY = 5.3;
+/** Hantel leży na udzie tuż nad kolanem, dłoń na hantlu, i porusza się z udem (KO-186, 03.12.2026; ustalenia badacza: docs/koordynacja/ko-182/hantel-wspiecia.md na gałęzi koordynacja).
+ *  Środek hantla na HANTEL_UDO_T długości uda od biodra, w odległości styku powierzchni od osi uda (bryły kolizji silnika: kapsuła uda o promieniu średnim z GIRTH.thigh + główka EQUIP.dbHeadR),
+ *  na górze uda i na zewnątrz jego osi (z = ±HANTEL_Z, oś uda przy kolanie ok. ±10,3): kapsuła uda ma stały promień, a rysunek zwęża udo przy kolanie — przy z = ±12 na rysunku zostawała ok. 1 cm szczeliny w dole ruchu (arkusz przed/po 06.12.2026).
+ *  Biodro i kolano z prawdziwego szkieletu silnika (ta sama klatka bez rąk). Ułożenie hantla (pionowo/płasko) OTWARTE w źródłach — bez zmian.
+ *  Było: chwyt liczony z kolana dawnego siedziska (ok. 1,5 cm szczeliny w bryłach, ok. 2,6 cm na rysunku; RW2). */
+const HANTEL_UDO_T = 0.88;
+const HANTEL_Z = 16;
+const nogaSilnika = (cw, f, s) => { const E = v2(); const kl = [{ ...f, u: 0 }, { ...f, u: 1 }]; return E.keyframeFrame({ kontrakt: E.CONTRACT.id, rodzina: RODZINA, cwiczenie: cw, sprzet: [PODLOGA()], klatki: kl, bledy: [] }, 0).sk.legs[s]; };
+const naUdzie = (L, sg) => {
+  const E = v2(); const styk = (E.GIRTH.thigh[0] + E.GIRTH.thigh[2]) / 2 + E.EQUIP.dbHeadR + 0.1;
+  const o = [0, 1, 2].map((i) => L.hip[i] + (L.knee[i] - L.hip[i]) * HANTEL_UDO_T); const dx = L.knee[0] - L.hip[0], dy = L.knee[1] - L.hip[1], d = Math.hypot(dx, dy);
+  const dz = sg * HANTEL_Z - o[2]; const D = Math.sqrt(Math.max(0, styk ** 2 - dz * dz));
+  return [r1(o[0] - (dy / d) * D), r1(o[1] + (dx / d) * D), sg * HANTEL_Z];
+};
 /** Dźwignia z poduszką na ciele (punkt „barki” albo „uda”, P1-CALF-1, 11.11.2026): prowadnica od poduszki w klatce u = 0 wzdłuż cięciwy toru poduszki (do klatki u = 1), z zapasem skoku. Punkt liczy silnik (leverBodyFrom). */
 const DZW_ZAPAS = 6;
 export function dzwigniaPoduszka(punkt, cw, spr, klatki) {
@@ -82,10 +96,11 @@ export function siedzac(cw, o = {}) {
   const mk = (u, podGora) => {
     const pod = lerp(0, podGora, ease(u)); const a = u === 0 ? SIEDZ_DOL.ankle : kostkaZPalcow(xT, PODEST_SIEDZ.top, pod); const podK = u === 0 ? SIEDZ_DOL.pod : pod;
     const aR = [a[0], a[1], ZS]; const aL = jednonoz ? [SIEDZ_DOL.ankle[0], SIEDZ_DOL.ankle[1], -ZS] : [a[0], a[1], -ZS];
-    const m = [xp, yp]; const aOld = kostkaZPalcow(xT, 0, pod); const kR = kolano2D(mOld, aOld, [1, 0.4]); const kL = kolano2D(mOld, jednonoz ? [xT - 19, 7] : aOld, [1, 0.4]);
-    const gr = (k, sg) => [k[0] - 5, k[1] + 13.9 + SIEDZ_REKA_DY, sg * 12];
+    const m = [xp, yp]; const aOld = kostkaZPalcow(xT, 0, pod); const kR = kolano2D(mOld, aOld, [1, 0.4]);
     let hr, hl, sprzet = [];
-    if (tryb === 'hantle') { hr = { g: gr(kR, 1), pole: [-0.3, -1, 0.6] }; hl = jednonoz ? { g: [xp + 22, mOld[1] + 10 + SIEDZ_REKA_DY, -14], pole: [-0.3, -1, -0.6] } : { g: gr(kL, -1), pole: [-0.3, -1, -0.6] };
+    if (tryb === 'hantle') { hl = jednonoz ? { g: [xp + 22, mOld[1] + 10 + SIEDZ_REKA_DY, -14], pole: [-0.3, -1, -0.6] } : null; const tmp = { g: [xp + 30, yp + 8, 15], pole: [-0.3, -1, 0.6] };
+      const f0 = K({ u, m, p: 0, head: 0, R: { a: aR, pod: podK, rot: 10, odch: 6, pole: [1, 0.4, 0.05] }, L: { a: aL, pod: jednonoz ? SIEDZ_DOL.pod : podK, rot: 10, odch: 6, pole: [1, 0.4, -0.05] }, hr: tmp, hl: { ...tmp, g: [tmp.g[0], tmp.g[1], -15] } });
+      hr = { g: naUdzie(nogaSilnika(cw, f0, 'R'), 1), pole: [-0.3, -1, 0.6] }; hl ??= { g: naUdzie(nogaSilnika(cw, f0, 'L'), -1), pole: [-0.3, -1, -0.6] };
       sprzet = jednonoz ? [{ rodzaj: 'hantel', trzyma: 'R' }] : [{ rodzaj: 'hantel' }]; }
     else if (tryb === 'sztanga') { const g = (sg) => ({ g: [kR[0] - 3, kR[1] + 10 + SIEDZ_REKA_DY, sg * 30], pole: [-0.3, -1, sg * 0.6] }); hr = g(1); hl = g(-1); sprzet = [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 120 }]; }
     else { const g = (sg) => ({ g: [xp + 30, yp + 8, sg * 15], pole: [-0.3, -1, sg * 0.6] }); hr = g(1); hl = g(-1); }
