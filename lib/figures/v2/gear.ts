@@ -41,6 +41,8 @@ export function leverBodyFrom(sk: { up: V3; arms: Record<Side, { shoulder: V3 }>
 export const SLED_HOLD = ['slupki', 'lina', 'pas'] as const;
 /** Kąt oparcia ławki (stopnie, 0 = płasko, dodatni = skos głową wyżej, ujemny = głową niżej) wg możliwości katalogu — konwencja rysunku. */
 export const BENCH_KAT = { min: -45, max: 90, flat: [-5, 5], incline: [10, 90], decline: [-45, -5] } as const;
+/** Kąt prowadnicy liniowej dźwigni (tryb „prosta”) od poziomu: szerszy niż ławki, bo prowadnica biegnie wzdłuż oparcia maszyny w dół (hack squat: oparcie 65° → prowadnica −65°). Osobna stała — zakres ławki (BENCH_KAT) bez zmian (KO-189, koordynator 06.12.2026). */
+export const PROWADNICA_KAT = { min: -90, max: 90 } as const;
 /** Wysokość bloczka stacji wyciągów (cm) wg możliwości katalogu — konwencja rysunku (data/zrodla/figury-sprzet.json → wyciag): niski, środkowy, wysoki. */
 export const CABLE_Y = { low: [5, 60], mid: [70, 160], high: [150, 240] } as const;
 
@@ -306,6 +308,7 @@ export const GEAR_KINDS: Record<GearName, GearKind> = {
       ...(g.tryb === 'prosta' ? bounds('dlugosc skoku prowadnicy', g.dlugosc, 10, 150) : bounds('dlugosc ramienia dźwigni', g.dlugosc, 20, 150)),
       ...(g.punkt === 'podeszwy' && g.tryb !== 'prosta' ? ['sprzęt: punkt „podeszwy” (platforma pod stopą) dotyczy tylko dźwigni w trybie „prosta”'] : []),
       ...(g.tryb !== 'prosta' && g.kat !== undefined ? ['sprzęt: pole „kat” (kąt prowadnicy) dotyczy tylko dźwigni w trybie „prosta”'] : []),
+      ...(g.tryb === 'prosta' && g.kat !== undefined && (g.kat < PROWADNICA_KAT.min || g.kat > PROWADNICA_KAT.max) ? [`sprzęt: kąt prowadnicy kat = ${g.kat}° poza przedziałem ${PROWADNICA_KAT.min}…${PROWADNICA_KAT.max}°`] : []),
     ],
     ref: () => [
       `dzwignia: maszyna rysowana SCHEMATYCZNIE (nie odwzorowujemy konstrukcji): siedzisko i oparcie dodaj jako wpis lawka (kat oparcia, top siedziska), a ruchomą część jako wpis dzwignia. Punkt mocowania (pole punkt) podąża za ciałem: "dlonie" (środek chwytu), "kostki" (środek kostek: wałek albo poduszka przy kostce/goleni), "podeszwy" (tylko prowadnica „prosta”: platforma pod podeszwami, ${f1(BODY.ankleH)} cm dalej niż kostka wzdłuż prowadnicy — stopa leży płasko na platformie), "miednica" (środek miednicy: pas, wózek z oparciem). trzyma: "R" (domyślnie) albo "L" = punkt jednej strony ciała (kostka albo dłoń tej strony), "obie" = środek między obiema stronami. Dla maszyn z dźwigniami po bokach (prostowanie/uginanie nóg, wyciskanie) rysujemy JEDNĄ dźwignię po jednej stronie (trzyma "R"), z poza ciałem (z pivotu ±28…35 cm), żeby nie przenikała ud i łydek.`,
@@ -537,6 +540,8 @@ export function gearFieldIssues(g: Gear): string[] {
   return [
     ...GEAR_EXTRA_FIELDS.filter(f => g[f] !== undefined && !own.includes(f)).map(f => `sprzęt: pole „${f}” nie dotyczy rodzaju „${g.rodzaj}”${own.length ? ` (dla tego rodzaju: ${own.join(', ')})` : ''}`),
     ...(GEAR_KINDS[g.rodzaj].check?.(g) ?? []),
+    /* schemat przyjmuje kąt prowadnicy (PROWADNICA_KAT); pozostałe rodzaje z polem kat zostają w dawnym zakresie ławki (BENCH_KAT) */
+    ...(g.rodzaj !== 'dzwignia' && g.rodzaj !== 'lawka' && g.kat !== undefined && (g.kat < BENCH_KAT.min || g.kat > BENCH_KAT.max) ? [`sprzęt: kąt kat = ${g.kat}° poza przedziałem ${BENCH_KAT.min}…${BENCH_KAT.max}°`] : []),
   ];
 }
 

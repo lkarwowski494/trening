@@ -760,13 +760,14 @@
     },
     {
      "rodzaj": "dzwignia",
-     "tryb": "obrot",
-     "punkt": "miednica",
+     "tryb": "prosta",
+     "kat": -65,
+     "punkt": "barki",
      "trzyma": "R",
-     "x": 119.9,
-     "y": 116.2,
-     "z": 0,
-     "dlugosc": 140
+     "x": -36.5,
+     "y": 122.1,
+     "z": 19,
+     "dlugosc": 29.5
     }
    ],
    "klatki": [

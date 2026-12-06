@@ -11,7 +11,7 @@ import { OVERHEAD_SHOULDER_EXCEPTION, overheadShoulderRange, trunkLeanDeg } from
 export { OVERHEAD_SHOULDER_EXCEPTION, overheadShoulderRange, trunkLeanDeg } from './overheadException';
 import { BODY, EXT_ROM, SIDES, jointAngles, solveSkeleton, type Side } from './skeleton';
 import type { Frame } from './scene';
-import { leverBodyFrom, GEAR, GEAR_KINDS, SEAT_LEN, BELL_MODES, CABLE_ATTACH, BENCH_KAT, BAND_MOUNT, LEVER_MODE, LEVER_POINT, SLED_HOLD, contactsFrom, gearFieldIssues, gearSetIssues, propsFrom, resolveBells, type Gear } from './gear';
+import { leverBodyFrom, GEAR, GEAR_KINDS, SEAT_LEN, BELL_MODES, CABLE_ATTACH, BENCH_KAT, PROWADNICA_KAT, BAND_MOUNT, LEVER_MODE, LEVER_POINT, SLED_HOLD, contactsFrom, gearFieldIssues, gearSetIssues, propsFrom, resolveBells, type Gear } from './gear';
 import { ARM_EXT, TRUNK_EXT, applyDelta, deltaAt, mirrorKey, poseAt, toPoseIn } from './poseInterp';
 export { ARM_EXT, NEUTRAL_ANKLE_DEG, TRUNK_EXT, applyDelta, deltaAt, mirrorKey, neutralFootPitch, poseAt, toPoseIn } from './poseInterp';
 import { withDumbbellAxis } from './dumbbellAxis';
@@ -212,7 +212,7 @@ export function poseSchema(family: string, scope?: PromptScope): Sch {
     tryb: { type: 'string', enum: [...LEVER_MODE], description: 'Tylko dzwignia (maszyna): obrot (sztywne ramię wokół osi, domyślnie) albo prosta (prowadnica liniowa pod kątem kat).' },
     punkt: { type: 'string', enum: [...LEVER_POINT], description: 'Tylko dzwignia: punkt ciała, do którego mocuje się dźwignia: dlonie (domyślnie), kostki (wałek przy kostce), podeszwy (platforma pod stopą, tylko prowadnica „prosta”), miednica, barki (poduszki na barkach, góra barku), uda (poduszka na udach tuż nad kolanami); trzyma wskazuje stronę (domyślnie R).' },
     mocowanie: { type: 'string', enum: [...BAND_MOUNT], description: 'Tylko guma: zaczep (stały punkt x, y, z → dłonie), zaczep_kostki (stały punkt x, y, z → kostki), stopy (guma pod stopami), kostki (pętla między kostkami), dlonie (guma między dłońmi), sztanga (od końców gryfu do punktu pod/nad).' },
-    kat: num(BENCH_KAT.min, BENCH_KAT.max, 'Kąt w stopniach od poziomu. Lawka: kąt oparcia (0 = płaska, dodatni = skos głową wyżej, ujemny = ławka ujemna). Dzwignia w trybie prosta: kąt prowadnicy (0 = do przodu +x, 90 = w górę). Modlitewnik: kąt podpórki od poziomu (30–80).'),
+    kat: num(Math.min(BENCH_KAT.min, PROWADNICA_KAT.min), Math.max(BENCH_KAT.max, PROWADNICA_KAT.max), `Kąt w stopniach od poziomu. Lawka: kąt oparcia ${BENCH_KAT.min}…${BENCH_KAT.max} (0 = płaska, dodatni = skos głową wyżej, ujemny = ławka ujemna). Dzwignia w trybie prosta: kąt prowadnicy ${PROWADNICA_KAT.min}…${PROWADNICA_KAT.max} (0 = do przodu +x, 90 = w górę, −65 = w dół do przodu wzdłuż oparcia hack squat). Modlitewnik: kąt podpórki od poziomu (30–80).`),
     siedzisko: num(SEAT_LEN.min, SEAT_LEN.max, 'Tylko lawka: długość siedziska od zawiasu w stronę +x w cm (domyślnie 55; maszyny i ławki do siedzenia ok. 40–45; 2 = samo oparcie maszyny bez siedziska).'),
     walki: { type: 'boolean', description: 'Tylko lawka: true = wałki na nogi (ławka ujemna).' },
     dwa: { type: 'boolean', description: 'Tylko wyciag: true = dwa wyciągi (kolumny i bloczki w z = ±|z|, po jednej lince na dłoń); domyślnie false = jeden wyciąg.' },
