@@ -74,7 +74,7 @@ Gdzie widać: v2 — aplikacja i strona (oba), v1 — tylko aplikacja. Klatki = 
 
 | Grafika | Ćwiczenia | Poza | Reguła | Klatki | Wartość | Opis | Ocena | Gdzie |
 |---|---|---|---|---:|---:|---|---|---|
-| v2-23757c16 | Bent Press | poprawna | lokiec-kierunek/R | 6 | 50,2° | łokieć R zgięty o 50° w złą stronę (odchylenie od przodu ramienia 155°) | realne (do przeglądu wzrokowego) | oba |
+| v2-b8bfd203 | Bent Press | poprawna | lokiec-kierunek/R | 3 | 36,2° | łokieć R zgięty o 36° w złą stronę (odchylenie od przodu ramienia 149°) | realne (do przeglądu wzrokowego) | oba |
 | v2-a6fd393e | Butterfly Stretch | poprawna | kolano-kierunek/L | 1 | 131,4° | kolano L zgięte o 131° w złą stronę (odchylenie od tyłu uda 143°) | realne (do przeglądu wzrokowego) | oba |
 | v2-a6fd393e | Butterfly Stretch | poprawna | kolano-kierunek/R | 1 | 131,4° | kolano R zgięte o 131° w złą stronę (odchylenie od tyłu uda 143°) | realne (do przeglądu wzrokowego) | oba |
 | v2-ca949218 | Child's Pose | poprawna | kolano-kierunek/L | 1 | 151,8° | kolano L zgięte o 152° w złą stronę (odchylenie od tyłu uda 109°) | realne (do przeglądu wzrokowego) | oba |
@@ -131,6 +131,7 @@ Nie są znaleziskami strażnika; przegląd wzrokowy arkuszy rozstrzyga, czy to r
 | v2-d2fadfcb | Smith Machine Pistol Squat | 115° | 8° |
 | v2-0b386bfb | Weighted Jump Squat | 115° | 10° |
 | v2-30483bf5 | Yoke Walk | 114° | 11° |
+| v2-81fd80fd | Cable Rope Rear-Delt Rows | 114° | 4° |
 | v2-d1e11dd1 | Slider Hamstring Curl | 114° | 4° |
 | v2-262c4979 | Glute Bridge | 114° | 4° |
 | v2-f10e14cb | Single Leg Glute Bridge | 114° | 4° |
@@ -150,9 +151,9 @@ Nie są znaleziskami strażnika; przegląd wzrokowy arkuszy rozstrzyga, czy to r
 | v2-a7859761 | Block Snatch | 107° | 11° |
 | v2-0f2b4967 | Barbell Snatch | 107° | 20° |
 | v2-6fb2804f | Hang Snatch | 107° | 9° |
-| v2-aa72c5eb | Bosu Ball Cable Crunch With Side Bends | 107° | 47° |
 | v2-87247bfc | Muscle Snatch | 107° | 9° |
 | v2-2d9a9798 | Block Power Snatch | 106° | 11° |
+| v2-40f6f366 | Bosu Ball Cable Crunch With Side Bends | 106° | 34° |
 | v2-1f8c0252 | Power Snatch | 106° | 20° |
 | v2-10dcd835 | Alternate Heel Touchers | 106° | 23° |
 | v2-9bb8bc43 | Single Arm Cable Fly | 104° | 7° |
@@ -223,7 +224,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-994709f7 | v2 cable_press (dane pozy) | side, top | 9 | 21 | 0 | Seated Cable Chest Press |
 | v2-d7697fc4 | v2 cable_press (dane pozy) | side, top | 9 | 21 | 0 | Single Arm Cable Chest Press |
 | v2-892325a2 | v2 cable_press (dane pozy) | side, top | 9 | 21 | 0 | Wyciskanie na linkach (stojąc) |
-| v2-93741b3c | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Cable Rope Rear-Delt Rows |
+| v2-81fd80fd | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Cable Rope Rear-Delt Rows |
 | v2-ba370140 | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Face Pull |
 | v2-715ee1f1 | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Kneeling High Pulley Row |
 | v2-cca6d1be | v2 cable_row (dane pozy) | side, front | 9 | 21 | 0 | Leverage High Row |
@@ -233,14 +234,14 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-dde6d2b2 | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Standing Cable Row |
 | v2-18db71f9 | v2 cable_row (dane pozy) | side, front | 5 | 21 | 0 | Wiosłowanie na linkach (siedząc) |
 | v2-277d5a12 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Band Calf Raise |
-| v2-550c6b3c | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Barbell Seated Calf Raise |
+| v2-f340acb6 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Barbell Seated Calf Raise |
 | v2-ecea792a | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Calf Raise (linki) |
 | v2-c857fea0 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Calf Raise (sztanga) |
 | v2-2c9d923d | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Donkey Calf Raise |
-| v2-81ad89e5 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Dumbbell Seated One-Leg Calf Raise |
+| v2-f9465dbe | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Dumbbell Seated One-Leg Calf Raise |
 | v2-55c636ca | v2 calf_raise (dane pozy) | side | 5 | 21 | 0 | Łydki na stopniu |
-| v2-968ebc4b | v2 calf_raise (dane pozy) | side | 5 | 21 | 0 | Seated Calf Raise |
-| v2-a3aa59f6 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Seated Calf Raise (hantle) |
+| v2-db45ca13 | v2 calf_raise (dane pozy) | side | 5 | 21 | 0 | Seated Calf Raise |
+| v2-9cdf6502 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Seated Calf Raise (hantle) |
 | v2-23acd980 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Single Leg Calf Raise |
 | v2-14eabdc2 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Smith Machine Calf Raise |
 | v2-4903a2fa | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Standing Calf Raise |
@@ -297,8 +298,8 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-ba23b4a9 | v2 core_hang (dane pozy) | side | 8 | 21 | 0 | Hanging Knee Raise |
 | v2-42f2cf39 | v2 core_hang (dane pozy) | side | 8 | 21 | 0 | Hanging Leg Raise |
 | v2-0514bee7 | v2 core_hang (dane pozy) | side | 12 | 21 | 0 | Toes to Bar |
-| v2-23757c16 | v2 core_standing (dane pozy) | front, side | 12 | 21 | 0 | Bent Press |
-| v2-aa72c5eb | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Bosu Ball Cable Crunch With Side Bends |
+| v2-b8bfd203 | v2 core_standing (dane pozy) | front, side | 12 | 21 | 0 | Bent Press |
+| v2-40f6f366 | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Bosu Ball Cable Crunch With Side Bends |
 | v2-a02d73e2 | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Cable Judo Flip |
 | v2-89e1c252 | v2 core_standing (dane pozy) | front, side | 9 | 21 | 0 | Cable Russian Twists |
 | v2-645926ea | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Cable Woodchop |
@@ -467,8 +468,8 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-d1e11dd1 | v2 leg_isolation (dane pozy) | side | 9 | 21 | 0 | Slider Hamstring Curl |
 | v2-1fe1eb53 | v2 leg_isolation (dane pozy) | side | 5 | 21 | 0 | Standing Cable Leg Curl |
 | v2-eb51a76a | v2 leg_isolation (dane pozy) | side | 5 | 21 | 0 | Standing Leg Curl |
-| v2-dccd20d7 | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 2 | Belt Squat Machine |
-| v2-779e7cdc | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 0 | Hack Squat |
+| v2-a6db8890 | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 2 | Belt Squat Machine |
+| v2-738d30b8 | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 0 | Hack Squat |
 | v2-a13ebdd8 | v2 leg_machine (dane pozy) | side | 5 | 21 | 0 | Leg Press |
 | v2-454877ba | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 1 | Lying Machine Squat |
 | v2-2587cc3d | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 1 | Pendulum Squat |
