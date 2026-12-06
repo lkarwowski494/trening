@@ -15,7 +15,7 @@ describe('back_extension r1 W1: liczba pod rysunkiem jest ciągła (10.11.2026)'
   test.each(poseKeys('back_extension'))('%s: gdy linia kąta jest pokazana, skok między kadrami co 0,05 ≤ 8°', (k) => {
     const s = figureSpec(k)!; if (!angleLineShown(s)) return; expect([k, maxSkok(k) <= SKOK_MAX]).toEqual([k, true]);
   });
-  test('Lower Back Curl: linia kąta ukryta (rzeczywisty zakres ok. 7°, pomiar 3D mylący)', () => { expect(angleLineShown(figureSpec('Lower Back Curl')!)).toBe(false); });
+  test('Lower Back Curl: linia kąta ukryta (pomiar 3D biodra mylący; zakres po RH1d 06.12.2026 ok. 16°)', () => { expect(angleLineShown(figureSpec('Lower Back Curl')!)).toBe(false); });
   test('Back Extension i Reverse Hyperextension: linia kąta pokazana (ruch w biodrze ≥ 70°)', () => { for (const k of ['Back Extension', 'Reverse Hyperextension']) expect([k, angleLineShown(figureSpec(k)!)]).toEqual([k, true]); });
   test('negatyw: miara skoku wykrywa 18,9° (dawny skok znaku) i przepuszcza 0,4°', () => { expect(18.9 <= SKOK_MAX).toBe(false); expect(0.4 <= SKOK_MAX).toBe(true); });
   test('negatyw na danych: Lower Back Curl z pominiętym ukryciem miałby skok > 8° (pomiar surowy)', () => { expect(maxSkok('Lower Back Curl') > SKOK_MAX).toBe(true); });

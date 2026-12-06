@@ -3,24 +3,24 @@
   "razem": {
     "cwiczen": 708,
     "figura": {
-      "v2": 215,
+      "v2": 209,
       "v1": 3,
-      "bezFigury": 490,
-      "daneV2NieWlaczone": 262,
-      "wyjatekBezAnimacji": 183
+      "bezFigury": 496,
+      "daneV2NieWlaczone": 268,
+      "wyjatekBezAnimacji": 186
     },
-    "animowanyBlad": 124,
+    "animowanyBlad": 120,
     "wskazowki": {
       "wlasne": 310,
       "wlasneZBledami": 198,
-      "ogolne": 126,
-      "bezTekstu": 272
+      "ogolne": 123,
+      "bezTekstu": 275
     },
-    "czesteBledyTekst": 316,
+    "czesteBledyTekst": 313,
     "roleMiesni": 513,
-    "pelnaKarta": 193,
-    "pelnaKartaBlad": 118,
-    "recenzjaFigur": 215
+    "pelnaKarta": 187,
+    "pelnaKartaBlad": 114,
+    "recenzjaFigur": 209
   },
   "kartZTekstami": 633,
   "rodziny": {
@@ -248,15 +248,15 @@
     "back_extension": {
       "status": "ready",
       "cwiczen": 4,
-      "figuraV2": 3,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 3,
       "v1": 0,
       "wlasne": 1,
-      "ogolne": 2,
-      "bezTekstu": 1,
-      "pelnaKarta": 3,
-      "pelnaKartaBlad": 1,
-      "recenzja": 3
+      "ogolne": 0,
+      "bezTekstu": 3,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "curl": {
       "status": "ready",
@@ -534,15 +534,15 @@
     "thruster": {
       "status": "ready",
       "cwiczen": 3,
-      "figuraV2": 3,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 3,
       "v1": 0,
       "wlasne": 2,
-      "ogolne": 1,
-      "bezTekstu": 0,
-      "pelnaKarta": 3,
-      "pelnaKartaBlad": 3,
-      "recenzja": 3
+      "ogolne": 0,
+      "bezTekstu": 1,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "chest_press_machine": {
       "status": "ready",
@@ -797,18 +797,18 @@
     }
   },
   "dobre": {
-    "figura.v2": 215,
-    "figura.wAplikacji": 218,
+    "figura.v2": 209,
+    "figura.wAplikacji": 212,
     "figura.zDanymiV2": 477,
-    "animowanyBlad": 124,
+    "animowanyBlad": 120,
     "wskazowki.wlasne": 310,
     "wskazowki.wlasneZBledami": 198,
-    "wskazowki.zTekstem": 436,
-    "czesteBledyTekst": 316,
+    "wskazowki.zTekstem": 433,
+    "czesteBledyTekst": 313,
     "roleMiesni": 513,
-    "pelnaKarta": 193,
-    "pelnaKartaBlad": 118,
-    "recenzjaFigur": 215,
+    "pelnaKarta": 187,
+    "pelnaKartaBlad": 114,
+    "recenzjaFigur": 209,
     "nazwaLokalna.razem": 0,
     "jezyk.pl.kompletne": 633,
     "jezyk.en.kompletne": 633,

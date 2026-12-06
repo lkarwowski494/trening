@@ -103,10 +103,11 @@ describe('5. U-L1: widoki na poziomie ćwiczenia (suwnice tylko z boku), zgodnie
   test('wyjątki widoków ćwiczeń są jawne: tylko suwnice, z powodem, i tylko podzbiór widoków rodziny', () => {
     /* rozszerzenie widoków (28.10.2026, recenzja treści plyo/sanie Z3): Wall Ball dostaje widok z przodu, bo błąd „kolana do środka” widać tylko z przodu; reszta rodziny sled_throw zostaje z boku */
     /* The Straddle (KO-182 „1B”, 03.12.2026): rozkrok widać tylko z przodu (recenzja wzrokowa RW4) */
-    const ROZSZERZENIA = ['Wall Ball', 'The Straddle'];
+    /* Side-Lying Quad Stretch (RH1d, KO-188, 06.12.2026): widok z góry — zgięcie kolana leżąc na boku idzie wzdłuż osi kamery z boku */
+    const ROZSZERZENIA = ['Wall Ball', 'The Straddle', 'Side-Lying Quad Stretch']; const DODANY: Record<string, 'front' | 'top'> = { 'Side-Lying Quad Stretch': 'top' };
     expect(Object.keys(EXERCISE_VIEWS).sort()).toEqual([...SUWNICE, ...ROZSZERZENIA].sort());
     for (const [cw, v] of Object.entries(EXERCISE_VIEWS)) { expect(v.reason.length).toBeGreaterThan(20); if (!ROZSZERZENIA.includes(cw)) for (const x of v.views) expect(FAMILY[v.family].views).toContain(x); expect(cw.length).toBeGreaterThan(0); }
-    for (const cw of ROZSZERZENIA) expect(EXERCISE_VIEWS[cw].views).toEqual([...FAMILY[EXERCISE_VIEWS[cw].family].views, 'front']);
+    for (const cw of ROZSZERZENIA) expect(EXERCISE_VIEWS[cw].views).toEqual([...FAMILY[EXERCISE_VIEWS[cw].family].views, DODANY[cw] ?? 'front']);
   });
 });
 
