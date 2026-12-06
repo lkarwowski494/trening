@@ -54,6 +54,7 @@
  * Zmiana celowa 06.12.2026 (KO-188, sesja RH1; docs/research/figury-ko182-niepewne-rh1.md): odcisk 1 pozy z danych — leg_machine/Lying Machine Squat (prowadnica wzdłuż oparcia z poduszką na barkach zamiast dźwigni z osią przed figurą); tylko ten wpis.
  * Zmiana celowa 06.12.2026 (KO-188, sesja RH1b; docs/research/figury-ko182-niepewne-rh1b.md): odciski 6 póz z danych — leg_machine/Hack Squat (prowadnica −65° wzdłuż oparcia, poduszka na barkach), leg_machine/Belt Squat Machine (pas z łańcuchem zamiast dźwigni przed udami) oraz calf_raise/Seated Calf Raise, Seated Calf Raise (hantle), Barbell Seated Calf Raise, Dumbbell Seated One-Leg Calf Raise (podstawa palców na krawędzi, rozciągnięcie w dole); kod (PROWADNICA_KAT, punkt „pas”) bajtowo neutralny dla reszty — wzorzec przeliczony przed i po zmianie kodu identyczny; przeniesione wyłącznie te 6 wpisów.
  * Zmiana celowa 06.12.2026 (KO-190, sesja RH1b): odcisk leg_machine/Pendulum Squat (oś wahadła wysoko z tyłu, ramię na barkach, bez nieruchomego oparcia); tylko ten wpis.
+ * Zmiana celowa 06.12.2026 (KO-188, sesja RH1e; generator calf_raise odtwarza pozy RH1b): odcisk calf_raise/Seated Calf Raise — prowadnica poduszki na udach z reguły generatora (pionowa przez środek toru, x 32,6, y 62,7, skok 16,7 cm; RH1b wpisał ją ręcznie: x 33,6, y 61,7, skok 12,5); ZLOTE_ZAPISZ=1, przeniesiony tylko ten wpis.
  * Odtworzenie wzorca (tylko świadomie, gdy rysunek ma się zmienić): ZLOTE_ZAPISZ=1 npx jest tests/figures-v2-zgodnosc-wsteczna.test.ts
  */
 import * as fs from 'fs';

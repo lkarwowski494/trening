@@ -14,4 +14,6 @@ Dokończenie RH1 (KO-188; polecenie `docs/koordynacja/polecenia/RH1-dalej.md` na
 Wzorzec zgodności wstecznej: przeniesione dokładnie te 6 odcisków (4d27a21f) i Pendulum Squat (c42f3c8a); pozostałe różnice wzorca (73 testy) były czerwone już na bazie 709db147 i są bez zmian (ten sam zbiór).
 `tests/figures-v2-dzwignia-barki-uda.test.ts` (baza punktów dźwigni z 11.11.2026): Lying Machine Squat (RH1), Hack Squat, Belt Squat i Pendulum Squat dopisane jako zmienione celowo; Leverage Shrug i Calf-Machine Shoulder Shrug czerwone już na bazie (rodzina shrug, poza zakresem RH1b).
 
+Sesja RH1e (06.12.2026, domknięcie): generator `scripts/figures/agent-pozy/calf_raise.mjs` odtwarza siedzące wspięcia RH1b (RH1b zmienił tylko plik póz); jedyna różnica w pliku — prowadnica poduszki Seated Calf Raise z reguły generatora (pionowa przez środek toru, odchylenie poduszki ±1 cm; było wpisane ręcznie) — commit 60431f4e i następny (wzorzec). Testy na nowy stan: ACG-020 (podstawa palców na krawędzi), ślad dźwigni Hack Squat (barki), p2-r2 (Pendulum bez nieruchomej ławki — silnik nie ma oparcia ruchomego z ramieniem), p2-r3/p2-r4 (prowadnica zamiast dźwigni obrotowej z przodu).
+
 Rodziny do recenzji niezależnej RD (L-047): leg_machine (Hack Squat, Belt Squat Machine, Pendulum Squat), calf_raise (4 siedzące wspięcia).
