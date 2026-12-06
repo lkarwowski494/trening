@@ -113,3 +113,5 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RC session_01BM51oeWZEbXirqecDfZJAM | 08 programista (scalenie KO-182/183) | — (KO-185) | — | — | 06.12 17:34 → | — | w toku |
 | RH1 session_01BM51oeEVb42cJXGuPx4yN5 | 08 programista (niepewne <70%: nogi/maszyny/olimp., KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
 | RH2 session_01BM51oeRab8EtmNPVjbPMyf | 08 programista (niepewne <70%: górna/przedramiona/core, KO-188) | — (KO-185) | — | — | 06.12 18:21 → | — | w toku |
+| RH1b session_01BM51of1wZuX47iWLPj4Zwi | 08 programista (Hack/Belt Squat, siedzące wspięcia, KO-189) | — (KO-185) | — | — | 06.12 19:09 → | — | w toku |
+| RH1c session_01BM51oedtkYDSkpnjGvzfA7 | 08 programista (RH pkt 7–10 + regresje olympic) | — (KO-185) | — | — | 06.12 19:09 → | — | w toku |
