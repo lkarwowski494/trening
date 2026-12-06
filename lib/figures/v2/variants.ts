@@ -135,7 +135,7 @@ export const VARIANTS: Record<string, Variant> = {
   'Single Leg RDL (linki)': HG('singleLeg', 'cable', { ...RDL_KOLANA, grip: 13 }),
   'Cable Pull Through': HG('pullThrough', 'cable', { grip: 6, pull: true, sx: [-2, HINGE.rdlSxEnd] }),
   'Single Arm RDL (hantel/linka)': HG('rdl', 'db', { oneArm: true, grip: 24 }),
-  'Sumo Deadlift (kettlebell)': HG('floor', 'kb', { ...SUMO, kneeOut: 45, yStart: 26, grip: 6 }), /* KO-182 (03.12.2026): kolana w linii palców (karta sumo.kneesOut) — w dole 35° przy stopie 40°; domyślne 2 × toeOut dawało 59–74° poza stopy */
+  'Sumo Deadlift (kettlebell)': HG('floor', 'kb', { ...SUMO, kneeOut: 45, kneeOutTop: { deg: 70, k: [30, 95] }, yStart: 26, grip: 6 }), /* KO-182 (03.12.2026): kolana w linii palców (karta sumo.kneesOut) — w dole 35° przy stopie 40°; domyślne 2 × toeOut dawało 59–74° poza stopy */
   'Axle Deadlift': HG('floor', 'barbell', DL_KOLANA),
   'Deadlift with Bands': HG('floor', 'barbell', { ...DL_KOLANA, band: true }),
   'Deadlift with Chains': HG('floor', 'barbell', { ...DL_KOLANA, chain: true }),
