@@ -76,6 +76,26 @@ describe('KO-188 (06.12.2026) RH1b: Belt Squat Machine — pas na biodrach z ła
   });
 });
 
+/* 5. Siedzące wspięcia (RW2 50%: „stopa tylko palcami na krawędzi”; RH1: podwyższenia dotyka czubek buta, w dole pięta nie schodzi poniżej palców). Karta: calf.seatedEdge
+ * (przednia część stóp na podwyższeniu, pięty poza krawędzią), calf.move (opuść pięty do rozciągnięcia). Sesja RH1b 06.12.2026: stopa (sztywna w modelu) obraca się wokół
+ * podstawy palców na krawędzi, dopóki palce są wyżej niż pięta; w wspięciu stoi na palcach (bez stawu palców w modelu — uproszczenie). Podstawa palców = 73% długości stopy od pięty. */
+const POZY_LYDEK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'lib/figures/v2/poses/calf_raise.json'), 'utf8')).cwiczenia;
+const SIEDZACE = ['Seated Calf Raise', 'Seated Calf Raise (hantle)', 'Barbell Seated Calf Raise', 'Dumbbell Seated One-Leg Calf Raise'];
+describe('KO-188 (06.12.2026) RH1b: siedzące wspięcia — podstawa palców na podwyższeniu, w dole pięta poniżej (calf.seatedEdge, calf.move)', () => {
+  test.each(SIEDZACE)('%s', (key) => {
+    const spec = kontrolowanaSpec(key) as FigureSpec; expect(spec).toBeTruthy(); const box = POZY_LYDEK[key].sprzet.find((g: { rodzaj: string }) => g.rodzaj === 'skrzynia');
+    const zle: string[] = []; const s = 'R';
+    const L0 = frameAt(spec, 0).sk.legs[s]; const kula = (L: typeof L0) => [0, 1, 2].map(i => L.heel[i] + (L.toe[i] - L.heel[i]) * 0.73);
+    const k0 = kula(L0);
+    if (!(k0[0] >= box.x0 && Math.abs(k0[1] - box.top) <= 1)) zle.push(`u=0: podstawa palców (${k0[0].toFixed(1)}, ${k0[1].toFixed(1)}) nie leży na podwyższeniu (x0 ${box.x0}, wierzch ${box.top})`);
+    if (!(L0.heel[0] < box.x0 && k0[1] - L0.heel[1] >= 5)) zle.push(`u=0: pięta ${(k0[1] - L0.heel[1]).toFixed(1)} cm poniżej podstawy palców (min. 5 — rozciągnięcie) albo nad podwyższeniem`);
+    for (const u of probkiU(loopSpan(spec))) { const L = frameAt(spec, u).sk.legs[s]; const k = kula(L);
+      if (L.toe[1] >= L.heel[1] && !(k[0] >= box.x0 && Math.abs(k[1] - box.top) <= 1)) zle.push(`u=${u}: palce wyżej niż pięta, a podstawa palców nie na podwyższeniu (${k[0].toFixed(1)}, ${k[1].toFixed(1)})`);
+      if (L.toe[1] < L.heel[1] && !(L.toe[0] >= box.x0 && Math.abs(L.toe[1] - box.top) <= 1)) zle.push(`u=${u}: we wspięciu palce nie na podwyższeniu`); }
+    expect(zle).toEqual([]);
+  });
+});
+
 /* 10. Luka pokrycia RW2: ostatnia klatka u=1 widoku z przodu przy szerokich kadrach sztangi wychodziła poza stronę arkusza (rząd flex bez zawijania),
  * a nagłówek bez kodowania psuł „·” w podpisie. Arkusz: scripts/figures/kontrola-anatomii.mjs (arkuszV2, arkusze). */
 describe('KO-188 (06.12.2026) RH1: arkusz kontroli anatomii pokazuje wszystkie 8 klatek', () => {
