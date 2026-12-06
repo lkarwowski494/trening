@@ -5,34 +5,34 @@
    "znaleziska": [
     "lokiec-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "do sprawdzenia — przegląd wzrokowy RW3 (03.12.2026) niepewny (55% < progu 70% do naprawy); backlog docs/21, rozstrzygnie recenzja niezależna"
   },
   "Butterfly Stretch": {
    "znaleziska": [
     "kolano-kierunek/L",
     "kolano-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — rzut nogi zrotowanej na zewnątrz, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Child's Pose": {
    "znaleziska": [
     "kolano-kierunek/L",
     "kolano-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — pełne zgięcie kolan, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Double Kettlebell Windmill": {
    "znaleziska": [
     "lokiec-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — 13° na granicy, niewidoczne na arkuszu (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Frog Sit-Ups": {
    "znaleziska": [
     "kolano-kierunek/L",
     "kolano-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — pozycja żaby (kolana na zewnątrz), automat liczy rzut uda zrotowanego (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Front Squat": {
    "znaleziska": [
@@ -43,31 +43,31 @@
     "lokiec-zakres/L",
     "lokiec-zakres/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — front rack: łokieć mocno zgięty z gryfem na barkach jest poprawny (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Kettlebell Windmill": {
    "znaleziska": [
     "lokiec-kierunek/R"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — 13° na granicy, niewidoczne na arkuszu (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Seated Floor Hamstring Stretch": {
    "znaleziska": [
     "kolano-kierunek/L"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — rzut nogi zrotowanej, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Single Arm Overhead Press (hantel)": {
    "znaleziska": [
     "lokiec-kierunek/L"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
   },
   "Single Arm RDL (hantel/linka)": {
    "znaleziska": [
     "roundBack:lokiec-kierunek/L"
    ],
-   "powod": "do naprawy — KO-182"
+   "powod": "fałszywy alarm — poza błędu roundBack (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
   }
  }
 }
