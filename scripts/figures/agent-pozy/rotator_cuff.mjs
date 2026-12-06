@@ -5,6 +5,7 @@ import { lezyPrzodem } from './gora.mjs';
 import { poza as pozaD, PODLOGA } from './dol.mjs';
 import { bokKlatka, bokSonda, bokDolnaReka, bokNogiUlozone } from './mob.mjs';
 import { v2, BODY, R, r1, lerp, Y_STOJ, SPRZET, poza, nogiStoj, buduj, rekaProsta, wolna, wyc, U9, U12 } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'rotator_cuff';
 const POL = (s) => (s === 'R' ? 1 : -1);
@@ -69,6 +70,6 @@ export function generuj() {
   G['Band Pull Apart'] = () => { const fr = (u) => { const sp = rekaProsta(90, lerp(8, 76, u), { flex: 14, ku: [0, -1, 0] }); return poza({ u, tulow: { m: [0, Y_STOJ], p: 0 }, nogi: nogiStoj(0, 14), rece: { R: sp, L: sp } }); };
     return buduj({ rodzina: RODZINA, cw: 'Band Pull Apart', sprzet: [SPRZET.podloga(-80, 130), { rodzaj: 'guma', mocowanie: 'dlonie' }], fr, us: U12 }); };
   G['Reverse Flyes With External Rotation'] = () => reverseFlyER('Reverse Flyes With External Rotation', { sprzet: [SPRZET.hantle()] });
-  return G;
+  return zPoprawkamiKO182(G);
 }
 export const WYJATKI_OPISU = { 'rot.mis.elbowAway': 'wskazówka „łokieć odchodzi od tułowia” ma wpis w cue-sets.json bez tekstu w lib/cues/text/*.json; błąd nie jest rysowany do czasu tekstu (badacz pisze, tłumacz przekłada)' };

@@ -2,6 +2,7 @@
 // Układ: leżenie na plecach — głowa w stronę −x, nogi w +x, miednica [0, 9,6, 0], pochylenie −90; siad — tułów od pionu do przodu (+x); strona R = +z.
 // Reguły sensu: data/zrodla/figury-sens.json → rodziny.mobility_floor (źródła przy regułach); pozycje bez przeczytanego źródła rysujemy tylko z cechą rozpoznawczą z opisu katalogu (PRZYBLIZENIA).
 import { v2, BODY, R, r1, K, PODLOGA, poza, HIP, nrm, add, fk, nogaProsta, statyczna, Y_PODLOGA, kolanoIK, sieganie, kostkaY, sonda, BOK, bokKlatka } from './mob.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'mobility_floor';
 const SP = [PODLOGA(-170, 170)];
@@ -144,6 +145,6 @@ export function generuj() {
     'Side-Lying Quad Stretch': () => sideQuad('Side-Lying Quad Stretch'),
     'Cat-Cow': () => catCow('Cat-Cow'),
   };
-  return G;
+  return zPoprawkamiKO182(G);
 }
 export const WYJATKI_OPISU = {};

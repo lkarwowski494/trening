@@ -5,6 +5,7 @@
 import { add, mul, norm, sub, rad, distSegSeg, type V2, type V3 } from './math';
 import { BODY, GIRTH, SIDES, type Skeleton } from './skeleton';
 import { LAYER, type Prop, type Role, type Shape, type View } from './scene';
+import { towerShapes } from './drawTower';
 
 /** Środki talerzy od osi gryfu (cm): dla gryfu krótszego niż barLen (gryf łamany 120) talerze leżą na jego końcach (od końca 12 i 7 cm do środka), nie za nim (recenzja curl W2, 03.11.2026); dla pełnej długości bez zmian (plateZ). */
 export const PLATE_FROM_END_SHORT: [number, number] = [12, 7];
@@ -315,10 +316,9 @@ export function propShapes(props: Prop[], view: View, hideLever = false): Shape[
         break;
       }
       case 'dipbars': {
-        const zb = zKey(LAYER.backEquip, -20); const R = E.dipR;
-        if (side) S.push({ k: 'line', a: [pr.x0, pr.h], b: [pr.x1, pr.h], w: R * 2, role: 'steel', z: zb, id: 'dipBar' });
-        else if (view === 'front') for (const sg of [-1, 1]) S.push({ k: 'circle', c: [sg * pr.z, pr.h], r: R, fill: 'steel', z: zb, id: 'dipBar' });
-        else for (const sg of [-1, 1]) S.push({ k: 'line', a: [sg * pr.z, -pr.x0], b: [sg * pr.z, -pr.x1], w: R * 2, role: 'steel', z: zb, id: 'dipBar' });
+        const L = (a: V2, b: V2): void => { S.push({ k: 'line', a, b, w: E.dipR * 2, role: 'steel', z: zKey(LAYER.backEquip, -20), id: 'dipBar' }); };
+        /* z przodu słupek od podłogi do poręczy (KO-182 „1B”, 03.12.2026: sam przekrój zasłaniała dłoń) */
+        if (side) L([pr.x0, pr.h], [pr.x1, pr.h]); else for (const sg of [-1, 1]) if (view === 'front') L([sg * pr.z, 0], [sg * pr.z, pr.h]); else L([sg * pr.z, -pr.x0], [sg * pr.z, -pr.x1]);
         break;
       }
       case 'slider': {
@@ -370,13 +370,7 @@ export function propShapes(props: Prop[], view: View, hideLever = false): Shape[
         else if (pr.attach === 'strap') for (const e of ends) S.push({ k: 'circle', c: e, r: E.strapR, stroke: 'steel', w: 1.6, z: zz, id: 'cableStrap' });
         break;
       }
-      case 'tower': {
-        const W = E.towerW; const zk = zKey(LAYER.backEquip, -20);
-        if (side) S.push({ k: 'poly', pts: rect(pr.x - W / 2, 0, pr.x + W / 2, pr.h), fill: 'frame', a: 0.28, stroke: 'frame', w: 0.6, close: true, z: zk, id: 'tower' });
-        else if (view === 'front') S.push({ k: 'poly', pts: rect(-pr.z - W / 2, 0, -pr.z + W / 2, pr.h), fill: 'frame', a: 0.28, stroke: 'frame', w: 0.6, close: true, z: zk, id: 'tower' });
-        else S.push({ k: 'poly', pts: rect(-pr.z - W / 2, -pr.x - W / 2, -pr.z + W / 2, -pr.x + W / 2), fill: 'frame', a: 0.28, stroke: 'frame', w: 0.6, close: true, z: zk, id: 'tower' });
-        break;
-      }
+      case 'tower': S.push(...towerShapes(pr, view, E.towerW)); break;
       case 'band': {
         /* guma sztangi (bar): dwie gumy (hang: zwisa z kotwicy nad gryfem — odmiany „reverse”, znacznik kotwicy) przy końcach gryfu w widoku z przodu i z góry (jak łańcuchy); z boku jedna linia. Guma chwytana w dłoniach (bez bar) — jedna. */
         if (pr.under) { if (!side) S.push({ k: 'line', a: proj(pr.from, view), b: proj(pr.to, view), w: 0.9, role: 'load', dash: [2.5, 2], z: zKey(LAYER.backEquip, -40), id: 'bandUnder' }); break; } /* odcinek pod ławką: z boku jest punktem, z góry i z przodu zakrywa go siedzisko */

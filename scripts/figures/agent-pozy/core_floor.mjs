@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { wczytajTeksty } from '../v2-jakosc.mjs';
 import { powodWstrzymania } from './bledy-wstrzymane.mjs';
 import { v2, BODY, R, r1, up, dir, klatka, bladZTrajektorii, zbuduj, barki } from './model.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 /** Stopa leżącego przodem (Superman, Lower Back Curl, Seal Row, Back Extension): grzbietem do podłogi, palce w dół i do tyłu (silnik od b07c7ed7 ma podbicie 91…270°: stopa skierowana do tyłu). Poprzednie przybliżenie (stopa obrócona na zewnątrz, podeszwa w dół pod goleniami) pokazywało stopę zgiętą wzdłuż goleni (recenzja ruchu r2, F2, 28.10.2026).
  * Podbicie = kierunek goleni (kolano → kostka, stopnie od +x) + 90° − zgięcie podeszwowe: stopa prostopadła do goleni (palce ku podłodze) zgięta podeszwowo o PODESZWOWE_LEZY stopni; rotacja 0 (palce w płaszczyźnie boku). */
 export const PODESZWOWE_LEZY = 50;
@@ -181,7 +182,7 @@ export const PRZYBLIZENIA = {
 };
 
 export function generuj() {
-  return {
+  return zPoprawkamiKO182({
     ...Object.fromEntries(Object.keys(ZATWIERDZONE).map((cw) => [cw, zatwierdzona(cw)])),
     'Scissor Kick': () => scissorKick('Scissor Kick'),
     'Bird Dog': () => birdDog('Bird Dog'),
@@ -196,5 +197,5 @@ export function generuj() {
     'Leg Pull-In': () => legPullIn('Leg Pull-In'),
     'Superman': () => superman('Superman'),
     'V-Up': () => vUp('V-Up'),
-  };
+  });
 }

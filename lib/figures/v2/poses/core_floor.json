@@ -1171,19 +1171,29 @@
      "nogi": {
       "R": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       },
       "L": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         -12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       }
      },
      "rece": {
@@ -1216,19 +1226,29 @@
      "nogi": {
       "R": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       },
       "L": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         -12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       }
      },
      "rece": {
@@ -1261,19 +1281,29 @@
      "nogi": {
       "R": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       },
       "L": {
        "kostka": [
-        10,
-        80,
+        6,
+        86,
         -12
        ],
-       "podbicie": -10
+       "podbicie": -10,
+       "biegunKolana": [
+        -1,
+        0.3,
+        0
+       ]
       }
      },
      "rece": {

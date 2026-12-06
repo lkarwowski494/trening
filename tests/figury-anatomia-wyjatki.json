@@ -1,13 +1,6 @@
 {
  "_opis": "Znane nieprawidłowości grafik ćwiczeń z kontroli anatomii (KO-182, decyzja właściciela 03.12.2026, wariant A dla wszystkich ćwiczeń). Strażnik tests/figury-anatomia.test.ts: lista znalezisk każdego ćwiczenia musi być DOKŁADNIE równa wpisowi — nowe znalezisko albo znikający wpis (np. po poprawce figury) wymaga przeglądu i zmiany tego pliku. Identyfikator: [poza błędu:]reguła[/strona] (reguły: lib/figures/kontrolaAnatomii.ts REGULY). Raport: docs/research/figury-kontrola-anatomii-2026-12.md.",
  "wyjatki": {
-  "Band Pull Apart": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Bent Press": {
    "znaleziska": [
     "lokiec-kierunek/R"
@@ -21,13 +14,6 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Cable Reverse Fly": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Child's Pose": {
    "znaleziska": [
     "kolano-kierunek/L",
@@ -36,12 +22,6 @@
    "powod": "do naprawy — KO-182"
   },
   "Double Kettlebell Windmill": {
-   "znaleziska": [
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Dumbbell Lying One-Arm Rear Lateral Raise": {
    "znaleziska": [
     "lokiec-kierunek/R"
    ],
@@ -71,27 +51,6 @@
    ],
    "powod": "do naprawy — KO-182"
   },
-  "Kneeling High Pulley Row": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Reverse Pec Deck": {
-   "znaleziska": [
-    "lokiec-kierunek/L",
-    "lokiec-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Seal Row (sztanga)": {
-   "znaleziska": [
-    "kolano-kierunek/L",
-    "kolano-kierunek/R"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
   "Seated Floor Hamstring Stretch": {
    "znaleziska": [
     "kolano-kierunek/L"
@@ -107,13 +66,6 @@
   "Single Arm RDL (hantel/linka)": {
    "znaleziska": [
     "roundBack:lokiec-kierunek/L"
-   ],
-   "powod": "do naprawy — KO-182"
-  },
-  "Toe Touchers": {
-   "znaleziska": [
-    "kolano-kierunek/L",
-    "kolano-kierunek/R"
    ],
    "powod": "do naprawy — KO-182"
   }

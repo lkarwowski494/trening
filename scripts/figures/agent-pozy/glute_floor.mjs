@@ -4,6 +4,7 @@
 // Błędy z cue: hext.mis.arch (przeprost lędźwi, grupa plecy) i hab.mis.high (miednica ucieka: przechył albo skręt, grupa miednica) — każdy łamie tylko swoją grupę reguł.
 import { v2, BODY, R, r1, lerp, ease, HIP, SH, K, poza, PODLOGA, hipY, dNogi, bledyZOpisem, bladZTrajektorii, delta, dodajDotyczy, tp, S } from './dol.mjs';
 import { bokKlatka, bokSonda, bokDolnaReka, bokNogiUlozone } from './mob.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'glute_floor';
 const nrm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
@@ -121,7 +122,7 @@ function flutter(cw) {
 
 export const WYJATKI = {};
 export function generuj() {
-  return {
+  return zPoprawkamiKO182({
     'Donkey Kick': () => donkey('Donkey Kick'),
     'Fire Hydrant': () => hydrant('Fire Hydrant'),
     'Clamshell': () => clamshell('Clamshell'),
@@ -129,5 +130,5 @@ export function generuj() {
     'Hip Extension with Bands': () => kickback('Hip Extension with Bands', { wariant: 'guma' }),
     'Machine Glute Kickback': () => kickback('Machine Glute Kickback', { wariant: 'maszyna' }),
     'Prone Flutter Kicks': () => flutter('Prone Flutter Kicks'),
-  };
+  });
 }

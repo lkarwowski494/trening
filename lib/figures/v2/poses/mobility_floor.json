@@ -1220,9 +1220,9 @@
       50.8,
       0
      ],
-     "pochylenieTulowia": 72,
-     "zgiecieKregoslupa": 26,
-     "pochylenieGlowy": 100,
+     "pochylenieTulowia": 71,
+     "zgiecieKregoslupa": 45,
+     "pochylenieGlowy": 115,
      "nogi": {
       "R": {
        "kostka": [
@@ -1288,7 +1288,7 @@
       0
      ],
      "pochylenieTulowia": 72.5,
-     "zgiecieKregoslupa": 4,
+     "zgiecieKregoslupa": 5,
      "pochylenieGlowy": 86.5,
      "nogi": {
       "R": {
@@ -1354,9 +1354,9 @@
       50.8,
       0
      ],
-     "pochylenieTulowia": 72.3,
-     "zgiecieKregoslupa": -16,
-     "pochylenieGlowy": 72.3,
+     "pochylenieTulowia": 71.3,
+     "zgiecieKregoslupa": -35,
+     "pochylenieGlowy": 60,
      "nogi": {
       "R": {
        "kostka": [
