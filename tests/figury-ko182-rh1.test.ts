@@ -57,6 +57,25 @@ describe('KO-188 (06.12.2026) RH1: maszyny przysiadu z oparciem — prowadnica r
   test('Pendulum Squat: dźwignia obrotowa (wahadło) bez zmian', () => { expect(POZY_MASZYN['Pendulum Squat'].sprzet.find((g: Sprzet) => g.rodzaj === 'dzwignia').tryb).toBe('obrot'); });
 });
 
+/* 4. Belt Squat Machine (RW2: brak pasa; RH1: dźwignia 33 cm z osią w powietrzu przed udami przecinała udo). Sesja RH1b 06.12.2026: pas na biodrach
+ * (punkt „pas”) z łańcuchem wzdłuż prowadnicy w dół i w tył do obciążenia maszyny; żaden element sprzętu nie przecina uda w widoku z boku. */
+describe('KO-188 (06.12.2026) RH1b: Belt Squat Machine — pas na biodrach z łańcuchem w dół, bez pręta przez udo', () => {
+  const key = 'Belt Squat Machine'; const sp: Sprzet[] = POZY_MASZYN[key].sprzet;
+  test('sprzęt: prowadnica z punktem „pas” (łańcuch), bez dźwigni obrotowej', () => {
+    expect(sp.filter(g => g.rodzaj === 'dzwignia').map(g => [g.tryb, g.punkt])).toEqual([['prosta', 'pas']]);
+  });
+  test('łańcuch od pasa biegnie w dół (koniec niżej niż miednica) i nie przecina ud z boku (x–y)', () => {
+    const spec = kontrolowanaSpec(key) as FigureSpec; const zle: string[] = [];
+    const przec = (a: number[], b: number[], c: number[], d: number[]): boolean => { const o = (p: number[], q: number[], r: number[]) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; };
+    for (const u of probkiU(loopSpan(spec))) { const f = frameAt(spec, u); const sl = f.props.find(p => p.k === 'slide') as Extract<typeof f.props[number], { k: 'slide' }> | undefined;
+      if (!sl) { zle.push(`u=${u}: brak prowadnicy`); continue; }
+      if (!(sl.from[1] < sl.to[1] - 20)) zle.push(`u=${u}: łańcuch nie idzie w dół`);
+      for (const s of SIDES) { const L = f.sk.legs[s]; const kol = L.hip.map((v, i) => v + (L.knee[i] - v) * 0.3); /* odcinek uda bez części przy biodrze (pas na miednicy) */
+        if (przec(sl.from, sl.to, kol, L.knee)) zle.push(`u=${u} ${s}: łańcuch przecina udo`); } }
+    expect(zle).toEqual([]);
+  });
+});
+
 /* 10. Luka pokrycia RW2: ostatnia klatka u=1 widoku z przodu przy szerokich kadrach sztangi wychodziła poza stronę arkusza (rząd flex bez zawijania),
  * a nagłówek bez kodowania psuł „·” w podpisie. Arkusz: scripts/figures/kontrola-anatomii.mjs (arkuszV2, arkusze). */
 describe('KO-188 (06.12.2026) RH1: arkusz kontroli anatomii pokazuje wszystkie 8 klatek', () => {

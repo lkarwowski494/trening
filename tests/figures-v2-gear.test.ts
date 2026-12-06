@@ -261,6 +261,13 @@ describe('propsFrom: rekwizyty ze sprzętu i chwytów (sprzęt trzymany podąża
       const fs2 = keyframeFrame(SLIDE({ punkt, trzyma: 'R', kat: 0 }), 0); const sl = fs2.props.find(p => p.k === 'slide') as Extract<Prop, { k: 'slide' }>; const a = fs2.sk.legs.R.ankle;
       expect(sl.to[0]).toBeCloseTo(a[0] + BODY.ankleH, 6); expect(sl.to[1]).toBeCloseTo(a[1], 6); expect(sl.to[2]).toBeCloseTo(a[2], 6); return;
     }
+    if (punkt === 'pas') { /* pas na biodrach z łańcuchem (KO-188 RH1b, 06.12.2026): tylko prowadnica „prosta”; cel = środek miednicy; rysunek: łańcuch i znacznik pasa, bez szyny i poduszki */
+      expect(texts(LEGEXT({ punkt, trzyma: 'R', dlugosc: 47.5 }))).toContain('„pas”');
+      const fp = keyframeFrame(SLIDE({ punkt, trzyma: 'R' }), 0); const sl = fp.props.find(p => p.k === 'slide') as Extract<Prop, { k: 'slide' }>;
+      for (let i = 0; i < 3; i++) expect(sl.to[i]).toBeCloseTo(fp.sk.pelvis[i], 6); expect(sl.pas).toBe(true);
+      for (const v of ['side', 'front', 'top'] as View[]) { const ids = propShapes(fp.props, v).map(x => x.id); expect(ids).toContain('slideChain'); expect(ids).not.toContain('slideRail'); }
+      return;
+    }
     const f = keyframeFrame(LEGEXT({ punkt, trzyma: 'R', dlugosc: 47.5 }), 0); const pv = f.props.find(p => p.k === 'pivot') as Extract<Prop, { k: 'pivot' }>;
     /* barki/uda (P1-CALF-1): góra barku = staw + oś tułowia · GIRTH.uarm[0]; udo = punkt LEVER_PAD.udaT odcinka biodro–kolano + promień kolidera uda */
     const lerpR = (a: V3, b: V3, t: number): V3 => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t) as V3; const udo = lerpR(f.sk.legs.R.hip, f.sk.legs.R.knee, LEVER_PAD.udaT);
