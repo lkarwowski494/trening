@@ -174,6 +174,15 @@ Mapowanie oznaczeń z kodu na nazwy (nazwy tylko tu — wytyczne Apple 2.3.7): *
 - vi: „grip” w olympic.setup / olympic.sbSetup — w słowniku vi chwyt nadal „nieustalony” (recenzja różnicy P2).
 - Skrót recenzji v2 (audyt 1A, NISKIE) — ZAMKNIĘTE 09.11.2026: parser bloków `scripts/skrot-v2-norm.mjs` usunięty; skrót liczy się z wyniku rysunku rodziny (`scripts/skrot-v2-wynik.mjs`, docs/18 wpis 09.11.2026 „skrót per rodzina”), bez analizy tekstu `poseData.ts`.
 
+### Backlog 1.1.x — figury i karty: po kontroli anatomii KO-182/183 (06.12.2026, sesja RC; lista zbiorcza `docs/koordynacja/ko-182/zbiorczy.md` na gałęzi `koordynacja`; nie blokują)
+- KO-186 (właściciel 03.12.2026, „A”): dopisać do karty siedzących wspięć z hantlem (Dumbbell Seated One-Leg Calf Raise, Seated Calf Raise (hantle)) ustawienie — hantel na udzie tuż nad kolanem, przytrzymany ręką; jednonóż — przodostopie na podwyższeniu. Źródła (szczebel 4, ustalone): `docs/koordynacja/ko-182/hantel-wspiecia.md` (gałąź `koordynacja`); ułożenie hantla pionowo/płasko — otwarte. Przy wdrożeniu: tłumaczenia wszystkich języków, rejestr twierdzeń, recenzja tekstu przed stroną.
+- RE (olympic): opadnięcie łokcia w obrocie pod sztangę (u ≈ 0,45) — do sprawdzenia na arkuszu ze śladem.
+- RE (olympic): Split Snatch — głowa blisko gryfu (odstęp 0,4 cm) w jednej klatce.
+- RF (pulldown): Lat Pulldown / Underhand Pulldown — łokcie w bok zamiast w dół (pewność przeglądu 55%, poniżej progu 70% do naprawy).
+- RB: Lying Cable Curl — zgłoszony obrót w barku niepotwierdzony na danych (łokieć nieruchomy ≤ 3 cm, pilnuje `tests/figury-anatomia-rb.test.ts`); RD rozstrzyga na arkuszu.
+- RB: Slider Hamstring Curl — zostaje wg B2 (09.11.2026, most z prostą linią); recenzja niezależna RD sprawdza, czy miednica nie leży na podłodze przy wyproście.
+- RW3: Bent Press — łokieć R oznaczony przez automat, przegląd wzrokowy niepewny (55%); wpis w `tests/figury-anatomia-wyjatki.json` do rozstrzygnięcia.
+
 ### Backlog 1.1.x — mobility_stand: z recenzji niezależnej r1/r2 (10.11.2026; `docs/research/recenzje/partia2-mobility_stand-r2-audytor-2026-11-10.md`; nie blokują)
 - MOB-S1 (Ś1 ŚREDNIE) Overhead Triceps Stretch — dłoń za szyją (y 144, bark 139,5) zamiast na środku pleców, druga ręka nie dociska łokcia (karta); wymaga zgięcia barku ok. 192° > limit modelu 171° albo przenikania głowy (wykonalność niesprawdzona — zmiana limitu w pliku wspólnym silnika).
 - MOB-S2 (N1 NISKIE) Standing Gastrocnemius Calf Stretch — na stopniu stoją tylko palce tylnej stopy (4,1 cm), śródstopie ok. 3 cm za krawędzią; miara: śródstopie na stopniu.
