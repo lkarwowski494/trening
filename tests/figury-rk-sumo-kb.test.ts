@@ -10,6 +10,8 @@ import { frameAt, loopSpan, jointAngles, type FigureSpec } from '@/lib/figures/v
 import { kontrolowanaSpec, probkiU } from '@/lib/figures/kontrolaAnatomii';
 import { SIDES } from '@/lib/figures/v2/skeleton';
 import type { Frame } from '@/lib/figures/v2/scene';
+import { kneeOutAt } from '@/lib/figures/v2/rigs/common';
+import { BODY } from '@/lib/figures/v2/skeleton';
 import { PROG_STYKU, stykTora, podsumujStyk } from './helpers/styk-figur';
 
 const KEY = 'Sumo Deadlift (kettlebell)';
@@ -32,5 +34,21 @@ describe('RK (KO-196, 06.12.2026): Sumo Deadlift (kettlebell) — kolana nad sto
   test('miara potrafi paść: kolano przesunięte 6 cm do środka albo na zewnątrz w poprzek stopy łamie próg', () => {
     const f = frameAt(spec, 0); const l = f.sk.legs.R; const fx = l.toe[0] - l.heel[0], fz = l.toe[2] - l.heel[2]; const n = Math.hypot(fx, fz); const nrm = [-fz / n, fx / n]; /* prostopadła do osi stopy w poziomie, na zewnątrz dla R */
     for (const d of [-6, 6]) { const g = JSON.parse(JSON.stringify(f)) as Frame; g.sk.legs.R.knee = [l.knee[0] + nrm[0] * d, l.knee[1], l.knee[2] + nrm[1] * d]; expect(Math.abs(odOsi(g, 'R'))).toBeGreaterThan(4); }
+  });
+});
+
+describe('RK (KO-196, 06.12.2026): kneeOutAt — kierunek kolana zależny od zgięcia (rigs/common.ts)', () => {
+  const top = { deg: 70, k: [30, 95] as [number, number] };
+  /** Kostka pod biodrem prawej nogi w odległości dającej zgięcie `zg` (prawo cosinusów). */
+  const kostki = (zg: number) => { const d = Math.sqrt(BODY.thigh ** 2 + BODY.shank ** 2 - 2 * BODY.thigh * BODY.shank * Math.cos(((180 - zg) * Math.PI) / 180)); return { R: [0, 100 - d, BODY.hipHalf], L: [0, 100 - d, -BODY.hipHalf] } as Record<'R' | 'L', [number, number, number]>; };
+  test('bez kneeOutTop zwraca stały kneeOut (inne ćwiczenia bez zmian), bez kneeOut — undefined', () => {
+    expect(kneeOutAt({ kneeOut: 45 }, [0, 100, 0], 'R', kostki(60))).toBe(45); expect(kneeOutAt({}, [0, 100, 0], 'L', kostki(60))).toBeUndefined();
+  });
+  test('zgięcie ≥ 95° → kneeOut, ≤ 30° → deg, pośrodku liniowo (62,5° → 57,5°); obie strony tak samo', () => {
+    for (const s of ['R', 'L'] as const) {
+      expect(kneeOutAt({ kneeOut: 45, kneeOutTop: top }, [0, 100, 0], s, kostki(110))).toBeCloseTo(45, 6);
+      expect(kneeOutAt({ kneeOut: 45, kneeOutTop: top }, [0, 100, 0], s, kostki(10))).toBeCloseTo(70, 6);
+      expect(kneeOutAt({ kneeOut: 45, kneeOutTop: top }, [0, 100, 0], s, kostki(62.5))!).toBeCloseTo(57.5, 4);
+    }
   });
 });
