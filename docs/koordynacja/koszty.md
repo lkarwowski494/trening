@@ -125,3 +125,4 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RD1 session_01BM51odsak6WKJteMkL8kzG | 07 audytor (recenzja: squat, hinge, lunge, leg_machine, back_extension, kneeling_hinge) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
 | RD2 session_01BM51ofWwKycf1xeoyPNipK | 07 audytor (recenzja: calf_raise, hip_bridge, glute_floor, olympic, thruster, strongman, kb_ballistic) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
 | RD3 session_01BM51ofaUf7SUhXmm3K7Rfr | 07 audytor (recenzja: plyo, mobility_floor, mobility_stand, core_floor) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD4 session_01BM51odhKbkWC1YkMe4JojK | 07 audytor (recenzja: curl, triceps) | — (KO-185) | — | — | 06.12 22:38 → | — | w toku |
