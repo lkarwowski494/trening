@@ -69,6 +69,10 @@ describe('KO-188 RH2 (06.12.2026): High Cable Curl — widok czytelny', () => {
     expect(viewsOf('High Cable Curl', 'curl')).toEqual(['front']);
     expect(spec('High Cable Curl').views).toEqual(['front']);
   });
+  test('KO-191 (06.12.2026, [usuwa] w docs/18): High Cable Curl NIE ma widoku z boku — ani w wyjątku widoków, ani w specyfikacji figury', () => {
+    expect(viewsOf('High Cable Curl', 'curl')).not.toContain('side');
+    expect(spec('High Cable Curl').views).not.toContain('side');
+  });
   test('pozostałe ćwiczenia rodziny curl bez zmian (widoki rodziny)', () => {
     expect(viewsOf('Biceps Curl (hantle)', 'curl')).toEqual(['side', 'front']);
   });
