@@ -200,7 +200,7 @@ function snatchBalance(cw) {
   /* RK (KO-196, 06.12.2026, Ś1 RD2 podniesione do WYSOKIEGO): karta olympic.sbMove — krótkie ugięcie, wybicie nóg (gryf zeskakuje z pleców kilka cm w górę), szybkie wejście pod gryf
    * do przysiadu: ciało schodzi pod sztangę, a ręce prostują się w tej samej fazie, w której schodzi miednica (gryf prawie w miejscu). Wcześniej gryf szedł 37 cm w górę przy stałym kolanie
    * 142° i łokciu 104° (u 0,40–0,65), a dopiero potem przysiad — rysunek wyciskania zza karku i przysiadu nad głową (błąd karty olympic.mis.slowDrop). */
-  const A1 = stopa(SB_POD, 0.6, 1);
+  const A1 = stopa(SB_POD, -0.1, 1); /* palce przy podłodze (najniższy punkt stopy 0…0,22 cm, próg R6b 0,3 cm): Snatch Balance bez lotu */
   const W = [tyl({ al: alPion(SB_KW, [0, 7], x0), k: SB_KW }), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
     tyl({ al: alPion(SB_KW, A1, x0), k: SB_KW, pod: SB_POD, A: A1, pitch: 3, rel: SB_WYBICIE, bar: SB_BAR[0], plecy: false, pole: SB_POLE_PLECY }), /* wybicie: nogi proste na palcach, gryf zeskakuje z pleców */
     wp({ al: alPion(SB_ZEJSCIE[0].k, [0, 7], SB_ZEJSCIE[0].mx), k: SB_ZEJSCIE[0].k, pitch: SB_ZEJSCIE[0].pitch, w: 0.99, bar: SB_BAR[1], rel: SB_ZEJSCIE[0].rel, z, pole: SB_ZEJSCIE[0].pole, zs: 18, kz }), /* zejście pod gryf: miednica w dół, łokcie się prostują */
