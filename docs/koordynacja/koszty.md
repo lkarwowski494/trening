@@ -128,3 +128,4 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RD4 session_01BM51odhKbkWC1YkMe4JojK | 07 audytor (recenzja: curl, triceps) | — (KO-185) | — | — | 06.12 22:38 → | — | w toku |
 | RD5 session_01BM51ofz6TnF3MVxKgCHmHG | 07 audytor (recenzja: delt_raise, rotator_cuff, shrug, dip) | — (KO-185) | — | — | 06.12 22:40 → | — | w toku |
 | RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 22:41 → | — | w toku |
+| RK session_01BM51od7RuNSAmWbgY8Rp6H | 08 programista (Snatch Balance, Sumo DL KB — KO-196) | — (KO-185) | — | — | 06.12 22:42 → | — | w toku |
