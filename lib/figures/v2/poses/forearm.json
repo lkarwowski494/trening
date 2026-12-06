@@ -71,28 +71,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
       },
       "L": {
        "chwyt": [
-        63.3,
-        56.7,
-        -16
+        66.3,
+        52.3,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
@@ -142,28 +142,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59.1,
-        16
+        67.9,
+        54.7,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
       },
       "L": {
        "chwyt": [
-        64.9,
-        59.1,
-        -16
+        67.9,
+        54.7,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
@@ -213,28 +213,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        62,
-        16
+        68.4,
+        57.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        62,
-        -16
+        68.4,
+        57.6,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
@@ -284,28 +284,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.6,
-        64.9,
-        16
+        67.6,
+        60.5,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
       },
       "L": {
        "chwyt": [
-        64.6,
-        64.9,
-        -16
+        67.6,
+        60.5,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
@@ -355,28 +355,28 @@
      "rece": {
       "R": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        16
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
       },
       "L": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        -16
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
@@ -506,28 +506,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 45
       },
       "L": {
        "chwyt": [
-        63.3,
-        56.7,
-        -16
+        66.3,
+        52.3,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 45
@@ -577,28 +577,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59,
-        16
+        67.9,
+        54.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 21.8
       },
       "L": {
        "chwyt": [
-        64.9,
-        59,
-        -16
+        67.9,
+        54.6,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 21.8
@@ -648,28 +648,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        61.8,
-        16
+        68.4,
+        57.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -1.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.8,
-        -16
+        68.4,
+        57.4,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -1.5
@@ -719,28 +719,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.7,
-        64.5,
-        16
+        67.7,
+        60.1,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -24.7
       },
       "L": {
        "chwyt": [
-        64.7,
-        64.5,
-        -16
+        67.7,
+        60.1,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -24.7
@@ -790,28 +790,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.1,
-        66.8,
-        16
+        66.1,
+        62.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -48
       },
       "L": {
        "chwyt": [
-        63.1,
-        66.8,
-        -16
+        66.1,
+        62.4,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -48
@@ -938,28 +938,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
       },
       "L": {
        "chwyt": [
-        63.3,
-        56.7,
-        -16
+        66.3,
+        52.3,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
@@ -1009,28 +1009,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59.1,
-        16
+        67.9,
+        54.7,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
       },
       "L": {
        "chwyt": [
-        64.9,
-        59.1,
-        -16
+        67.9,
+        54.7,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
@@ -1080,28 +1080,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        62,
-        16
+        68.4,
+        57.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        62,
-        -16
+        68.4,
+        57.6,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
@@ -1151,28 +1151,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.6,
-        64.9,
-        16
+        67.6,
+        60.5,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
       },
       "L": {
        "chwyt": [
-        64.6,
-        64.9,
-        -16
+        67.6,
+        60.5,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
@@ -1222,28 +1222,28 @@
      "rece": {
       "R": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        16
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
       },
       "L": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        -16
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
@@ -1370,28 +1370,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 45
       },
       "L": {
        "chwyt": [
-        63.3,
-        56.7,
-        -16
+        66.3,
+        52.3,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 45
@@ -1441,28 +1441,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59,
-        16
+        67.9,
+        54.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 21.8
       },
       "L": {
        "chwyt": [
-        64.9,
-        59,
-        -16
+        67.9,
+        54.6,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 21.8
@@ -1512,28 +1512,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        61.8,
-        16
+        68.4,
+        57.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -1.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.8,
-        -16
+        68.4,
+        57.4,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -1.5
@@ -1583,28 +1583,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.7,
-        64.5,
-        16
+        67.7,
+        60.1,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -24.7
       },
       "L": {
        "chwyt": [
-        64.7,
-        64.5,
-        -16
+        67.7,
+        60.1,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -24.7
@@ -1654,28 +1654,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.1,
-        66.8,
-        16
+        66.1,
+        62.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -48
       },
       "L": {
        "chwyt": [
-        63.1,
-        66.8,
-        -16
+        66.1,
+        62.4,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -48
@@ -1803,28 +1803,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 0
@@ -1874,28 +1874,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59.1,
-        16
+        67.9,
+        54.7,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 0
@@ -1945,28 +1945,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        62,
-        16
+        68.4,
+        57.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 0
@@ -2016,28 +2016,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.6,
-        64.9,
-        16
+        67.6,
+        60.5,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 0
@@ -2087,28 +2087,28 @@
      "rece": {
       "R": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        16
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 0
@@ -2236,28 +2236,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 45
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 0
@@ -2307,28 +2307,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59,
-        16
+        67.9,
+        54.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 21.8
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 0
@@ -2378,28 +2378,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        61.8,
-        16
+        68.4,
+        57.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -1.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 0
@@ -2449,28 +2449,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.7,
-        64.5,
-        16
+        67.7,
+        60.1,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -24.7
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 0
@@ -2520,28 +2520,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.1,
-        66.8,
-        16
+        66.1,
+        62.4,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": -48
       },
       "L": {
        "chwyt": [
-        65.4,
-        61.6,
-        -16
+        68.4,
+        57.2,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": -78,
        "zgiecieNadgarstka": 0
@@ -2673,28 +2673,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        63.3,
-        56.7,
-        16
+        66.3,
+        52.3,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
       },
       "L": {
        "chwyt": [
-        63.3,
-        56.7,
-        -16
+        66.3,
+        52.3,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -45
@@ -2744,28 +2744,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.9,
-        59.1,
-        16
+        67.9,
+        54.7,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
       },
       "L": {
        "chwyt": [
-        64.9,
-        59.1,
-        -16
+        67.9,
+        54.7,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": -20.7
@@ -2815,28 +2815,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        65.4,
-        62,
-        16
+        68.4,
+        57.6,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
       },
       "L": {
        "chwyt": [
-        65.4,
-        62,
-        -16
+        68.4,
+        57.6,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 3.5
@@ -2886,28 +2886,28 @@
      "rece": {
       "R": {
        "chwyt": [
-        64.6,
-        64.9,
-        16
+        67.6,
+        60.5,
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
       },
       "L": {
        "chwyt": [
-        64.6,
-        64.9,
-        -16
+        67.6,
+        60.5,
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 27.8
@@ -2957,28 +2957,28 @@
      "rece": {
       "R": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        16
+        13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        0.2
+        -0.3,
+        -0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52
       },
       "L": {
        "chwyt": [
+        65.7,
         62.7,
-        67.1,
-        -16
+        -13
        ],
        "biegunLokcia": [
-        0,
         -1,
-        -0.2
+        -0.3,
+        0.1
        ],
        "obrotPrzedramienia": 78,
        "zgiecieNadgarstka": 52

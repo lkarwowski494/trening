@@ -77,6 +77,7 @@ export const EXERCISE_VIEWS: Record<string, { family: FamilyId; views: ('side' |
   'Leg Press': { family: 'leg_machine', views: ['side'], reason: 'suwnica: z przodu bez platformy stopy i siedzisko wiszą, uda w skrócie' },
   'Single Leg Press': { family: 'leg_machine', views: ['side'], reason: 'suwnica: z przodu bez platformy stopy i siedzisko wiszą, uda w skrócie' },
   'The Straddle': { family: 'mobility_floor', views: ['side', 'front'], reason: 'szeroki rozkrok widać tylko z przodu; z boku nogi nakładają się na siebie (kontrola anatomii KO-182, decyzja właściciela 03.12.2026 „1B”)' },
+  'High Cable Curl': { family: 'curl', views: ['front'], reason: 'ramiona w bok do dwóch bloczków górnych (ruch w płaszczyźnie czołowej): z boku ręce idą wzdłuż linii wzroku i zginania nie widać (pozycje niepewne KO-182, decyzja właściciela 06.12.2026, KO-188)' },
   'Wall Ball': { family: 'sled_throw', views: ['side', 'front'], reason: 'błąd „kolana do środka” (kneeLat) widać tylko z przodu; reszta rodziny (sanie, rzuty, uderzenia) zostaje z boku (recenzja treści plyo/sanie 28.10.2026, Z3)' },
 };
 /** Widoki figury ćwiczenia: wyjątek ćwiczenia (EXERCISE_VIEWS), a w jego braku widoki rodziny. */
