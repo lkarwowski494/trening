@@ -363,8 +363,7 @@ export const OS_STOPY_WYJATKI = {
   'Cossack Squat': 'rodzina lunge poza zakresem backlogu figur; pomiar R11: oś stopy 34° od płaszczyzny biodro–kolano–kostka (próg 30°); ustawienie stóp nie było oceniane — do przeglądu przy rodzinie',
   'Snatch Balance': 'rodzina olympic poza zakresem backlogu figur; pomiar R11: oś stopy 34° od płaszczyzny biodro–kolano–kostka (próg 30°); ustawienie stóp nie było oceniane — do przeglądu przy rodzinie',
   /* 31.10.2026 (scalenie wersja-1-0-1-r2): wyjątki Sumo Deadlift, Reverse Band Sumo, Sumo with Bands, Sumo with Chains usunięte — rig SUMO_SZTANGA z 1.0.1 (101-03, kolana nad palcami) spełnia R11 */
-  'Sumo Deadlift (kettlebell)': 'rodzina hinge (rig) poza zakresem backlogu figur; pomiar R11: oś stopy 40° od płaszczyzny biodro–kolano–kostka (próg 30°) (szeroki rozkrok, kolano prowadzi biegun 2 × rotacja stopy); ustawienie stóp nie było oceniane — do przeglądu przy rodzinie',
-  'Sumo Squat (hantel)': 'rodzina squat (rig) poza zakresem backlogu figur; pomiar R11: oś stopy 40° od płaszczyzny biodro–kolano–kostka (próg 30°) (szeroki rozkrok, kolano prowadzi biegun 2 × rotacja stopy); ustawienie stóp nie było oceniane — do przeglądu przy rodzinie',
+  /* 06.12.2026 (KO-187): wyjątki Sumo Deadlift (kettlebell) i Sumo Squat (hantel) usunięte — poprawka kolan KO-183 RA (kneeOut 45/50, variants.ts) spełnia R11 */
 };
 /** Kąt (stopnie) między osią stopy (pięta → palce) a płaszczyzną biodro–kolano–kostka danej nogi w danej klatce; null, gdy kolano zgięte mniej niż osStopyKolanoMinDeg (płaszczyzna nieokreślona). */
 export function katOsiStopyOdPlaszczyzny(sk, strona) {
