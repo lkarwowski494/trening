@@ -153,7 +153,7 @@ Nie są znaleziskami strażnika; przegląd wzrokowy arkuszy rozstrzyga, czy to r
 | v2-6fb2804f | Hang Snatch | 107° | 9° |
 | v2-87247bfc | Muscle Snatch | 107° | 9° |
 | v2-2d9a9798 | Block Power Snatch | 106° | 11° |
-| v2-40f6f366 | Bosu Ball Cable Crunch With Side Bends | 106° | 34° |
+| v2-8837441b | Bosu Ball Cable Crunch With Side Bends | 106° | 34° |
 | v2-1f8c0252 | Power Snatch | 106° | 20° |
 | v2-10dcd835 | Alternate Heel Touchers | 106° | 23° |
 | v2-9bb8bc43 | Single Arm Cable Fly | 104° | 7° |
@@ -299,7 +299,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-42f2cf39 | v2 core_hang (dane pozy) | side | 8 | 21 | 0 | Hanging Leg Raise |
 | v2-0514bee7 | v2 core_hang (dane pozy) | side | 12 | 21 | 0 | Toes to Bar |
 | v2-b8bfd203 | v2 core_standing (dane pozy) | front, side | 12 | 21 | 0 | Bent Press |
-| v2-40f6f366 | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Bosu Ball Cable Crunch With Side Bends |
+| v2-8837441b | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Bosu Ball Cable Crunch With Side Bends |
 | v2-a02d73e2 | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Cable Judo Flip |
 | v2-89e1c252 | v2 core_standing (dane pozy) | front, side | 9 | 21 | 0 | Cable Russian Twists |
 | v2-645926ea | v2 core_standing (dane pozy) | front, side | 5 | 21 | 0 | Cable Woodchop |
@@ -386,8 +386,8 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-d24dfb69 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Barbell Wrist Curl |
 | v2-023a0431 | v2 forearm (dane pozy) | side | 9 | 21 | 0 | Behind-the-Back Barbell Wrist Curl |
 | v2-b8b940ad | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Cable Wrist Curl |
-| v2-fe6706f3 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Pronation |
-| v2-a6081907 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Supination |
+| v2-e27b83bb | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Pronation |
+| v2-a59193ef | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Supination |
 | v2-3c48e90b | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Reverse Wrist Curl |
 | v2-54c92c27 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Wrist Curl |
 | v2-5f5eb316 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Reverse Plate Curls |
