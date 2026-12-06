@@ -41,7 +41,7 @@ describe('KO-188 (06.12.2026) RH1: maszyny przysiadu z oparciem — prowadnica r
   test.each(['Lying Machine Squat', 'Hack Squat'])('%s', (key) => {
     const sp: Sprzet[] = POZY_MASZYN[key].sprzet; const lawka = sp.find(g => g.rodzaj === 'lawka')!; const d = sp.find(g => g.rodzaj === 'dzwignia')!;
     expect([d.tryb, d.punkt]).toEqual(['prosta', 'barki']);
-    const r = ((((d.kat ?? 0) + (lawka.kat ?? 0)) % 180) + 180) % 180; expect(Math.min(r, 180 - r)).toBeLessThanOrEqual(3); /* ta sama prosta co oparcie (kąt prowadnicy w schemacie −45…90°) */
+    const r = ((((d.kat ?? 0) + (lawka.kat ?? 0)) % 180) + 180) % 180; expect(Math.min(r, 180 - r)).toBeLessThanOrEqual(3); /* ta sama prosta co oparcie (kąt prowadnicy: PROWADNICA_KAT) */
   });
   /* KO-189 (koordynator 06.12.2026): prowadnica dźwigni ma własny zakres kąta; ławka i pozostałe rodzaje z polem kat bez zmian (rysunki bajtowo — tests/figures-v2-zgodnosc-wsteczna.test.ts). */
   test('RH1b: zakres kąta prowadnicy (PROWADNICA_KAT) osobno od ławki (BENCH_KAT bez zmian)', () => {
@@ -51,8 +51,8 @@ describe('KO-188 (06.12.2026) RH1: maszyny przysiadu z oparciem — prowadnica r
     expect(gearFieldIssues(g({ tryb: 'prosta', punkt: 'barki', kat: -65, dlugosc: 29.5 }))).toEqual([]);
     expect(gearFieldIssues(g({ tryb: 'prosta', kat: -95, dlugosc: 29.5 })).join()).toMatch(/kąt prowadnicy/);
     expect(gearFieldIssues(g({ rodzaj: 'lawka', kat: -65 })).join()).toMatch(/kąt ławki/);
-    expect(gearFieldIssues(g({ rodzaj: 'rzymska', kat: -65 })).join()).toMatch(/poza przedziałem -45…90/);
-    expect(gearFieldIssues(g({ rodzaj: 'modlitewnik', kat: -50 })).join()).toMatch(/poza przedziałem -45…90/);
+    expect(gearFieldIssues(g({ rodzaj: 'rzymska', kat: -65 })).join()).toMatch(/poza przedziałem 0–70°/); /* własne zakresy rodzajów z polem kat — szerszy schemat ich nie poszerza */
+    expect(gearFieldIssues(g({ rodzaj: 'modlitewnik', kat: -50 })).join()).toMatch(/poza przedziałem 30–80°/);
   });
   test('Pendulum Squat: dźwignia obrotowa (wahadło) bez zmian', () => { expect(POZY_MASZYN['Pendulum Squat'].sprzet.find((g: Sprzet) => g.rodzaj === 'dzwignia').tryb).toBe('obrot'); });
 });
