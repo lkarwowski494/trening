@@ -69,11 +69,16 @@ function sklonPilka(cw) {
   return zloz(cw, [PODLOGA(-80, 120), ...st.sprzet, { rodzaj: 'hantel', trzyma: 'R' }], fr);
 }
 /** Cable crunch na półkuli balansowej ze skłonem bocznym: siad na półkuli (promień 30), dłonie przy głowie z linkami od niskich bloczków za plecami; zgięcie do przodu i skłon w prawo. */
-function bosuCrunch(cw) {
-  const m = [0, 41]; const ak = (sg) => ({ a: [36, 7, sg * 16], pod: 0, rot: 10, pole: [1, 0.4, sg * 0.1] });
-  const fr = (u) => { const a = a01(u); const p = lerp(-8, 24, a), lean = 24 * a; const c = klatkaPiersiowa(m, p, { lean });
-    const g = (sg) => ({ g: c.pt(21, -6, sg * 16), pole: [0, 0, sg] }); return K({ u, m, p, head: p * 0.5, lean, R: ak(1), L: ak(-1), hr: g(1), hl: g(-1) }); };
-  return zloz(cw, [PODLOGA(-110, 100), { rodzaj: 'bosu', x: 0, z: 0 }, { rodzaj: 'wyciag', dwa: true, x: -85, y: 25, z: 55, chwyt: 'uchwyt' }], fr);
+/** Bosu Ball Cable Crunch With Side Bends (KO-192 RH2c, 06.12.2026; docs/koordynacja/ko-182/pytania-rh2.md pkt 7): LEŻENIE tyłem na kopule — lędźwie na kopule, pośladki tuż nad podłogą,
+ * stopy na podłodze, dwa dolne wyciągi za głową; spięcie: tułów unosi się wzdłuż linek (kręgosłup z wygięcia nad kopułą do lekkiego zaokrąglenia), a skłon boczny (lean) jak dotąd — faza skłonów
+ * [OTWARTE]. Dawniej siad pionowo na kopule (miednica 41 cm) — bez źródła. Miednica tuż przy kopule (odległość od środka ≥ promień + promień miednicy), odcinek lędźwiowy styczny do kopuły.
+ * o: { mx, my, p0, p1, b0, b1, lean1, ax }. */
+function bosuCrunch(cw, o = {}) {
+  const { mx = 40, my = 13, p0 = -58, p1 = -30, b0 = -40, b1 = 10, lean1 = 24, ax = 58 } = o;
+  const m = [mx, my]; const ak = (sg) => ({ a: [mx + ax, 7, sg * 16], pod: 0, rot: 10, pole: [0.3, 1, sg * 0.1] });
+  const fr = (u) => { const a = a01(u); const p = lerp(p0, p1, a), bend = lerp(b0, b1, a), lean = lean1 * a; const c = klatkaPiersiowa(m, p, { lean, bend });
+    const g = (sg) => ({ g: c.pt(21, -6, sg * 16), pole: [0, 0, sg] }); return K({ u, m, p, bend, head: p * 0.6, lean, R: ak(1), L: ak(-1), hr: g(1), hl: g(-1) }); };
+  return zloz(cw, [PODLOGA(-110, 120), { rodzaj: 'bosu', x: 0, z: 0 }, { rodzaj: 'wyciag', dwa: true, x: -85, y: 25, z: 55, chwyt: 'uchwyt' }], fr);
 }
 
 /* ================= skręty ================= */
@@ -163,14 +168,24 @@ function wiatrak(cw, { lean1 = -34, pitch1 = 64, zo1 = 7, twist1 = 40, podwojny 
  * Ciało jest WYLICZONE z toru ciężaru: łokieć leży pionowo pod nadgarstkiem (E = chwyt − pion · długość przedramienia z dłonią), a miednica jest cofnięta w tył (hx) tak, żeby bark leżał o długość ramienia od łokcia —
  * biodro wypchnięte w tył i w bok (zo) pod ciężar, środek ciężkości z ciężarem nad stopami (reguła srodek_ciezkosci_podparcie). Skręt klatki i skłon boczny ku ciężarowi do granic kontraktu (±40°, ±35°).
  * Dolna ręka prosta ku wewnętrznej stronie nogi (jak w wiatraku). */
-export function bentPress(cw, { lean1 = -35, pitch1 = 64, twist1 = 40, zo1 = 18, k1 = 70, zs = 16, rack = [6, 18, 10], dolna = [22, 40, -10], dG = [6, 14, -6], zb = 3, sx = 12, k0 = 22 }) {
+export function bentPress(cw, opcje = {}) {
+  /* KO-192 RH2c (06.12.2026; docs/koordynacja/ko-182/pytania-rh2.md pkt 6): na dole ręka zablokowana, ramię pionowo nad barkiem. Dawniej koniec toru ciężaru (dG) był stały i łokieć
+     zostawał zgięty 23°. Teraz dwa przebiegi: (1) rozwiązanie z dG wstępnym daje miednicę w a = 1, (2) koniec toru ciężaru = bark w a = 1 + pion · (ramię + przedramię z dłonią),
+     więc łokieć leży pionowo nad barkiem, a ręka jest prosta; ciężar dalej prawie stoi (reguły ciezar_stoi_poziomo, przedramie_pod_ciezarem). */
+  if (opcje.dG) return bentPressTor(cw, opcje);
+  const wst = bentPressTor(cw, { ...opcje, dG: [6, 14, -6], tylkoKoniec: true }); const bd = BODY_();
+  const n = (opcje.nachyl ?? 0) * Math.PI / 180; const L = bd.uarm + bd.farm + bd.hand; const kier = [Math.sin(n), Math.cos(n), 0]; /* ręka pochylona o nachyl° ku przodowi (+x) — zakres zgięcia barku */
+  return bentPressTor(cw, { ...opcje, dG: [0, 1, 2].map((i) => r1(wst.S1[i] + kier[i] * L - wst.g0[i])) });
+}
+function bentPressTor(cw, { lean1 = -35, pitch1 = 64, twist1 = 40, zo1 = 18, k1 = 70, zs = 16, rack = [6, 18, 10], dolna = [22, 40, -10], dG = [6, 14, -6], zb = 3, sx = 12, k0 = 22, nachyl = 0, bx = 0, tylkoKoniec = false }) {
+  const pF = (a) => { const n = nachyl * a * Math.PI / 180; return [Math.sin(n), Math.cos(n), 0]; }; /* kierunek przedramienia (łokieć → chwyt): pion w a = 0, pochylony o nachyl° w a = 1 */
   const aL = [0, 7, -zs]; const nogi = { R: { a: [-sx, 7, zs], pod: 0, rot: 20, pole: [0.15, 0.2, 0.1] }, L: { a: aL, pod: 0, rot: 20, pole: [0.15, 0.2, -0.1] } }; /* stanie w rozkroku: noga po stronie ciężaru cofnięta o sx, żeby wielokąt podparcia sięgał pod cofniętą miednicę */ const bd = BODY_(); const l2 = bd.farm + bd.hand;
   const c0 = klatkaPiersiowa([0, hipY(aL, 0, -HIP(), k0)], 0, {}); const g0 = c0.pt(...rack); /* hantel przy barku */
-  const gAt = (a) => [g0[0] + dG[0] * a, g0[1] + dG[1] * a, g0[2] + dG[2] * a + zb * Math.sin(Math.PI * a)];
+  const gAt = (a) => [g0[0] + dG[0] * a + bx * Math.sin(Math.PI * a), g0[1] + dG[1] * a, g0[2] + dG[2] * a + zb * Math.sin(Math.PI * a)]; /* bx: łuk toru ciężaru ku przodowi w środku ruchu (środek ciężkości nad stopami) */
   /* miednica x (hx), dla której bark prawy leży o długość ramienia od łokcia, który stoi pionowo pod chwytem; pierwsze (najbliższe kostek) przecięcie od przodu */
   const yMied = (hx, zo, kk) => Math.min(hipY(aL, hx, zo - HIP(), kk), hipY(nogi.R.a, hx, zo + HIP(), kk)); /* miednica niżej z dwóch nóg (obie sięgają) */
   const korzenie = (a, p, lean, tw, G) => {
-    const rel = klatkaPiersiowa([0, 0], p, { lean, twist: tw }).sh(1); const zo = zo1 * a; const kk = lerp(k0, k1, a); const E = [G[0], G[1] - l2, G[2]];
+    const rel = klatkaPiersiowa([0, 0], p, { lean, twist: tw }).sh(1); const zo = zo1 * a; const kk = lerp(k0, k1, a); const F = pF(a); const E = [G[0] - F[0] * l2, G[1] - F[1] * l2, G[2]];
     const f = (hx) => Math.hypot(hx + rel[0] - E[0], yMied(hx, zo, kk) + rel[1] - E[1], zo + rel[2] - E[2]) - bd.uarm; const out = [];
     for (let x = 30; x > -70; x -= 0.25) { if (f(x) * f(x - 0.25) <= 0) { let lo = x - 0.25, hi = x; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; } out.push((lo + hi) / 2); } }
     return out;
@@ -178,10 +193,11 @@ export function bentPress(cw, { lean1 = -35, pitch1 = 64, twist1 = 40, zo1 = 18,
   /* tablica miednicy x po a (krok 1/128), gałąź rozwiązania ciągła: z a = 0 pierwsze przecięcie od przodu, dalej korzeń najbliższy poprzedniemu */
   const N = 128; const hxTab = []; for (let i = 0; i <= N; i++) { const a = i / N; const r = korzenie(a, pitch1 * a, lean1 * a, twist1 * a, gAt(a)); if (!r.length) throw new Error(`bentPress: brak miednicy dla a = ${a}`); hxTab.push(i === 0 ? r[0] : r.reduce((q, x) => (Math.abs(x - hxTab[i - 1]) < Math.abs(q - hxTab[i - 1]) ? x : q))); }
   const hxDla = (a) => { const t = a * N, i = Math.min(N - 1, Math.floor(t)); return lerp(hxTab[i], hxTab[i + 1], t - i); };
+  if (tylkoKoniec) { const m = [hxDla(1), yMied(hxDla(1), zo1, k1)]; const sR = klatkaPiersiowa(m, pitch1, { lean: lean1, twist: twist1 }).sh(1); return { S1: [sR[0], sR[1], sR[2] + zo1], g0 }; }
   const m1 = [hxDla(1), yMied(hxDla(1), zo1, k1)]; const sL1 = klatkaPiersiowa(m1, pitch1, { lean: lean1, twist: twist1 }).sh(-1); const cel = sub(dolna, [sL1[0], sL1[1], sL1[2] + zo1]); /* kierunek wolnej ręki w u = 1: ku wewnętrznej stronie nogi */
   const fr = (u) => { const a = a01(u); const lean = lean1 * a, p = pitch1 * a, tw = twist1 * a, zo = zo1 * a; const G = gAt(a); const hx = hxDla(a); const m = [hx, yMied(hx, zo, lerp(k0, k1, a))];
     const c = klatkaPiersiowa(m, p, { lean, twist: tw }); const sR = c.sh(1), sL = c.sh(-1); const S = [sR[0], sR[1], sR[2] + zo];
-    const E = [G[0], G[1] - l2, G[2]]; const n = nrm(sub(G, S)); const v = sub(E, S); const t = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]; const pole = nrm(sub(E, S.map((x, i) => x + n[i] * t))); /* łokieć pod chwytem: biegun = odsunięcie łokcia od osi bark–chwyt */
+    const F = pF(a); const E = [G[0] - F[0] * l2, G[1] - F[1] * l2, G[2]]; const n = nrm(sub(G, S)); const v = sub(E, S); const t = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]; const pole = nrm(sub(E, S.map((x, i) => x + n[i] * t))); /* łokieć pod chwytem: biegun = odsunięcie łokcia od osi bark–chwyt */
     const dir = nrm(lerp3(nrm([0, -1, -0.3]), nrm(cel), a).map((x, i) => (i === 2 ? x - 0.12 * Math.sin(Math.PI * a) : x))); const dl = dChwytu(6); const hl = [sL[0] + dir[0] * dl, sL[1] + dir[1] * dl, sL[2] + zo + dir[2] * dl];
     return K({ u, m, p, head: p * 0.4, lean, twist: tw, boczne: zo, R: nogi.R, L: nogi.L, hr: { g: G, pole }, hl: { g: hl, pole: [0, 0, -1] } }); };
   return zloz(cw, [PODLOGA(-110, 120), { rodzaj: 'hantel', trzyma: 'R' }], fr, US17); /* hantel, nie kettlebell: dzwon „tyl” w pozycji rack przenika tułów (6,5 cm) i ramię (2,4 cm) — generator nie ma pozycji rack z dzwonem w bok */
@@ -193,7 +209,7 @@ export function generuj() {
     'Side Bend (hantel)': () => sklonHantel('Side Bend (hantel)'),
     'One-Arm High-Pulley Cable Side Bends': () => sklonWyciag('One-Arm High-Pulley Cable Side Bends'),
     'Weighted Ball Side Bend': () => sklonPilka('Weighted Ball Side Bend'),
-    'Bosu Ball Cable Crunch With Side Bends': () => bosuCrunch('Bosu Ball Cable Crunch With Side Bends'),
+    'Bosu Ball Cable Crunch With Side Bends': () => bosuCrunch('Bosu Ball Cable Crunch With Side Bends', { mx: 43, my: 11, p0: -48, b0: -15, p1: -32, b1: 25 }),
     'Russian Twist': () => russianTwist('Russian Twist'),
     'Medicine Ball Full Twist': () => skretPilkaLekarska('Medicine Ball Full Twist'),
     'Cable Russian Twists': () => cableRussianTwist('Cable Russian Twists'),
@@ -204,6 +220,6 @@ export function generuj() {
     'Landmine Rotation': () => landmine('Landmine Rotation'),
     'Kettlebell Windmill': () => wiatrak('Kettlebell Windmill', {}),
     'Double Kettlebell Windmill': () => wiatrak('Double Kettlebell Windmill', { podwojny: true }),
-    'Bent Press': () => bentPress('Bent Press', {}),
+    'Bent Press': () => bentPress('Bent Press', { pitch1: 58, twist1: 40, k1: 72, sx: 12, nachyl: 12, bx: 6, rack: [10, 18, 10] }),
   };
 }

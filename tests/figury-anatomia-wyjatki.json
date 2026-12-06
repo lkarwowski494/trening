@@ -5,7 +5,7 @@
    "znaleziska": [
     "lokiec-kierunek/R"
    ],
-   "powod": "pytanie merytoryczne (KO-188, 06.12.2026, RH2): w u 0,75–1 ręka nad barkiem zgięta ok. 23°, rotacji ramienia nie da się odczytać z punktów, karta nie mówi o ręce w końcowej pozycji — czy ręka wyprostowana; do badacza (docs/research/figury-ko182-niepewne-rh2.md, backlog docs/21)"
+   "powod": "po poprawce KO-192 RH2c (06.12.2026; pytania-rh2.md pkt 6): ręka prostuje się, gdy tułów schodzi pod ciężar, na końcu łokieć zablokowany (zgięcie 0°, ramię 12° od pionu nad barkiem); automat oznacza fazę prostowania u ≈ 0,65–0,9 (zgięcie 57→10°): przedramię stoi pionowo pod ciężarem (reguła przedramie_pod_ciezarem, źródła), a kierunek zgięcia względem przodu ramienia przy skręcie klatki 40° i skłonie bocznym 35° zależy od rotacji ramienia, której punkty nie niosą — z boku łokieć wskazuje ku głowie jak przy wyciskaniu; do potwierdzenia przez RD na arkuszu (docs/research/figury-ko182-niepewne-rh2c.md)"
   },
   "Butterfly Stretch": {
    "znaleziska": [
