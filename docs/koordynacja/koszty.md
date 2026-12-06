@@ -122,8 +122,9 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RI session_01BM51ocRc1teqM6n7DbKfJ6 | 08 programista (scalenie tury RH) | — (KO-185) | 6,51 | ~25 | 06.12 20:42 → 1f025a92 przekazanie 22:16 | — | scalenie tury RH, klasy A–D; zarchiwizowana 22:19 |
 | RH1f session_01BM51ogWvMbrWjLM631HeBd | 08 programista (Pendulum KO-193, generator leg_machine) | — (KO-185) | 5,42 | ~26 | 06.12 21:01 → 7ce15485 przekazanie 21:17 | — | generator leg_machine; zarchiwizowana 21:19 |
 | RJ session_01BM51ocpEJyxQfHyHCjtLky | 08 programista (klasy C po RI: Bosu R2, Lying Pronation nogi) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
-| RD1 session_01BM51odsak6WKJteMkL8kzG | 07 audytor (recenzja: squat, hinge, lunge, leg_machine, back_extension, kneeling_hinge) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD1 session_01BM51odsak6WKJteMkL8kzG | 07 audytor (recenzja: squat, hinge, lunge, leg_machine, back_extension, kneeling_hinge) | — (KO-185) | 5,81 | ~26 | 06.12 22:18 → 4ce8acbc przekazanie 22:38 | — | 6 rodzin wyswietlana; zarchiwizowana 22:42 |
 | RD2 session_01BM51ofWwKycf1xeoyPNipK | 07 audytor (recenzja: calf_raise, hip_bridge, glute_floor, olympic, thruster, strongman, kb_ballistic) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
-| RD3 session_01BM51ofaUf7SUhXmm3K7Rfr | 07 audytor (recenzja: plyo, mobility_floor, mobility_stand, core_floor) | — (KO-185) | — | — | 06.12 22:18 → | — | w toku |
+| RD3 session_01BM51ofaUf7SUhXmm3K7Rfr | 07 audytor (recenzja: plyo, mobility_floor, mobility_stand, core_floor) | — (KO-185) | 5,23 | ~25 | 06.12 22:18 → 1715cadc przekazanie 22:40 | — | 4 rodziny wyswietlana; zarchiwizowana 22:42 |
 | RD4 session_01BM51odhKbkWC1YkMe4JojK | 07 audytor (recenzja: curl, triceps) | — (KO-185) | — | — | 06.12 22:38 → | — | w toku |
 | RD5 session_01BM51ofz6TnF3MVxKgCHmHG | 07 audytor (recenzja: delt_raise, rotator_cuff, shrug, dip) | — (KO-185) | — | — | 06.12 22:40 → | — | w toku |
+| RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 22:41 → | — | w toku |
