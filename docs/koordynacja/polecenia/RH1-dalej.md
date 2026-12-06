@@ -26,3 +26,13 @@ Baza: `figury/anatomia-rh1c` @ 91946be7. Gałąź: `figury/anatomia-rh1d`. Werdy
 3. Side-Lying Quad Stretch — WADA RZUTU (RH1c): podudzie zgina się wzdłuż osi kamery; dodaj widok z góry, jeśli konfiguracja widoków na to pozwala (wzór: The Straddle na liście rozszerzeń widoków, commit 51095a06 z RB); jeśli wymaga zmian silnika — opisz i zostaw.
 4. (Gdy koordynator przyśle wynik badacza) Clean and Press — miejsce startu; Thruster (hantle) — chwyt. Do tego czasu nie ruszaj.
 Uwaga RH1c: tests/figures-v2-zgodnosc-wsteczna.test.ts ma 73 czerwone odciski już na bazie — `ZLOTE_ZAPISZ=1` przepisze cudze; uaktualniaj tylko wpisy swoich zmienionych póz.
+
+## RH1e — domknięcie RH1b (po przekazaniu RH1b 394a6ed4, limit kontekstu)
+Baza: `figury/anatomia-rh1b` @ 394a6ed4. Gałąź: `figury/anatomia-rh1e`. Werdykty RH1b: `docs/research/figury-ko182-niepewne-rh1b.md` (nie zmieniaj werdyktów; dopisz tylko commity). Rodziny: leg_machine, calf_raise (i ich testy). Pułapka RH1b: leg_machine.json / calf_raise.json zapisuj `JSON.stringify(o,null,1)+"\n"`.
+Nowe czerwone po celowych naprawach RH1b (KO-188/189/190, 06.12.2026). Zasada CLAUDE.md: decyzja odwracająca stan pilnowany testem zmienia ten test w tym samym commicie — opis zmiany w teście z datą i numerem KO; NIE osłabiaj (nowa asercja ma pilnować nowego stanu równie ostro, np. podstawa palców na krawędzi zamiast czubka).
+1. tests/figury-generator-odtwarza.test.ts — calf_raise `generuj()` ≠ plik póz: generator ma stare pozy siedzące → popraw GENERATOR (scripts/figures/agent-pozy/calf_raise*.mjs), żeby odtwarzał nowe pozy (to błąd, nie zmiana testu).
+2. tests/figures-v2-planned-acg-calf-raise.test.ts — 4 siedzące: stara miara „palce na podeście / pięta ≥ 2 cm pod krawędzią” → dopasuj do nowej, poprawnej pozy (podstawa palców na krawędzi, pięta ~7 cm niżej w u=0).
+3. tests/figures-v2-slad-dzwignia.test.ts — Hack Squat: punkt miednica → barki (zmiana celowa KO-189).
+4. tests/figury-p2-r2.test.ts, tests/figury-p2-r4.test.ts — Pendulum: nogi oparcia (oparcia już nie ma, KO-190 — sprawdź na arkuszu, czy brak oparcia jest poprawny wg ko-182/pytania-rh1.md; jeśli ćwiczący „wisi” bez podparcia pleców, a w maszynie oparcie jedzie z ramieniem — narysuj oparcie ruchome zamiast usuwać, jeśli silnik pozwala); Hack Squat: widok z przodu bez dźwigni (punkt barki).
+Czerwone już na bazie 709db147/669d9745 (shrug, skrot-v2-wynik, strona-eksport, cel-1-1, spojnosc-karta-rysunek, recenzja-wyjatki, zgodnosc-wsteczna 73…) — nie ruszaj (zrobi scalenie RI).
+Przed pushem: zmienione testy pojedynczo `--runInBand` + `npm run verify:lekkie`. Kontekst > ok. 30% → kończ z „Zostało”. Po pushu PRZEKAZANIE do koordynatora i koniec tury.
