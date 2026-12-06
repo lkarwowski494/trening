@@ -1853,13 +1853,13 @@
     {
      "rodzaj": "dzwignia",
      "tryb": "prosta",
-     "kat": 67.0,
+     "kat": 67,
      "punkt": "pas",
      "trzyma": "R",
      "x": -32.7,
      "y": 19.7,
      "z": 0,
-     "dlugosc": 77.0
+     "dlugosc": 77
     }
    ],
    "klatki": [
