@@ -6,6 +6,8 @@ export const RODZINA = 'triceps';
 const U5 = [0, 0.25, 0.5, 0.75, 1];
 const POL = (s) => (s === 'R' ? 1 : -1);
 const SIDES = ['R', 'L'];
+/** Klęk przed ławką (KO-188 RH2b, 06.12.2026): miednica nad kolanami, pochylenie tułowia, kierunek ramienia (od pionu w dół, 90 = poziomo w przód), zawias ławki. */
+const KLEK = { my: 50, p: 84, f1: 84, lawkaX: 120 };
 const LAW = (kat, o = {}) => ({ rodzaj: 'lawka', x: 0, top: o.top ?? 43, kat, dlugosc: 75, ...(o.walki ? { walki: true } : {}) });
 
 /** Wspólny budowniczy: tulow, nogi, rece(u) → { R, L } (spec ręki), sprzet. */
@@ -66,8 +68,11 @@ export function generuj() {
   G['Kettlebell Overhead Triceps Extension'] = () => nadGlowa('Kettlebell Overhead Triceps Extension', { sprzet: [{ rodzaj: 'kettlebell', dzwon: 'tyl' }], zr: 4, a1: -6 });
   G['Dumbbell One-Arm Triceps Extension'] = () => nadGlowa('Dumbbell One-Arm Triceps Extension', { sprzet: [SPRZET.hantle()], zr: 12, jedna: 'R', obrot: 0 });
   G['Band Overhead Triceps Extension'] = () => nadGlowa('Band Overhead Triceps Extension', { sprzet: [{ rodzaj: 'guma', mocowanie: 'stopy' }], zr: 12 });
-  /* Klęk na ławce (recenzja R1 04.11.2026, Ś-2): ławka płaska jest w wymaganiach ćwiczenia (katalog sprzętu: cable.high + bench.flat), więc zostaje, ale ma podpierać — goleni leżą na siedzisku (ławka x 10 obejmuje kolana i kostki), reszta postaci o 43 cm wyżej, wyciąg o tyle samo wyżej. Źródło ruchu nie rozstrzyga ustawienia ławki — wątpliwość dla recenzenta r2 */
-  G['Kneeling Cable Triceps Extension'] = () => nadGlowa('Kneeling Cable Triceps Extension', { sprzet: [wyc({ chwyt: 'lina', x: -75, y: 198 }), { rodzaj: 'lawka', x: 10, top: 43, kat: 0, dlugosc: 75, siedzisko: 40 }], zr: 8, tulow: { m: [0, 93], p: 0 }, nogi: { R: noga3([-43, 63, 10], [1, 0, 0.05], { pod: -75, rot: 0 }), L: noga3([-43, 63, -10], [1, 0, -0.05], { pod: -75, rot: 0 }) } });
+  /* KO-188 RH2b (06.12.2026; badacz, pytania-rh2 pkt 4 — ExRx, jedno źródło: „Kneel before bench, bend over and place elbows on edge of bench”; free-exercise-db zgodnie): klęk na
+     PODŁODZE przed ławką, tyłem do wyciągu, tułów pochylony prawie poziomo, ramiona leżą na ławce (łokcie przy jej bliższym końcu), ruch tylko w łokciu — z zagięcia (dłonie nad
+     głową) do wyprostu w przód wzdłuż ławki. Było: klęk na ławce, ramiona pionowo nad głową (recenzja R1 04.11.2026, Ś-2 — bez źródła). Ławka płaska wzdłuż osi ruchu
+     (ustawienie ławki — uproszczenie, źródła go nie podają); wysokość wyciągu [OTWARTE] (ExRx: środkowy, free-exercise-db: wysoki) — zostaje wysoki jak dotąd (tests/figury-anatomia-rh2b.test.ts). */
+  G['Kneeling Cable Triceps Extension'] = () => nadGlowa('Kneeling Cable Triceps Extension', { sprzet: [wyc({ chwyt: 'lina', x: -75, y: 198 }), { rodzaj: 'lawka', x: KLEK.lawkaX, top: 43, kat: 0, dlugosc: 70, siedzisko: 20 }], zr: 8, f1: KLEK.f1, zgiecie: 120, tulow: { m: [0, KLEK.my], p: KLEK.p, glowa: KLEK.p * 0.75 }, nogi: { R: noga3([-43, 20, 10], [1, 0, 0.05], { pod: -75, rot: 0 }), L: noga3([-43, 20, -10], [1, 0, -0.05], { pod: -75, rot: 0 }) } });
   G['Cable Overhead Extension'] = () => nadGlowa('Cable Overhead Extension', { sprzet: [wyc({ chwyt: 'lina', x: -75, y: 155 })], zr: 8 });
   G['Standing Low-Pulley One-Arm Triceps Extension'] = () => nadGlowa('Standing Low-Pulley One-Arm Triceps Extension', { sprzet: [wyc({ chwyt: 'uchwyt', x: -75, y: 20, trzyma: 'R' })], zr: 12, jedna: 'R' });
   /* --- leżąc na ławce płaskiej --- */
