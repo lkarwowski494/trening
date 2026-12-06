@@ -1,0 +1,925 @@
+{
+ "format": "recenzja-ko182-rd@1",
+ "opis": "Recenzja niezależna RD4 (bramka 4, L-047, L-050) — wypełnione szkielety scripts/recenzja-szkielet.mjs dla 2 rodzin; wpisy przenosi do docs/research/figury-recenzja.json przepisujący (inna sesja). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz na pliku jednej rodziny (pole rodziny[<r>]).",
+ "stan": "figury/anatomia-scalenie @ 1f025a92",
+ "odniesienie": "figury/kontrola-anatomii @ c75b527e",
+ "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+ "rodziny": {
+  "curl": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "curl",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB) i turze RH (KO-188…193), 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RH2 (session_01BM51oeRab8EtmNPVjbPMyf; 3655e97c High Cable Curl — widok tylko z przodu) + koordynator (session_01BM51ocRc1teqM6n7DbKfJ6; 60220afb KO-191 [usuwa] i test)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Zmienione 1: High Cable Curl — usunięty widok z boku (KO-191, [usuwa] w docs/18; test braku widoku w tests/figury-anatomia-rh2.test.ts), widok z przodu bajtowo równy c75b527e (ruch, styki, ślad; tor 14,0 cm, 0 zawróceń — łuk w progu rodziny 26 cm). Bez zmian 33 (md5 ruchu równy, poza poprawna i pozy błędu): wszystkie pozostałe ćwiczenia z rysunkiem. Lying Cable Curl (pozycja RB): łokieć nieruchomy (≤ 2,4 cm), zgięcie łokcia 13,6° → 125,1°, ramię wzdłuż tułowia (173°) — zgłoszenie RW2 „obrót w barku” nie potwierdzone, test tests/figury-anatomia-rb.test.ts zielony; rysunek bajtowo równy c75b527e. Bez rysunku (jak dotąd): Zottman Curl, Zottman Preacher Curl. Karty (6), zestawy (28) i wpisy v1 (5): skróty równe zapisanym. Uwaga NISKIE z wpisu 09.11.2026 (Spider Curl hipMin −45 z nieaktualnym powodem w figury-sens.json) — nie sprawdzana ponownie, poza zakresem różnicy.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) High Cable Curl: front (1f025a92) oraz front i side (c75b527e); Lying Cable Curl side i front (1f025a92); kadry u=0, 0,5 i 1 oglądane w pełnej rozdzielczości. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→1f025a92: High Cable Curl front|ok: b533202cfd2c→b533202cfd2c; High Cable Curl side|ok: 2dd90675efb6→—; pozostałe 33 ćwiczenia z rysunkiem — wszystkie skróty równe. Wynik rysunku na ćwiczenie (scripts/skrot-v2-wynik.mjs wynikiRodziny): różni się tylko High Cable Curl. Anatomia: tests/figury-anatomia.test.ts (obejmuje rodziny ukryte, wariant C) zielony.",
+     "sha": "74d668d42eb3",
+     "liczba": 36,
+     "cwiczenia": [
+      "Barbell Curl",
+      "Barbell Preacher Curl",
+      "Bayesian Curl",
+      "Biceps Curl (hantle)",
+      "Cable Curl",
+      "Cable Curl (dwie linki)",
+      "Cable Preacher Curl",
+      "Concentration Curl (hantle)",
+      "Cross Body Hammer Curl",
+      "Drag Curl",
+      "EZ Bar Curl",
+      "Hammer Curl",
+      "Hammer Curl (linki)",
+      "High Cable Curl",
+      "Incline Curl (hantle)",
+      "Incline Hammer Curl",
+      "Lying Cable Curl",
+      "Lying Close-Grip Bar Curl On High Pulley",
+      "Lying Supine Dumbbell Curl",
+      "Machine Biceps Curl",
+      "One Arm Dumbbell Preacher Curl",
+      "Preacher Curl",
+      "Preacher Curl (EZ)",
+      "Preacher Hammer Dumbbell Curl",
+      "Reverse Cable Curl",
+      "Reverse Curl",
+      "Reverse EZ-Bar Preacher Curl",
+      "Seated Close-Grip Concentration Barbell Curl",
+      "Spider Curl",
+      "Spider Curl (sztanga)",
+      "Standing Concentration Curl",
+      "Standing Dumbbell Reverse Curl",
+      "Standing Inner-Biceps Curl",
+      "Standing One-Arm Cable Curl",
+      "Zottman Curl",
+      "Zottman Preacher Curl"
+     ],
+     "bez_rysunku": [
+      "Zottman Curl",
+      "Zottman Preacher Curl"
+     ]
+    }
+   },
+   "v1": {
+    "Barbell Curl": {
+     "rodzina": "curl",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "121b0a0fed00"
+    },
+    "Biceps Curl (hantle)": {
+     "rodzina": "curl",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "7e67ed94d927"
+    },
+    "Cable Curl": {
+     "rodzina": "curl",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "3e3abd12ab7c"
+    },
+    "EZ Bar Curl": {
+     "rodzina": "curl",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "c4fc06d30004"
+    },
+    "Hammer Curl": {
+     "rodzina": "curl",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "74d34f0d12dc"
+    }
+   },
+   "karty": {
+    "Barbell Curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; wskazówki ćwiczeń 25.10.2026; data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót c262b156adeb równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "c262b156adeb"
+    },
+    "Biceps Curl (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; wskazówki ćwiczeń 25.10.2026; data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót a0799f84e329 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "a0799f84e329"
+    },
+    "Cable Curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; wskazówki ćwiczeń 25.10.2026; data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót db8b6290098b równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "db8b6290098b"
+    },
+    "EZ Bar Curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; wskazówki ćwiczeń 25.10.2026; data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót eb090c667ee2 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "eb090c667ee2"
+    },
+    "Hammer Curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; wskazówki ćwiczeń 25.10.2026; data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót fd2226f3b461 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "fd2226f3b461"
+    },
+    "Preacher Curl": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 558e35a77598 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "558e35a77598"
+    }
+   },
+   "zestawy": {
+    "Barbell Preacher Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót b4701c579f67 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "b4701c579f67"
+    },
+    "Bayesian Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e0394ff3b0d równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e0394ff3b0d"
+    },
+    "Cable Curl (dwie linki)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Cable Preacher Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót b4701c579f67 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "b4701c579f67"
+    },
+    "Concentration Curl (hantle)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 57beffa85533 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "57beffa85533"
+    },
+    "Cross Body Hammer Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Drag Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e0394ff3b0d równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e0394ff3b0d"
+    },
+    "Hammer Curl (linki)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "High Cable Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e0394ff3b0d równy zapisanemu; rysunek ćwiczenia zmieniony w RH — zgodny z tekstem karty (raport RD4).",
+     "sha": "8e0394ff3b0d"
+    },
+    "Incline Curl (hantle)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Incline Hammer Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Lying Cable Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Lying Close-Grip Bar Curl On High Pulley": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Lying Supine Dumbbell Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Machine Biceps Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "One Arm Dumbbell Preacher Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót b4701c579f67 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "b4701c579f67"
+    },
+    "Preacher Curl (EZ)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Preacher Hammer Dumbbell Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót b4701c579f67 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "b4701c579f67"
+    },
+    "Reverse Cable Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Reverse Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Reverse EZ-Bar Preacher Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót b4701c579f67 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "b4701c579f67"
+    },
+    "Seated Close-Grip Concentration Barbell Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 57beffa85533 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "57beffa85533"
+    },
+    "Spider Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Spider Curl (sztanga)": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 8e7fc2761622 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "8e7fc2761622"
+    },
+    "Standing Concentration Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 102b8e7e9de5 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "102b8e7e9de5"
+    },
+    "Standing Dumbbell Reverse Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Standing Inner-Biceps Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    },
+    "Standing One-Arm Cable Curl": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 88e974d922c7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "88e974d922c7"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "triceps": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "triceps",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "triceps": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB) i turze RH (KO-188…193), 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RH2 (session_01BM51oeRab8EtmNPVjbPMyf; c5e39280 Triceps Kickback — wolna ręka na udzie) + programista RH2b (session_01BM51ogcQWm3FfrF8A3sMe5; 85d6879d Kneeling Cable Triceps Extension — klęk na podłodze przed ławką)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Zmienione 2. Triceps Kickback: wolna ręka oparta o udo (chwyt 11,5 cm od środka kolana w każdym kadrze, karta kick.setup „o ławkę albo udo”); ręka pracująca bez zmian: ramię równoległe do tułowia (173°), łokieć nieruchomy (≤ 1,9 cm), zgięcie 90,8° → 7,3° (karta: kąt prosty → prosta ręka), tor 8,7 cm, 0 zawróceń (jak przed). Kneeling Cable Triceps Extension: klęk na podłodze (kolana y 8,5 cm), ławka 43 cm przed kolanami, tyłem do wyciągu, ramiona wzdłuż tułowia nad głową (kąt ramię–tułów 12–14°), łokieć nieruchomy (y 51,1–52,0 cm), zgięcie 118,1° → 20,5° (press.noLock, konwencja rodziny ok. 17–24°), tor 13,7 cm, 0 zawróceń (było 14,8 cm, 1), linka nie przecina głowy (najmniej 16,7 cm od środka głowy); zgodne z ustaleniem badacza (pytania-rh2 pkt 4) — potwierdzam; uwagi NISKIE RD4-1 (ramię ok. 4 cm nad blatem) i RD4-2 (łokcie 31 cm za krawędzią ławki, ławka wzdłuż). Incline Barbell Triceps Extension: bez zmian (md5 równy), ławka niski skos — NIE BŁĄD, potwierdzam. Bez zmian 27 (md5 ruchu równy). Bez rysunku (jak dotąd): Body-Up, Bodyweight Triceps Extension, Sled Overhead Triceps Extension. Karty (26), zestawy (3), wpisy v1 (4): skróty równe zapisanym.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) Kneeling Cable Triceps Extension side i Triceps Kickback side — stan 1f025a92 i c75b527e obok siebie; kadry u=0, 0,5 i 1 wycięte i powiększone; pomiary frameAt co 0,05 (zgięcie łokcia, kąt ramię–tułów, wysokość łokcia nad ławką, odległość głowy od linki, chwyt wolnej ręki–kolano). md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→1f025a92: Kneeling Cable Triceps Extension side|ok: 62b5aeb94195→61b23c29c1f2; Triceps Kickback side|ok: 2d78c7c13354→54f8f7289124; pozostałe 27 ćwiczeń z rysunkiem — wszystkie skróty równe. Wynik rysunku na ćwiczenie (wynikiRodziny): różnią się tylko te 2. Anatomia: tests/figury-anatomia.test.ts, figury-anatomia-rh2/rh2b zielone.",
+     "sha": "62bc1fac5bea",
+     "liczba": 32,
+     "cwiczenia": [
+      "Band Overhead Triceps Extension",
+      "Band Skull Crusher",
+      "Body-Up",
+      "Bodyweight Triceps Extension",
+      "Cable Incline Triceps Extension",
+      "Cable Lying Triceps Extension",
+      "Cable Overhead Extension",
+      "Chain Handle Extension",
+      "Decline Dumbbell Triceps Extension",
+      "Decline EZ Bar Triceps Extension",
+      "Dumbbell One-Arm Triceps Extension",
+      "Incline Barbell Triceps Extension",
+      "Kettlebell Overhead Triceps Extension",
+      "Kneeling Cable Triceps Extension",
+      "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+      "Machine Triceps Extension",
+      "One-Arm Lying Dumbbell Triceps Extension",
+      "Overhead Triceps Extension (EZ)",
+      "Overhead Triceps Extension (hantel)",
+      "Reverse Grip Triceps Pushdown",
+      "Single Arm Triceps Pushdown",
+      "Skullcrusher (EZ)",
+      "Skullcrusher (hantle)",
+      "Skullcrusher (sztanga)",
+      "Sled Overhead Triceps Extension",
+      "Standing Low-Pulley One-Arm Triceps Extension",
+      "Standing Overhead Barbell Triceps Extension",
+      "Tate Press",
+      "Triceps Kickback",
+      "Triceps Kickback (linki)",
+      "Triceps Pushdown",
+      "Two-Arm Dumbbell Kickback"
+     ],
+     "bez_rysunku": [
+      "Body-Up",
+      "Bodyweight Triceps Extension",
+      "Sled Overhead Triceps Extension"
+     ]
+    }
+   },
+   "v1": {
+    "Cable Overhead Extension": {
+     "rodzina": "triceps",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "afce6f30326b"
+    },
+    "Overhead Triceps Extension (hantel)": {
+     "rodzina": "triceps",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "cc8b5b5bb492"
+    },
+    "Skullcrusher (EZ)": {
+     "rodzina": "triceps",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "5d6bd6f26542"
+    },
+    "Triceps Pushdown": {
+     "rodzina": "triceps",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "",
+     "autor": "",
+     "recenzent": "",
+     "uwagi": "",
+     "docelowy": "zastapiona",
+     "sha": "3c1bcf62f94b"
+    }
+   },
+   "karty": {
+    "Band Overhead Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 93f0d8633940 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "93f0d8633940"
+    },
+    "Band Skull Crusher": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót d5502da2110c równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "d5502da2110c"
+    },
+    "Cable Lying Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 37153dc07481 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "37153dc07481"
+    },
+    "Cable Overhead Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 53e2f75bfad4 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "53e2f75bfad4"
+    },
+    "Chain Handle Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 99aaca811257 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "99aaca811257"
+    },
+    "Decline Dumbbell Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót c1bb82b7c857 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "c1bb82b7c857"
+    },
+    "Decline EZ Bar Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 2f040c02ae47 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "2f040c02ae47"
+    },
+    "Dumbbell One-Arm Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót df9e78aafcc9 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "df9e78aafcc9"
+    },
+    "Incline Barbell Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 9d392623bfa7 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "9d392623bfa7"
+    },
+    "Kettlebell Overhead Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 5440130e044d równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "5440130e044d"
+    },
+    "Lying Close-Grip Barbell Triceps Extension Behind The Head": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 6b846e143d00 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "6b846e143d00"
+    },
+    "One-Arm Lying Dumbbell Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót ce3f7e588742 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "ce3f7e588742"
+    },
+    "Overhead Triceps Extension (EZ)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 5440130e044d równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "5440130e044d"
+    },
+    "Overhead Triceps Extension (hantel)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 609ab68a66cc równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "609ab68a66cc"
+    },
+    "Reverse Grip Triceps Pushdown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót a2350bf7d8f9 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "a2350bf7d8f9"
+    },
+    "Single Arm Triceps Pushdown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 2695b910d9ae równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "2695b910d9ae"
+    },
+    "Skullcrusher (EZ)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót af1efaa1f360 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "af1efaa1f360"
+    },
+    "Skullcrusher (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót fcc3afcc04e5 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "fcc3afcc04e5"
+    },
+    "Skullcrusher (sztanga)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót ec2a54cba68b równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "ec2a54cba68b"
+    },
+    "Standing Low-Pulley One-Arm Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 7099f0569a9c równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "7099f0569a9c"
+    },
+    "Standing Overhead Barbell Triceps Extension": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 5440130e044d równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "5440130e044d"
+    },
+    "Tate Press": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót d409a838ed83 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "d409a838ed83"
+    },
+    "Triceps Kickback": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 622dd73415e8 równy zapisanemu; rysunek ćwiczenia zmieniony w RH — zgodny z tekstem karty (raport RD4).",
+     "sha": "622dd73415e8"
+    },
+    "Triceps Kickback (linki)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 375a9f33fc92 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "375a9f33fc92"
+    },
+    "Triceps Pushdown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 14d8432a5f7b równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "14d8432a5f7b"
+    },
+    "Two-Arm Dumbbell Kickback": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "programista T1b",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 0f5fa85145ab równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "0f5fa85145ab"
+    }
+   },
+   "zestawy": {
+    "Cable Incline Triceps Extension": {
+     "rodzina": "triOver",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 28cbad2a8c75 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "28cbad2a8c75"
+    },
+    "Kneeling Cable Triceps Extension": {
+     "rodzina": "triOver",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 28cbad2a8c75 równy zapisanemu; rysunek ćwiczenia zmieniony w RH — zgodny z tekstem karty (raport RD4).",
+     "sha": "28cbad2a8c75"
+    },
+    "Machine Triceps Extension": {
+     "rodzina": "triPush",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD4 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd4-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis potwierdzony przy recenzji RD4",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD4 (session_01BM51odhKbkWC1YkMe4JojK)",
+     "uwagi": "Skrót 4e6e6ddf03e3 równy zapisanemu; rysunek ćwiczenia bajtowo równy c75b527e.",
+     "sha": "4e6e6ddf03e3"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  }
+ }
+}
