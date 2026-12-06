@@ -60,7 +60,7 @@ Stan z `tests/fixtures/pokrycie-katalogu.json` po scaleniu (rodzina `ready`, 0 f
 | Underhand Lat Pulldown (pulldown) | łokcie w dół i lekko w tył, blisko tułowia | ustalone (2× szczebel 4) — tylko ślad toru | rh2b |
 | Close-Grip Front Lat Pulldown (pulldown) | jak Underhand | uproszczenie (wariant chwytu) + praktyka (szczebel 5); źródło szczebla ≤ 4 dla nachwytu wąskiego [OTWARTE] | rh2b |
 | Kneeling Cable Triceps Extension (triceps) | klęk na podłodze, ramiona na krawędzi ławki, tyłem do wyciągu; wysokość wyciągu [OTWARTE] | jedno źródło (ExRx — odczyt z zapisu w repo, nie powtórzony 06.12) + zgodny szczebel 5 | rh2b, pytania-rh2 |
-| Dumbbell Lying Pronation / Supination (forearm) | leżenie na boku, ćwiczy ręka górna; przedramię na biodrze / boku talii | leżenie na boku ustalone; podparcie — jedno źródło (ExRx, nie przeczytany ponownie); rekord katalogu („Prone on a bench”) przeczy → backlog; uda nóg leżących jedna na drugiej przenikają się (figury-p2-r3/r4 — klasa C otwarta) | rh2b |
+| Dumbbell Lying Pronation / Supination (forearm) | leżenie na boku, ćwiczy ręka górna; przedramię na biodrze / boku talii | leżenie na boku ustalone; podparcie — jedno źródło (ExRx, nie przeczytany ponownie); rekord katalogu („Prone on a bench”) przeczy → backlog; uda nóg leżących jedna na drugiej przenikały się (figury-p2-r3/r4) — klasa C naprawiona — RJ cb35b0d6 (górna noga na dolnej, styk ok. 0,6 cm, 06.12.2026) | rh2b |
 | Incline Barbell Triceps Extension (triceps) | ławka 15° (niski skos) | NIE BŁĄD; liczba 10–20° — jedno źródło; rekord katalogu opisuje inny ruch → backlog | rh2b |
 | Barbell / Cable Wrist Curl i 5 wariantów uginań nadgarstków siedząc (forearm) | przedramię oparte na udzie (zgięcie łokcia 108°, przedramię 7° w dół) | naprawa z karty | rh2 |
 | Triceps Kickback (triceps) | wolna ręka oparta o udo tuż nad kolanem | naprawa z karty | rh2 |
@@ -73,7 +73,7 @@ Stan z `tests/fixtures/pokrycie-katalogu.json` po scaleniu (rodzina `ready`, 0 f
 | Pendulum Squat (leg_machine) | zmiana osi cofnięta (KO-193 b) — rysunek jak przed RH1b; oparcie ruchome w backlogu | bez zmiany — tylko świadomość cofnięcia | rh1e |
 | Cable Rope Rear-Delt Rows (cable_row) | końce liny rozchodzą się: start ±6 cm, koniec ±23 cm | jedno źródło (szczebel 4) + ExRx z zapisu | rh2c, pytania-rh2 |
 | Bent Press (core_standing) | łokieć prostuje się stopniowo, blokada na końcu; wyjątek zakresu barku 201→212° (pomiar ok. 208°); automat kierunku łokcia (R) w u≈0,65–0,9; tor ciężaru z boku 5,6 cm (figures-v2-tor) | praktyka (szczebel 5) + szczebel 4; wyjątek z pomiarem | rh2c, koordynator 06.12 |
-| Bosu Ball Cable Crunch With Side Bends (core_standing) | leżenie tyłem na kopule; tułów startuje ok. 48° od pionu; faza skłonów bocznych [OTWARTE]; głowa względem tułowia w przeciwnej fazie do zgięcia kręgosłupa (reguła R2 — klasa C otwarta) | uproszczenie (analogia, szczebel 5) | rh2c |
+| Bosu Ball Cable Crunch With Side Bends (core_standing) | leżenie tyłem na kopule; tułów startuje ok. 48° od pionu; faza skłonów bocznych [OTWARTE]; głowa względem tułowia szła w przeciwnej fazie do zgięcia kręgosłupa (reguła R2) — klasa C naprawiona — RJ cb35b0d6 (głowa za zgięciem: 12° → 21°, 06.12.2026) | uproszczenie (analogia, szczebel 5) | rh2c |
 ## Backlog wynikający z tury RH (teksty i katalog, bez zmian w tej turze)
 
 - `jump.drive` („z zamachem rąk”) w zestawie Dumbbell Seated Box Jump przeczy rysunkowi; przegląd oceny „ustalone” w `docs/research/acg-010-015-technika-2026-10-31.md`:73–74 (KO-190).
