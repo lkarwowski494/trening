@@ -55,7 +55,10 @@ describe('1. wiersz błędu różni się od pozy poprawnej w pokazywanym widoku 
 });
 
 describe('2. oparcie maszyny bez siedziska ma podparcie (nogi dochodzą do spodu oparcia)', () => {
-  const MASZYNY = ['Hack Squat', 'Pendulum Squat', 'Lying Machine Squat'];
+  /* KO-188 RH1b / KO-190 (06.12.2026): Pendulum Squat bez nieruchomego oparcia — w maszynie oparcie jedzie po łuku z ramieniem wahadła (oś wysoko z tyłu,
+   * docs/koordynacja/ko-182/pytania-rh1.md pkt 1 na gałęzi koordynacja), a silnik ma tylko nieruchomą ławkę (lawka) i ramię dźwigni bez oparcia; nieruchome oparcie
+   * odjeżdżałoby od pleców w ruchu. Uproszczenie nazwane w docs/research/figury-ko182-niepewne-rh1b.md, do recenzji RD. Zmiana testu: RH1e, 06.12.2026 (test niżej pilnuje nowego stanu). */
+  const MASZYNY = ['Hack Squat', 'Lying Machine Squat'];
   const poza = (cw: string): PoseData => pliki.find(x => x.rodzina === 'leg_machine')!.cwiczenia[cw];
   const bench = (cw: string): Extract<Prop, { k: 'bench' }> => keyframeFrame(poza(cw), 0).props.find((p): p is Extract<Prop, { k: 'bench' }> => p.k === 'bench')!;
   type Linia = { a: [number, number]; b: [number, number] };
@@ -71,6 +74,13 @@ describe('2. oparcie maszyny bez siedziska ma podparcie (nogi dochodzą do spodu
     const odl = Math.hypot(Math.max(...g.map(p => p[0])) - Math.min(...g.map(p => p[0])), Math.max(...g.map(p => p[1])) - Math.min(...g.map(p => p[1])));
     expect([cw, odl >= 0.4 * L]).toEqual([cw, true]);
     for (const l of podp) expect(Math.min(l.a[1], l.b[1])).toBeCloseTo(0, 5);
+  });
+  test('KO-190 (06.12.2026): Pendulum Squat — bez nieruchomej ławki i bez nóg ławki; jedyna podpora pleców to ramię wahadła z poduszką na barkach (oś nad i za barkami)', () => {
+    const d = poza('Pendulum Squat'); expect(d.sprzet.filter(g => g.rodzaj === 'lawka')).toEqual([]); expect(nogi('Pendulum Squat')).toEqual([]);
+    for (const u of [0, 0.5, 1]) expect(keyframeFrame(d, u).props.filter(p => p.k === 'bench')).toEqual([]);
+    const lev = d.sprzet.find(g => g.rodzaj === 'dzwignia') as { tryb?: string; punkt?: string; x: number; y: number };
+    expect([lev.tryb, lev.punkt]).toEqual(['obrot', 'barki']); const sk = keyframeFrame(d, 0).sk; const bark = sk.arms.R.shoulder;
+    expect(lev.y).toBeGreaterThan(bark[1]); expect(lev.x).toBeLessThan(bark[0]);
   });
   test('ławka z siedziskiem (suwnica) ma nogi jak dotąd: górne końce na wysokości siedziska', () => {
     for (const cw of ['Leg Press', 'Single Leg Press']) { const l = nogi(cw); expect(l.length).toBe(2); const pr = bench(cw); for (const x of l) expect(gora(x)[1]).toBeCloseTo(Math.max(pr.seatFrom[1] - EQUIP.benchPad, 0), 5); }

@@ -48,6 +48,15 @@ describe('2. B4: Bulgarian Split Squat ×3 — przednie kolano w dole na z ≈ +
   test('strażnik przenikania ma tolerancję 0 cm', () => { expect(TOL_NOGI_CM).toBe(0); });
 });
 
+/** Prowadnica (slideRail) w widoku z przodu: każdy odcinek dalej od środka głowy niż jej promień pionowy (RH1e, 06.12.2026). */
+const prowadnicaZdalaOdGlowy = (d: PoseData, u: number, w?: number): boolean => {
+  const sh = dataShapes(d, u, 'front', w); const g = sh.find(s => s.id === 'head' && s.k === 'ellipse') as unknown as { c: [number, number]; ry: number };
+  const szyny = sh.filter(s => s.id === 'slideRail' && s.k === 'line') as unknown as { a: [number, number]; b: [number, number] }[];
+  if (!g || !szyny.length) return false;
+  return szyny.every(l => { const dx = l.b[0] - l.a[0], dy = l.b[1] - l.a[1]; const t = Math.max(0, Math.min(1, ((g.c[0] - l.a[0]) * dx + (g.c[1] - l.a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(g.c[0] - l.a[0] - t * dx, g.c[1] - l.a[1] - t * dy) > g.ry; });
+};
+
 describe('3. U-H1: dźwignia maszyny z przodu — decyzja stała w całym ruchu', () => {
   const lever = (d: PoseData, u: number, w?: number) => dataShapes(d, u, 'front', w).some(s => s.id === 'landmine');
   const cwiczenia = Object.keys(pliki.find(f => f.rodzina === 'leg_machine')!.cwiczenia);
@@ -55,17 +64,30 @@ describe('3. U-H1: dźwignia maszyny z przodu — decyzja stała w całym ruchu'
     const d = dane('leg_machine', cw); const v = new Set<boolean>(); for (const w of [undefined, ...d.bledy.map((_, i) => i)]) for (const u of GRID) v.add(lever(d, u, w));
     expect([cw, v.size]).toEqual([cw, 1]);
   });
-  test('Hack Squat: z przodu bez dźwigni (przechodziłaby przez głowę w części ruchu), z boku dźwignia jest', () => {
-    const d = dane('leg_machine', 'Hack Squat'); for (const u of GRID) { expect(lever(d, u)).toBe(false); expect(dataShapes(d, u, 'side').some(s => s.id === 'landmine')).toBe(true); }
+  /* KO-188 RH1b / KO-189 (06.12.2026): Hack Squat ma prowadnicę −65° wzdłuż oparcia z poduszką na barkach (punkt „barki”) zamiast dźwigni obrotowej z osią przed figurą.
+   * Było: z przodu bez dźwigni (ramię przechodziło przez głowę), z boku dźwignia (landmine). Teraz: dźwigni obrotowej nie ma w żadnym widoku, prowadnica (slideRail) jest
+   * z boku i z przodu w każdej klatce, a z przodu biegnie z boku głowy (nie przez nią). Zmiana testu: RH1e, 06.12.2026. */
+  test('Hack Squat: bez dźwigni obrotowej; prowadnica z boku i z przodu w każdej klatce, z przodu nie przechodzi przez głowę', () => {
+    const d = dane('leg_machine', 'Hack Squat');
+    for (const u of GRID) { expect(lever(d, u)).toBe(false); expect(dataShapes(d, u, 'side').some(s => s.id === 'landmine')).toBe(false);
+      expect([u, dataShapes(d, u, 'side').some(s => s.id === 'slideRail')]).toEqual([u, true]); expect([u, prowadnicaZdalaOdGlowy(d, u)]).toEqual([u, true]); }
   });
 });
 
 describe('3b. dzwigniaPrzezGlowe / dzwigniaDotykaGlowy', () => {
-  test('Hack Squat i Lying Machine Squat: dźwignia przechodzi przez głowę w części ruchu → ukryta w całym', () => { for (const cw of ['Hack Squat', 'Lying Machine Squat']) expect([cw, dzwigniaPrzezGlowe(dane('leg_machine', cw))]).toEqual([cw, true]); });
+  /* KO-188 RH1 / RH1b (06.12.2026): Lying Machine Squat i Hack Squat mają prowadnicę wzdłuż oparcia (tryb „prosta”) zamiast dźwigni obrotowej, której ramię przechodziło
+   * przez głowę (było: dzwigniaPrzezGlowe = true → ukryta z przodu). Teraz: dźwigni obrotowej nie ma (false), a prowadnica z przodu nie dotyka głowy w żadnej klatce ani wierszu.
+   * Zmiana testu: RH1e, 06.12.2026. */
+  test('Hack Squat i Lying Machine Squat: prowadnica zamiast dźwigni obrotowej — dzwigniaPrzezGlowe false, prowadnica z przodu z dala od głowy', () => {
+    for (const cw of ['Hack Squat', 'Lying Machine Squat']) { const d = dane('leg_machine', cw); expect([cw, dzwigniaPrzezGlowe(d)]).toEqual([cw, false]);
+      expect([cw, (d.sprzet.find(g => g.rodzaj === 'dzwignia') as { tryb?: string }).tryb]).toEqual([cw, 'prosta']);
+      for (const w of [undefined, ...d.bledy.map((_, i) => i)]) for (const u of GRID) expect([cw, w, u, prowadnicaZdalaOdGlowy(d, u, w)]).toEqual([cw, w, u, true]); }
+  });
   test('rodzina spoza DZWIGNIA_BEZ_GLOWY: zawsze false', () => { expect(dzwigniaPrzezGlowe(dane('lunge', 'Split Squat'))).toBe(false); });
-  test('Hack Squat: dźwignia dotyka głowy w części klatek, nie we wszystkich (stąd dawne miganie)', () => {
+  /* Było (do 06.12.2026): dźwignia Hack Squat dotykała głowy w części klatek (stąd dawne miganie). Od RH1b (KO-189) prowadnica nie dotyka głowy w żadnej klatce. */
+  test('Hack Squat: prowadnica nie dotyka głowy w żadnej klatce (dawne miganie usunięte u źródła)', () => {
     const d = dane('leg_machine', 'Hack Squat'); const t = GRID.map(u => { const f = keyframeFrame(d, u); return dzwigniaDotykaGlowy(f.props, f.sk); });
-    expect(t.some(Boolean)).toBe(true); expect(t.every(Boolean)).toBe(false);
+    expect(t.some(Boolean)).toBe(false);
   });
 });
 

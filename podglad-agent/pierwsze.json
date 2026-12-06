@@ -1,0 +1,16 @@
+{
+ "calf_raise": {
+  "Łydki na stopniu": true,
+  "Standing Calf Raise": true,
+  "Smith Machine Calf Raise": true,
+  "Calf Raise (sztanga)": true,
+  "Calf Raise (linki)": true,
+  "Donkey Calf Raise": true,
+  "Band Calf Raise": true,
+  "Single Leg Calf Raise": true,
+  "Seated Calf Raise": false,
+  "Seated Calf Raise (hantle)": true,
+  "Barbell Seated Calf Raise": true,
+  "Dumbbell Seated One-Leg Calf Raise": true
+ }
+}

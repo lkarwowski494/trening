@@ -119,7 +119,16 @@ describe('6. U-L2: Lying Machine Squat z przodu — pręt dźwigni nie przechodz
       for (const s of sh.filter(x => x.k === 'line' && x.id === 'landmine')) { const l = s as unknown as { a: [number, number]; b: [number, number] }; const dd = distSegSeg([l.a[0], l.a[1], 0], [l.b[0], l.b[1], 0], [glowa.c[0], glowa.c[1], 0], [glowa.c[0], glowa.c[1], 0]); expect([w, u, dd > glowa.ry]).toEqual([w, u, true]); }
     }
   });
-  test('w widoku z boku dźwignia nadal jest rysowana (zmiana dotyczy tylko rzutu przez głowę)', () => { expect(dataShapes(d, 0.5, 'side').some(s => s.id === 'landmine')).toBe(true); });
+  /* KO-188 RH1 (06.12.2026): dźwignię obrotową (landmine) zastąpiła prowadnica wzdłuż oparcia (slideRail). Było: z boku rysowana dźwignia. Teraz: z boku prowadnica w każdej klatce,
+   * dźwigni obrotowej brak; z przodu odcinki prowadnicy nie dotykają głowy (jak dawniej odcinki dźwigni). Zmiana testu: RH1e, 06.12.2026. */
+  test('w widoku z boku maszyna nadal jest rysowana — prowadnica (od 06.12.2026 zamiast dźwigni obrotowej); z przodu prowadnica nie dotyka głowy', () => {
+    for (const u of GRID) { const sh = dataShapes(d, u, 'side'); expect([u, sh.some(s => s.id === 'slideRail'), sh.some(s => s.id === 'landmine')]).toEqual([u, true, false]); }
+    for (const w of wiersze(d)) for (const u of GRID) {
+      const sh = dataShapes(d, u, 'front', w); const glowa = sh.find(s => s.id === 'head' && s.k === 'ellipse') as unknown as { c: [number, number]; ry: number };
+      const szyny = sh.filter(x => x.k === 'line' && x.id === 'slideRail'); expect([w, u, szyny.length > 0]).toEqual([w, u, true]);
+      for (const s of szyny) { const l = s as unknown as { a: [number, number]; b: [number, number] }; const dd = distSegSeg([l.a[0], l.a[1], 0], [l.b[0], l.b[1], 0], [glowa.c[0], glowa.c[1], 0], [glowa.c[0], glowa.c[1], 0]); expect([w, u, dd > glowa.ry]).toEqual([w, u, true]); }
+    }
+  });
   test('ramka widoku z przodu nie rośnie o pręt nad głową: kształty z przodu mają mniej niż 80 cm wysokości całkowitej ponad podłogą + zapas', () => {
     const ys = dataShapes(d, 0, 'front').flatMap(s => s.k === 'line' ? [s.a[1], s.b[1]] : s.k === 'circle' ? [s.c[1] + s.r] : []); expect(Math.max(...ys)).toBeLessThan(150);
   });
