@@ -100,10 +100,7 @@ describe('2. lunge: przysiad bułgarski i podwieszany pokazują cały ruch (nie 
 });
 
 /* ---------- 3. maszyny z oparciem ---------- */
-/* KO-188 RH1b / KO-190 (06.12.2026): Pendulum Squat bez nieruchomego oparcia — oparcie maszyny jedzie po łuku z ramieniem wahadła (oś wysoko z tyłu,
- * docs/koordynacja/ko-182/pytania-rh1.md pkt 1 na gałęzi koordynacja), a silnik ma tylko nieruchomą ławkę; nieruchome oparcie odjeżdżałoby od pleców. Uproszczenie nazwane
- * w docs/research/figury-ko182-niepewne-rh1b.md, do recenzji RD (ruchome oparcie = rozszerzenie silnika). Zmiana testu: RH1e, 06.12.2026; nowy stan pilnuje test niżej. */
-const MASZYNY = ['Hack Squat', 'Lying Machine Squat'];
+const MASZYNY = ['Hack Squat', 'Pendulum Squat', 'Lying Machine Squat'];
 /** Odległość punktu od prostej oparcia ławki (po stronie osoby, cm) i rzut wzdłuż oparcia (cm od zawiasu). */
 function wzgledemOparcia(g: { x?: number; top?: number; kat?: number; dlugosc?: number }, p: V3): { d: number; t: number; len: number } {
   const th = (g.kat ?? 0) * Math.PI / 180; const L = g.dlugosc ?? BENCH.backLen; const dir = [-Math.cos(th), Math.sin(th)]; const H = [g.x ?? 0, g.top ?? BENCH.seatTop];
@@ -126,15 +123,6 @@ describe('3. leg_machine: plecy na oparciu maszyny w każdej klatce', () => {
     const d = poza('leg_machine', cw); const oparcie = d.sprzet.find(g => g.rodzaj === 'lawka')!;
     const sk = keyframeFrame(d, 0.5).sk; expect(sk.up[0]).toBeLessThan(0); /* tułów odchylony do tyłu */
     expect(oparcie.kat).toBeGreaterThanOrEqual(30); expect(oparcie.kat).toBeLessThanOrEqual(75);
-  });
-  test('KO-190 (06.12.2026): Pendulum Squat — bez nieruchomej ławki; poduszka jarzma na barkach leży na łuku wahadła (oś nad i za barkami) w każdej klatce, tułów odchylony', () => {
-    const d = poza('leg_machine', 'Pendulum Squat'); expect(d.sprzet.filter(g => g.rodzaj === 'lawka')).toEqual([]);
-    const lev = d.sprzet.find(g => g.rodzaj === 'dzwignia') as { tryb?: string; punkt?: string; x: number; y: number; z: number; dlugosc: number };
-    expect([lev.tryb, lev.punkt]).toEqual(['obrot', 'barki']);
-    for (const u of GRID) { const f = keyframeFrame(d, u); const t = f.info.trail!; expect(t).toBeDefined();
-      expect([u, Math.abs(Math.hypot(t[0] - lev.x, t[1] - lev.y, t[2] - lev.z) - lev.dlugosc) <= 1]).toEqual([u, true]);
-      expect([u, lev.y > f.sk.shoulderC[1], lev.x < f.sk.shoulderC[0]]).toEqual([u, true, true]); }
-    expect(keyframeFrame(d, 0.5).sk.up[0]).toBeLessThan(0);
   });
   test('ruch nóg w hacku bez zmian (kolano 22° → 100°, pięty na podłodze)', () => {
     const d = poza('leg_machine', 'Hack Squat'); const k = GRID.map(u => jointAngles(keyframeFrame(d, u).sk, 'R').knee); expect(Math.min(...k)).toBeLessThan(30); expect(Math.max(...k)).toBeGreaterThan(90);
@@ -193,7 +181,7 @@ function odcisk(d: PoseData): { svg: string; raw: string } {
 }
 /** Ćwiczenia zmieniane tą gałęzią (poprawki recenzji partii 2); wszystkie inne pozy sześciu rodzin mają dawać ten sam rysunek co przed poprawkami. */
 const ZMIENIONE = new Set([
-  ...STOPIEN.map(c => `calf_raise/${c}`), ...BULGARSKIE.map(c => `lunge/${c}`), ...MASZYNY.map(c => `leg_machine/${c}`), 'leg_machine/Pendulum Squat',
+  ...STOPIEN.map(c => `calf_raise/${c}`), ...BULGARSKIE.map(c => `lunge/${c}`), ...MASZYNY.map(c => `leg_machine/${c}`),
   'back_extension/Back Extension', 'back_extension/Reverse Hyperextension', 'back_extension/Lower Back Curl', 'glute_floor/Prone Flutter Kicks', 'glute_floor/Machine Glute Kickback', 'leg_isolation/Seated Band Hamstring Curl', 'calf_raise/Seated Calf Raise', 'calf_raise/Seated Calf Raise (hantle)', 'calf_raise/Barbell Seated Calf Raise', 'calf_raise/Dumbbell Seated One-Leg Calf Raise' /* ACG-020 (31.10.2026): podest pod przodostopiem w czterech pozach w siadzie */,
   'lunge/Split Squat (linki)', 'lunge/Elevated Back Lunge', 'lunge/Step Up', 'lunge/Smith Machine Pistol Squat', 'lunge/Lateral Lunge', 'lunge/Cossack Squat', 'lunge/Barbell Side Split Squat' /* 10.11.2026: poprawki r1 partii 9 (recenzja niezależna lunge: strona kolana, stopa prosto, start na stopniu, wolna noga prosta, Step Up); wzorzec odcisków bez zmian */, 'lunge/Split Squat', 'lunge/Lunges (sztanga)', 'lunge/Barbell Walking Lunge', 'lunge/Barbell Step Up', 'leg_isolation/Slider Hamstring Curl' /* B2 09.11.2026: wiersz błędu spoza karty własnej usunięty (kneeIn, ht.mis.arch) */, 'lunge/Reverse Lunge', 'lunge/Walking Lunges', 'lunge/Lunges (hantle)', 'lunge/Pistol Squat' /* scalenie main 28.10.2026: wiersz błędu „kolana do środka” usunięty z poz razem ze zdaniami z kart (decyzja właściciela 1a 2a, M1-audytor-generalny-038) */,
   'leg_machine/Leg Press', 'leg_machine/Belt Squat Machine', 'leg_machine/Single Leg Press' /* runda 5: platforma pod podeszwą */, 'glute_floor/Fire Hydrant' /* backlog figur r2 28.10.2026: stopa za nogą (R11) */, 'glute_floor/Clamshell' /* backlog figur 28.10.2026: leżenie na lewym boku jak Side-Lying Quad (R9 „ciało leży” jako bramka wszystkich rodzin) */, 'glute_floor/Hip Extension with Bands' /* KO-182 „1B” 03.12.2026: dłonie na biodrach zamiast łokci-skrzydeł (tests/figury-anatomia-rb.test.ts) */, /* runda 3 (p2-r3): wiersz „kolana do środka” (B1, B2) */
