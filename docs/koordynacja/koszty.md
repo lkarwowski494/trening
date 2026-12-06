@@ -127,5 +127,6 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RD3 session_01BM51ofaUf7SUhXmm3K7Rfr | 07 audytor (recenzja: plyo, mobility_floor, mobility_stand, core_floor) | — (KO-185) | 5,23 | ~25 | 06.12 22:18 → 1715cadc przekazanie 22:40 | — | 4 rodziny wyswietlana; zarchiwizowana 22:42 |
 | RD4 session_01BM51odhKbkWC1YkMe4JojK | 07 audytor (recenzja: curl, triceps) | — (KO-185) | 4,04 | ~22 | 06.12 22:38 → 989dd8c8 przekazanie 22:55 | — | curl, triceps wyswietlana; zarchiwizowana 23:22 |
 | RD5 session_01BM51ofz6TnF3MVxKgCHmHG | 07 audytor (recenzja: delt_raise, rotator_cuff, shrug, dip) | — (KO-185) | 5,69 | ~27 | 06.12 22:40 → de4a4f9a przekazanie 23:02 | — | 4 rodziny wyswietlana, RD5-1→KO-197; zarchiwizowana 23:22 |
-| RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 22:41 → | — | w toku |
+| RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (start nieudany: ref_not_found) | — | 0 | 0 | 06.12 22:41 → 23:54 | — | zarchiwizowana; L-NNN |
+| RD6 session_01BM51odMYyD9WnLYDgiiC9B | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 23:54 → | — | w toku |
 | RK session_01BM51od7RuNSAmWbgY8Rp6H | 08 programista (Snatch Balance, Sumo DL KB — KO-196) | — (KO-185) | — | — | 06.12 22:42 → | — | w toku |
