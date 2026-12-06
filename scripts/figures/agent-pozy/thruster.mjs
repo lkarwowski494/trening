@@ -8,7 +8,10 @@ export const RODZINA = 'thruster';
 const US = Array.from({ length: 12 }, (_, k) => Math.round(k / 11 * 1000) / 1000); /* 12 klatek (maks. kontraktu) co 1/11: dół przysiadu w klatce 4, blokada nad głową w klatce 8 */
 const US_BLAD = [0, 2, 3, 4, 5, 7, 9, 11].map((k) => US[k]); /* kontrakt: błąd ma najwyżej 8 klatek */
 export const WYJATKI = {};
-export const PRZYBLIZENIA = {};
+export const PRZYBLIZENIA = {
+  'Clean and Press': 'przybliżenie domykające pętlę: po wyciśnięciu animacja wraca do startu na podłodze bez rysowania odłożenia sztangi (sposób powrotu między powtórzeniami — otwarte w źródłach; RH1d 06.12.2026)',
+  'Thruster (hantle)': 'uproszczenie: chwyt neutralny (dłonie do siebie) przez cały ruch, także nad głową — przy barkach ustalone źródłami, stała orientacja nad głową bez źródła o obrocie (RH1d 06.12.2026, potwierdza RD)',
+};
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const ZS = 12;
 
@@ -32,7 +35,7 @@ function thrusterRamka(u, { kb, heels = false }) {
   const p = q.p + (P_GORA - 2) * g; const c = klatkaPiersiowa(q.m, p); const sR = c.sh(1), sL = c.sh(-1);
   const rack = (sg) => c.pt(0, kb ? 30 : 22, sg * 16); const gora = (sg, sh) => [GORA_X, sh[1] + Math.sqrt(63.7 ** 2 - (GORA_X - sh[0]) ** 2), sg * 19];
   const mix = (sg, sh) => { const a = rack(sg), z = gora(sg, sh); return a.map((x, i) => lerp(x, z[i], g) + (i === 0 ? OMIJ_TWARZ * 4 * g * (1 - g) : 0)); };
-  const el = (sg) => ({ pole: [0.5, -0.7, sg * 0.45] });
+  const el = (sg) => ({ pole: [0.5, -0.7, sg * 0.45], ...(kb ? {} : { obrot: 0 }) }); /* RH1d (06.12.2026, KO-190; badacz): hantle — chwyt neutralny (dłonie do siebie) przez cały ruch; obrót do nachwytu nad głową bez źródła usunięty (uproszczenie: stała orientacja) */
   const nog = (sg) => ({ a: [0, ay, sg * ZS], pod, rot: 12, pole: [1, 0.1, sg * 0.25] });
   return K({ u, m: q.m, p, head: p * 0.4, R: nog(1), L: nog(-1), hr: { g: mix(1, sR), ...el(1) }, hl: { g: mix(-1, sL), ...el(-1) } });
 }
@@ -44,21 +47,25 @@ function thruster(cw, { kb }) {
 }
 
 /* ---------- clean and press: z podłogi do rack i nad głowę ---------- */
-/** Klucze przebiegu (u, zgięcie kolana k, kąt goleni alfa, pochylenie tułowia p): start z zawisu przy kolanach (rwanie z zawisu) → wyprost → rack (ćwierć przysiadu) → stoję. */
-const KLUCZE = [[0, 50, 8, 40], [0.2, 14, 3, 12], [0.32, 10, 3, 4], [0.46, 40, 12, 8], [0.62, 8, 2, 2], [1, 8, 2, 2]];
+/** Klucze przebiegu (u, zgięcie kolana k, kąt goleni alfa, pochylenie tułowia p): start z podłogi → gryf przy kolanach → wyprost → rack (ćwierć przysiadu) → stoję, wyciskanie.
+ *  RH1d (06.12.2026, KO-190 c.d.; badacz: start z podłogi — 3 źródła szczebla 4): pierwsza klatka — talerze na ziemi (gryf 22,5 cm), gryf nad śródstopiem przy goleni, biodra nieco wyżej niż kolana, plecy proste
+ *  (kolano 100°, goleń 16°, tułów 51° od pionu: wybór z siatki geometrii, biodra 4 cm nad kolanami, gryf ok. 11 cm przed kostką — nad przednią częścią śródstopia, nie nad środkiem stopy (+6,5): bliżej goleń modelu wchodzi w gryf albo biodra idą wysoko nad kolana; przybliżenie do oceny RD). Dawniej start z zawisu przy kolanach. Test: tests/figury-ko182-rh1d.test.ts. */
+const START = [0, 100, 16, 51]; const T0 = 0.15; const OMIJ_KOLANA = 5; /* cm do przodu w środku ciągu z podłogi: gryf mija kolana (3–4 cm: goleń albo udo wchodziły w gryf o 0,4–1,3 cm; 5 cm zalicza, reguła ciezar_blisko na krawędzi — do oceny RD) */ /* odcinek ciągu z podłogi do kolan */
+const KLUCZE = [START, ...[[0, 50, 8, 40], [0.2, 14, 3, 12], [0.32, 10, 3, 4], [0.46, 40, 12, 8], [0.62, 8, 2, 2], [1, 8, 2, 2]].map(([u, ...r]) => [Math.round((T0 + (1 - T0) * u) * 1000) / 1000, ...r])];
+const uP = (u0) => T0 + (1 - T0) * u0; /* dawne u (start z zawisu) → u po dodaniu ciągu z podłogi */
 const klucz = (u) => { for (let i = 1; i < KLUCZE.length; i++) if (u <= KLUCZE[i][0]) { const a = KLUCZE[i - 1], b = KLUCZE[i]; const t = (u - a[0]) / (b[0] - a[0]); return [1, 2, 3].map((j) => lerp(a[j], b[j], e2(t))); } return KLUCZE[KLUCZE.length - 1].slice(1); };
 function cleanRamka(u, { bend = 0 }) {
-  const b = BODY(); const [k, al, p0] = klucz(u); const w2 = clamp01((u - 0.4) / 0.6); const p = p0 + (P_GORA_CP - 2) * w2 + bend * 0.25; const tau = k - al; const ar = al * R, tr = tau * R; const hip = [b.shank * Math.sin(ar) - b.thigh * Math.sin(tr), 7 + b.shank * Math.cos(ar) + b.thigh * Math.cos(tr)];
+  const b = BODY(); const [k, al, p0] = klucz(u); const w2 = clamp01((u - uP(0.4)) / (1 - uP(0.4))); const p = p0 + (P_GORA_CP - 2) * w2 + bend * 0.25; const tau = k - al; const ar = al * R, tr = tau * R; const hip = [b.shank * Math.sin(ar) - b.thigh * Math.sin(tr), 7 + b.shank * Math.cos(ar) + b.thigh * Math.cos(tr)];
   const c = klatkaPiersiowa(hip, p, { bend }); const sR = c.sh(1), sL = c.sh(-1);
-  const w1 = clamp01((u - 0.2) / 0.26);
-  const reka = (sg, sh) => { const z0 = sg * 22; const dzz = 22 - 19; const vis = [sh[0] + 7, sh[1] - Math.sqrt(60 ** 2 - 49 - dzz * dzz), z0]; const rack = c.pt(-4, 18, sg * 16); const gora = [GORA_X, sh[1] + Math.sqrt(62.9 ** 2 - (GORA_X - sh[0]) ** 2), sg * 19];
+  const w1 = clamp01((u - uP(0.2)) / (uP(0.46) - uP(0.2))); const tP = clamp01(u / T0); const dx = lerp(3, 7, e2(tP)) + OMIJ_KOLANA * Math.sin(Math.PI * tP); /* barki nad gryfem na starcie (dłoń 2 cm przed barkiem), w zawisie 7 cm */
+  const reka = (sg, sh) => { const z0 = sg * 22; const dzz = 22 - 19; const vis = [sh[0] + dx, sh[1] - Math.sqrt(60 ** 2 - dx * dx - dzz * dzz), z0]; const rack = c.pt(-4, 18, sg * 16); const gora = [GORA_X, sh[1] + Math.sqrt(62.9 ** 2 - (GORA_X - sh[0]) ** 2), sg * 19];
     const g1 = vis.map((x, i) => lerp(x, rack[i], w1)); return g1.map((x, i) => lerp(x, gora[i], w2) + (i === 0 ? OMIJ_CP * 4 * w2 * (1 - w2) : 0)); };
   const poleL = (sg) => [0, -0.3, sg]; /* łokcie na zewnątrz i lekko w dół w całym ruchu (stały biegun: łokieć nie przeskakuje) */
   const nog = (sg) => ({ a: [0, 7, sg * ZS], pod: 0, rot: 12, pole: [1, 0.1, sg * 0.25] });
   return K({ u, m: hip, p, bend, head: p * 0.4, R: nog(1), L: nog(-1), hr: { g: reka(1, sR), pole: poleL(1) }, hl: { g: reka(-1, sL), pole: poleL(-1) } });
 }
 function cleanPress(cw) {
-  const ok = (u) => cleanRamka(u, {}), zle = (u) => cleanRamka(u, { bend: 30 * Math.sin(Math.PI * clamp01(u / 0.55)) });
+  const ok = (u) => cleanRamka(u, {}), zle = (u) => cleanRamka(u, { bend: 30 * Math.sin(Math.PI * clamp01(u / uP(0.55))) });
   const sprzet = [PODLOGA(-110, 110), { rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }];
   const us = kluczeRownoDroznie(RODZINA, cw, sprzet, ok, 12); const usBlad = [0, 2, 3, 4, 5, 7, 9, 11].map((k) => us[k]);
   const bl = bladZTrajektorii({ cue: 'oly.mis', znacznik: 'back', us: usBlad, ok, zle });

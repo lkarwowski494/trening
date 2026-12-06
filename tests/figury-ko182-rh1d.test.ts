@@ -5,7 +5,7 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { figureSpec, frameAt, viewsOf } from '@/lib/figures/v2';
+import { figureSpec, frameAt, viewsOf, type V3 } from '@/lib/figures/v2';
 
 const US = Array.from({ length: 21 }, (_, i) => i / 20);
 const kadr = (k: string, u: number) => frameAt(figureSpec(k)!, u).sk;
@@ -52,5 +52,22 @@ describe('RH1d (06.12.2026): Side-Lying Quad Stretch — widok z góry (wada rzu
     const sk = kadr('Side-Lying Quad Stretch', 1); const k = sk.legs.R.knee, a = sk.legs.R.ankle; const L = Math.hypot(a[0] - k[0], a[1] - k[1], a[2] - k[2]);
     expect(Math.hypot(a[0] - k[0], a[2] - k[2]) / L).toBeGreaterThanOrEqual(0.95); /* z góry: rzut na x–z */
     expect(Math.abs(a[2] - k[2]) / L).toBeGreaterThanOrEqual(0.5); /* z boku kamera patrzy wzdłuż z */
+  });
+});
+
+describe('RH1d pkt 4 (06.12.2026, KO-190 c.d., badacz: docs/koordynacja/ko-182/pytania-rh1c.md): Clean and Press z podłogi, Thruster (hantle) chwyt neutralny', () => {
+  test('Clean and Press u=0: sztanga na podłodze (talerze na ziemi: gryf na wysokości promienia talerza 22,5 ± 1,5 cm), gryf nad stopą przed przodostopiem (2–12 cm przed kostką; stopa od −6 do +19 cm, środek +6,5 — przybliżenie: bliżej goleń modelu wchodzi w gryf), biodra wyżej niż kolana', () => {
+    const sk = kadr('Clean and Press', 0); const g = sk.arms.R.grip, a = sk.legs.R.ankle;
+    expect(Math.abs(g[1] - 22.5)).toBeLessThanOrEqual(1.5);
+    expect(g[0] - a[0]).toBeGreaterThanOrEqual(2); expect(g[0] - a[0]).toBeLessThanOrEqual(12);
+    expect(sk.pelvis[1]).toBeGreaterThan(sk.legs.R.knee[1]);
+  });
+  test('Clean and Press: potem odbiór na barkach i wyciskanie — w u=1 dłonie nad głową (wyżej niż głowa o ≥ 15 cm)', () => {
+    const sk = kadr('Clean and Press', 1); expect(sk.arms.R.grip[1] - sk.head[1]).toBeGreaterThanOrEqual(15);
+  });
+  test('Thruster (hantle): oś hantla przód–tył (chwyt neutralny, dłonie do siebie) w każdym kadrze — bez obrotu do nachwytu nad głową (uproszczenie: stała orientacja)', () => {
+    for (const u of US) { const db = frameAt(figureSpec('Thruster (hantle)')!, u).props.filter(p => p.k === 'dumbbell') as unknown as { axis?: V3 }[];
+      expect([u, db.length]).toEqual([u, 2]);
+      for (const h of db) expect([u, !!h.axis && Math.abs(h.axis[2]) <= 0.2]).toEqual([u, true]); }
   });
 });
