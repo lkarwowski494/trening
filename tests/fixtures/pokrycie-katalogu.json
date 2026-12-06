@@ -3,24 +3,24 @@
   "razem": {
     "cwiczen": 708,
     "figura": {
-      "v2": 344,
+      "v2": 221,
       "v1": 3,
-      "bezFigury": 361,
-      "daneV2NieWlaczone": 133,
-      "wyjatekBezAnimacji": 116
+      "bezFigury": 484,
+      "daneV2NieWlaczone": 256,
+      "wyjatekBezAnimacji": 181
     },
-    "animowanyBlad": 174,
+    "animowanyBlad": 127,
     "wskazowki": {
       "wlasne": 310,
       "wlasneZBledami": 198,
-      "ogolne": 168,
-      "bezTekstu": 230
+      "ogolne": 129,
+      "bezTekstu": 269
     },
-    "czesteBledyTekst": 357,
+    "czesteBledyTekst": 319,
     "roleMiesni": 513,
-    "pelnaKarta": 308,
-    "pelnaKartaBlad": 162,
-    "recenzjaFigur": 344
+    "pelnaKarta": 199,
+    "pelnaKartaBlad": 121,
+    "recenzjaFigur": 221
   },
   "kartZTekstami": 633,
   "rodziny": {
@@ -79,15 +79,15 @@
     "dip": {
       "status": "ready",
       "cwiczen": 5,
-      "figuraV2": 4,
-      "daneV2NieWlaczone": 1,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 5,
       "v1": 1,
       "wlasne": 2,
-      "ogolne": 2,
-      "bezTekstu": 1,
-      "pelnaKarta": 3,
-      "pelnaKartaBlad": 2,
-      "recenzja": 4
+      "ogolne": 0,
+      "bezTekstu": 3,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "overhead_press": {
       "status": "ready",
@@ -105,28 +105,28 @@
     "row": {
       "status": "ready",
       "cwiczen": 13,
-      "figuraV2": 12,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 12,
       "v1": 0,
       "wlasne": 8,
-      "ogolne": 5,
-      "bezTekstu": 0,
-      "pelnaKarta": 12,
-      "pelnaKartaBlad": 10,
-      "recenzja": 12
+      "ogolne": 0,
+      "bezTekstu": 5,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "cable_row": {
       "status": "ready",
       "cwiczen": 10,
-      "figuraV2": 9,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 9,
       "v1": 0,
       "wlasne": 5,
-      "ogolne": 4,
-      "bezTekstu": 1,
-      "pelnaKarta": 9,
-      "pelnaKartaBlad": 7,
-      "recenzja": 9
+      "ogolne": 0,
+      "bezTekstu": 5,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "pull_up": {
       "status": "ready",
@@ -144,15 +144,15 @@
     "pulldown": {
       "status": "ready",
       "cwiczen": 7,
-      "figuraV2": 7,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 7,
       "v1": 0,
       "wlasne": 6,
-      "ogolne": 1,
-      "bezTekstu": 0,
-      "pelnaKarta": 7,
-      "pelnaKartaBlad": 1,
-      "recenzja": 7
+      "ogolne": 0,
+      "bezTekstu": 1,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "lunge": {
       "status": "ready",
@@ -287,15 +287,15 @@
     "delt_raise": {
       "status": "ready",
       "cwiczen": 38,
-      "figuraV2": 31,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 31,
       "v1": 0,
       "wlasne": 32,
-      "ogolne": 3,
-      "bezTekstu": 3,
-      "pelnaKarta": 31,
-      "pelnaKartaBlad": 5,
-      "recenzja": 31
+      "ogolne": 0,
+      "bezTekstu": 6,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "chest_fly": {
       "status": "ready",
@@ -313,41 +313,41 @@
     "shrug": {
       "status": "ready",
       "cwiczen": 8,
-      "figuraV2": 8,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 8,
       "v1": 0,
       "wlasne": 5,
-      "ogolne": 3,
-      "bezTekstu": 0,
-      "pelnaKarta": 7,
-      "pelnaKartaBlad": 2,
-      "recenzja": 8
+      "ogolne": 0,
+      "bezTekstu": 3,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "rotator_cuff": {
       "status": "ready",
       "cwiczen": 8,
-      "figuraV2": 7,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 7,
       "v1": 0,
       "wlasne": 6,
-      "ogolne": 2,
-      "bezTekstu": 0,
-      "pelnaKarta": 2,
-      "pelnaKartaBlad": 1,
-      "recenzja": 7
+      "ogolne": 0,
+      "bezTekstu": 2,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "core_floor": {
       "status": "ready",
       "cwiczen": 44,
-      "figuraV2": 21,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 21,
       "v1": 0,
       "wlasne": 15,
-      "ogolne": 10,
-      "bezTekstu": 19,
-      "pelnaKarta": 14,
-      "pelnaKartaBlad": 8,
-      "recenzja": 21
+      "ogolne": 0,
+      "bezTekstu": 29,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "core_hang": {
       "status": "ready",
@@ -443,15 +443,15 @@
     "glute_floor": {
       "status": "ready",
       "cwiczen": 7,
-      "figuraV2": 7,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 7,
       "v1": 0,
       "wlasne": 5,
-      "ogolne": 2,
-      "bezTekstu": 0,
-      "pelnaKarta": 7,
-      "pelnaKartaBlad": 5,
-      "recenzja": 7
+      "ogolne": 0,
+      "bezTekstu": 2,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "hip_abd_add": {
       "status": "ready",
@@ -469,28 +469,28 @@
     "mobility_stand": {
       "status": "ready",
       "cwiczen": 36,
-      "figuraV2": 8,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 8,
       "v1": 0,
       "wlasne": 10,
-      "ogolne": 3,
-      "bezTekstu": 23,
-      "pelnaKarta": 8,
+      "ogolne": 0,
+      "bezTekstu": 26,
+      "pelnaKarta": 0,
       "pelnaKartaBlad": 0,
-      "recenzja": 8
+      "recenzja": 0
     },
     "mobility_floor": {
       "status": "ready",
       "cwiczen": 22,
-      "figuraV2": 9,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 9,
       "v1": 0,
       "wlasne": 9,
-      "ogolne": 4,
-      "bezTekstu": 9,
-      "pelnaKarta": 9,
+      "ogolne": 0,
+      "bezTekstu": 13,
+      "pelnaKarta": 0,
       "pelnaKartaBlad": 0,
-      "recenzja": 9
+      "recenzja": 0
     },
     "foam_roll": {
       "status": "planned",
@@ -797,18 +797,18 @@
     }
   },
   "dobre": {
-    "figura.v2": 344,
-    "figura.wAplikacji": 347,
+    "figura.v2": 221,
+    "figura.wAplikacji": 224,
     "figura.zDanymiV2": 477,
-    "animowanyBlad": 174,
+    "animowanyBlad": 127,
     "wskazowki.wlasne": 310,
     "wskazowki.wlasneZBledami": 198,
-    "wskazowki.zTekstem": 478,
-    "czesteBledyTekst": 357,
+    "wskazowki.zTekstem": 439,
+    "czesteBledyTekst": 319,
     "roleMiesni": 513,
-    "pelnaKarta": 308,
-    "pelnaKartaBlad": 162,
-    "recenzjaFigur": 344,
+    "pelnaKarta": 199,
+    "pelnaKartaBlad": 121,
+    "recenzjaFigur": 221,
     "nazwaLokalna.razem": 0,
     "jezyk.pl.kompletne": 633,
     "jezyk.en.kompletne": 633,
