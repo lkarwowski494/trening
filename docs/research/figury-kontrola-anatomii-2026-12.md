@@ -237,10 +237,10 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-ecea792a | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Calf Raise (linki) |
 | v2-c857fea0 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Calf Raise (sztanga) |
 | v2-2c9d923d | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Donkey Calf Raise |
-| v2-6dee5efc | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Dumbbell Seated One-Leg Calf Raise |
+| v2-81ad89e5 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Dumbbell Seated One-Leg Calf Raise |
 | v2-55c636ca | v2 calf_raise (dane pozy) | side | 5 | 21 | 0 | Łydki na stopniu |
 | v2-968ebc4b | v2 calf_raise (dane pozy) | side | 5 | 21 | 0 | Seated Calf Raise |
-| v2-9d834675 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Seated Calf Raise (hantle) |
+| v2-a3aa59f6 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Seated Calf Raise (hantle) |
 | v2-23acd980 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Single Leg Calf Raise |
 | v2-14eabdc2 | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Smith Machine Calf Raise |
 | v2-4903a2fa | v2 calf_raise (dane pozy) | side | 5 | 21 | 1 | Standing Calf Raise |
