@@ -1,0 +1,56 @@
+/*
+ * KO-188 (decyzja właściciela 06.12.2026: każdą pozycję „do sprawdzenia” z recenzji wzrokowej KO-182 rozstrzygamy przed recenzją RD), sesja RH1:
+ * nogi, maszyny, olimpijskie, plyo, rozciąganie. Werdykty i kadry: docs/research/figury-ko182-niepewne-rh1.md. Każdy test na punktach rysunku
+ * (frameAt — ten sam szkielet, który rysuje aplikacja i strona) albo na danych sprzętu.
+ */
+import * as fs from 'fs';
+import * as path from 'path';
+import { frameAt, loopSpan, type FigureSpec } from '@/lib/figures/v2';
+import { kierunkiStawow, kontrolowanaSpec, probkiU } from '@/lib/figures/kontrolaAnatomii';
+import { SIDES } from '@/lib/figures/v2/skeleton';
+
+const POZY_MASZYN = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'lib/figures/v2/poses/leg_machine.json'), 'utf8')).cwiczenia;
+type Sprzet = { rodzaj: string; tryb?: string; punkt?: string; kat?: number };
+
+/* 1. Reguła „kolano nad palcami” (RW1: Back Squat 50°, Goblet 38° — do sprawdzenia). Miara jak w teście sumo (tests/figury-anatomia-ramiona.test.ts, pkt 7):
+ * rzut podudzia na podłogę względem linii stopy. Przegląd wzrokowy 06.12.2026: z przodu kolana nad stopami — grafiki poprawne; liczby RW1 nie odtwarzają się tą miarą. */
+const PRZYSIADY = ['Back Squat', 'Band Squat', 'Barbell Hack Squat', 'Bodyweight Squat', 'Box Squat', 'Box Squat with Bands', 'Box Squat with Chains', 'Cable Squat',
+  'Dip Belt Squat', 'Double Kettlebell Front Squat', 'Dumbbell Squat', 'Front Squat', 'Goblet Squat', 'Landmine Squat', 'One-Arm Overhead Kettlebell Squat', 'Overhead Squat',
+  'Przysiad z pasem (linki)', 'Reverse Band Box Squat', 'Reverse Band Power Squat', 'Smith Machine Squat', 'Squat with Bands', 'Squat with Chains', 'Zercher Squat'];
+
+describe('KO-188 (06.12.2026) RH1: przysiady — kolana w linii palców stóp (sq.kneesToes)', () => {
+  test.each(PRZYSIADY)('%s: rzut podudzia ≤ 20° od linii stopy, gdy kolano zgięte > 30°', (key) => {
+    const spec = kontrolowanaSpec(key) as FigureSpec; expect(spec).toBeTruthy(); const zle: string[] = [];
+    for (const u of probkiU(loopSpan(spec))) { const f = frameAt(spec, u); for (const s of SIDES) {
+      const L = f.sk.legs[s]; if (kierunkiStawow(f.sk, s).kolano.flex < 30) continue;
+      const k = [L.knee[0] - L.ankle[0], L.knee[2] - L.ankle[2]], st = [L.toe[0] - L.heel[0], L.toe[2] - L.heel[2]];
+      if (Math.hypot(k[0], k[1]) < 10) continue; /* podudzie prawie pionowe — kierunek rzutu nieokreślony */
+      let kat = Math.abs(((Math.atan2(k[1], k[0]) - Math.atan2(st[1], st[0])) * 180) / Math.PI); if (kat > 180) kat = 360 - kat;
+      if (kat > 20) zle.push(`u=${u} ${s}: ${kat.toFixed(0)}°`);
+    } }
+    expect(zle).toEqual([]);
+  });
+});
+
+/* 2. Hack Squat, Lying Machine Squat (RW2 55%: „szyna maszyny ukośnie”). Ciało sunie po prostej równoległej do oparcia (karta hack.setup2: plecy na oparciu,
+ * barki pod poduszkami), a sprzęt był dźwignią obrotową z osią przed figurą, zaczepioną w miednicy — ramię przecinało uda. Ma być prowadnica liniowa
+ * (tryb „prosta”, gear.ts: „hack squat”) zaczepiona w barkach, równoległa do oparcia. Pendulum Squat zostaje dźwignią obrotową (wahadło). */
+describe('KO-188 (06.12.2026) RH1: maszyny przysiadu z oparciem — prowadnica równoległa do oparcia, poduszki na barkach', () => {
+  /* Hack Squat: ten sam błąd, poprawka czeka na rozszerzenie zakresu kąta prowadnicy (BENCH_KAT min −45°, oparcie 65° wymaga −65°) — docs/research/figury-ko182-niepewne-rh1.md. */
+  test.each(['Lying Machine Squat'])('%s', (key) => {
+    const sp: Sprzet[] = POZY_MASZYN[key].sprzet; const lawka = sp.find(g => g.rodzaj === 'lawka')!; const d = sp.find(g => g.rodzaj === 'dzwignia')!;
+    expect([d.tryb, d.punkt]).toEqual(['prosta', 'barki']);
+    const r = ((((d.kat ?? 0) + (lawka.kat ?? 0)) % 180) + 180) % 180; expect(Math.min(r, 180 - r)).toBeLessThanOrEqual(3); /* ta sama prosta co oparcie (kąt prowadnicy w schemacie −45…90°) */
+  });
+  test('Pendulum Squat: dźwignia obrotowa (wahadło) bez zmian', () => { expect(POZY_MASZYN['Pendulum Squat'].sprzet.find((g: Sprzet) => g.rodzaj === 'dzwignia').tryb).toBe('obrot'); });
+});
+
+/* 10. Luka pokrycia RW2: ostatnia klatka u=1 widoku z przodu przy szerokich kadrach sztangi wychodziła poza stronę arkusza (rząd flex bez zawijania),
+ * a nagłówek bez kodowania psuł „·” w podpisie. Arkusz: scripts/figures/kontrola-anatomii.mjs (arkuszV2, arkusze). */
+describe('KO-188 (06.12.2026) RH1: arkusz kontroli anatomii pokazuje wszystkie 8 klatek', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'scripts/figures/kontrola-anatomii.mjs'), 'utf8');
+  test('rząd klatek zawija się (flex-wrap), strona ma kodowanie utf-8', () => {
+    expect(src).toMatch(/display:flex;flex-wrap:wrap;gap:6px/);
+    expect(src).toMatch(/<meta charset="utf-8">/);
+  });
+});

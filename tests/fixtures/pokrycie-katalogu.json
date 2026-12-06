@@ -3,24 +3,24 @@
   "razem": {
     "cwiczen": 708,
     "figura": {
-      "v2": 221,
+      "v2": 215,
       "v1": 3,
-      "bezFigury": 484,
-      "daneV2NieWlaczone": 256,
-      "wyjatekBezAnimacji": 181
+      "bezFigury": 490,
+      "daneV2NieWlaczone": 262,
+      "wyjatekBezAnimacji": 183
     },
-    "animowanyBlad": 127,
+    "animowanyBlad": 124,
     "wskazowki": {
       "wlasne": 310,
       "wlasneZBledami": 198,
-      "ogolne": 129,
-      "bezTekstu": 269
+      "ogolne": 126,
+      "bezTekstu": 272
     },
-    "czesteBledyTekst": 319,
+    "czesteBledyTekst": 316,
     "roleMiesni": 513,
-    "pelnaKarta": 199,
-    "pelnaKartaBlad": 121,
-    "recenzjaFigur": 221
+    "pelnaKarta": 193,
+    "pelnaKartaBlad": 118,
+    "recenzjaFigur": 215
   },
   "kartZTekstami": 633,
   "rodziny": {
@@ -170,15 +170,15 @@
     "leg_machine": {
       "status": "ready",
       "cwiczen": 8,
-      "figuraV2": 6,
-      "daneV2NieWlaczone": 0,
+      "figuraV2": 0,
+      "daneV2NieWlaczone": 6,
       "v1": 1,
       "wlasne": 4,
-      "ogolne": 3,
-      "bezTekstu": 1,
-      "pelnaKarta": 6,
-      "pelnaKartaBlad": 3,
-      "recenzja": 6
+      "ogolne": 0,
+      "bezTekstu": 4,
+      "pelnaKarta": 0,
+      "pelnaKartaBlad": 0,
+      "recenzja": 0
     },
     "leg_isolation": {
       "status": "ready",
@@ -797,18 +797,18 @@
     }
   },
   "dobre": {
-    "figura.v2": 221,
-    "figura.wAplikacji": 224,
+    "figura.v2": 215,
+    "figura.wAplikacji": 218,
     "figura.zDanymiV2": 477,
-    "animowanyBlad": 127,
+    "animowanyBlad": 124,
     "wskazowki.wlasne": 310,
     "wskazowki.wlasneZBledami": 198,
-    "wskazowki.zTekstem": 439,
-    "czesteBledyTekst": 319,
+    "wskazowki.zTekstem": 436,
+    "czesteBledyTekst": 316,
     "roleMiesni": 513,
-    "pelnaKarta": 199,
-    "pelnaKartaBlad": 121,
-    "recenzjaFigur": 221,
+    "pelnaKarta": 193,
+    "pelnaKartaBlad": 118,
+    "recenzjaFigur": 215,
     "nazwaLokalna.razem": 0,
     "jezyk.pl.kompletne": 633,
     "jezyk.en.kompletne": 633,

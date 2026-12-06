@@ -70,7 +70,7 @@ function arkuszV2(v2, K, pal, g) {
   for (const e of [undefined, ...bledy]) for (const view of spec.views) {
     const box = v2.boxFor(spec, view, e ? [e] : []); const trail = e ? [] : v2.trailFor(spec, view);
     const cells = (e && spec.static ? Array.from({ length: 8 }, (_, i) => i / 7) : us).map(u => `<div style="text-align:center;font:10px sans-serif">${v2.svgDocument([...v2.shapesAt(spec, u, view, false, e), ...trail], box, pal, 1)}<br>u=${u}</div>`);
-    rows.push(`<div style="font:11px sans-serif;margin:4px 0 0">${view}${e ? ' — poza błędu ' + e : ''}</div><div style="display:flex;gap:6px;align-items:flex-end">${cells.join('')}</div>`);
+    rows.push(`<div style="font:11px sans-serif;margin:4px 0 0">${view}${e ? ' — poza błędu ' + e : ''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end">${cells.join('')}</div>`);
   }
   return rows.join('');
 }
@@ -82,7 +82,7 @@ async function arkusze(eng, wynik, out, wszystkie) {
   const byFam = new Map(); for (const g of lista) { if (!byFam.has(g.rodzina)) byFam.set(g.rodzina, []); byFam.get(g.rodzina).push(g); }
   const pages = [];
   for (const [fam, gs] of byFam) {
-    const html = `<html><body style="margin:8px;background:${tokens.light.surface}">${gs.map(g => `<div style="border-bottom:1px solid #8886;padding:6px 0"><div style="font:bold 12px sans-serif">${esc(g.id)} · ${esc(g.cwiczenia.join(', '))}</div><div style="font:11px sans-serif;color:#a33">${esc(g.znaleziska.map(z => z.id + ': ' + z.opis).join(' · ') || 'bez znalezisk')}</div>${arkuszV2(v2, K, pal, g)}</div>`).join('')}</body></html>`;
+    const html = `<html><head><meta charset="utf-8"></head><body style="margin:8px;background:${tokens.light.surface}">${gs.map(g => `<div style="border-bottom:1px solid #8886;padding:6px 0"><div style="font:bold 12px sans-serif">${esc(g.id)} · ${esc(g.cwiczenia.join(', '))}</div><div style="font:11px sans-serif;color:#a33">${esc(g.znaleziska.map(z => z.id + ': ' + z.opis).join(' · ') || 'bez znalezisk')}</div>${arkuszV2(v2, K, pal, g)}</div>`).join('')}</body></html>`;
     const f = path.join(out, `arkusz-${fam}.html`); fs.writeFileSync(f, html); pages.push(f);
   }
   try {
