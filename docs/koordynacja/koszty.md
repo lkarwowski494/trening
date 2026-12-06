@@ -130,3 +130,4 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (start nieudany: ref_not_found) | — | 0 | 0 | 06.12 22:41 → 23:54 | — | zarchiwizowana; L-NNN |
 | RD6 session_01BM51odMYyD9WnLYDgiiC9B | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 23:54 → | — | w toku |
 | RK session_01BM51od7RuNSAmWbgY8Rp6H | 08 programista (Snatch Balance, Sumo DL KB — KO-196) | — (KO-185) | — | — | 06.12 22:42 → | — | w toku |
+| RD7 session_01BM51ogU2VGnJLfErpr23Rr | 07 audytor (recenzja różnicy Snatch Balance, Sumo DL KB po RK) | — (KO-185) | — | — | 06.12 23:57 → | — | w toku |
