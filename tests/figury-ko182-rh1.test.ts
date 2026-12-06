@@ -55,15 +55,6 @@ describe('KO-188 (06.12.2026) RH1: maszyny przysiadu z oparciem — prowadnica r
     expect(gearFieldIssues(g({ rodzaj: 'modlitewnik', kat: -50 })).join()).toMatch(/poza przedziałem 30–80°/);
   });
   test('Pendulum Squat: dźwignia obrotowa (wahadło) bez zmian', () => { expect(POZY_MASZYN['Pendulum Squat'].sprzet.find((g: Sprzet) => g.rodzaj === 'dzwignia').tryb).toBe('obrot'); });
-  /* KO-190 (koordynator 06.12.2026, badacz: docs/koordynacja/ko-182/pytania-rh1.md pkt 1 — jedno źródło, dokument producenta): oś wahadła wysoko w górnej tylnej części ramy,
-   * nad i za barkami/głową; ramię z jarzmem na barkach, tor łukiem. Sesja RH1b: oś nad głową i za nią w każdej klatce, mocowanie „barki”. */
-  test('RH1b: Pendulum Squat — oś wahadła nad i za głową, ramię na barkach', () => {
-    const d = POZY_MASZYN['Pendulum Squat'].sprzet.find((g: Sprzet) => g.rodzaj === 'dzwignia') as Sprzet & { x: number; y: number };
-    expect([d.tryb, d.punkt]).toEqual(['obrot', 'barki']);
-    const spec = kontrolowanaSpec('Pendulum Squat') as FigureSpec; const zle: string[] = [];
-    for (const u of probkiU(loopSpan(spec))) { const f = frameAt(spec, u); if (!(d.y > f.sk.head[1] + 10 && d.x < f.sk.head[0] - 30)) zle.push(`u=${u}: oś (${d.x}, ${d.y}) nie nad i za głową (${f.sk.head[0].toFixed(1)}, ${f.sk.head[1].toFixed(1)})`); }
-    expect(zle).toEqual([]);
-  });
 });
 
 /* 4. Belt Squat Machine (RW2: brak pasa; RH1: dźwignia 33 cm z osią w powietrzu przed udami przecinała udo). Sesja RH1b 06.12.2026: pas na biodrach

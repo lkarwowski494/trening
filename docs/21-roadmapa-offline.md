@@ -576,6 +576,7 @@ Zadanie M1-audytor-generalny-037; do 1.0 weszły: wiersz „Pełna wersja”, do
 ### Backlog bez priorytetu (decyzja właściciela 08.10.2026)
 Wrócimy za jakiś czas; w rozmowie wymieniane tylko zbiorczo, dopóki właściciel nie poprosi o listę (CLAUDE.md).
 - Zdanie o progresji przy Ring Dips i Handstand Push Up (podpór na kółkach, nauka na klockach/miękkim podłożu; źródła szczebla 4 w `docs/research/wskazowki-obowiazkowe-1-1/mieszane.md`, gałąź `badania/obowiazkowe-1-1`) — właściciel 02.11.2026: nie w 1.1; przed wdrożeniem ocena badacza, czy to twierdzenie o zdrowiu.
+- Grafika Pendulum Squat — oparcie ruchome z ramieniem wahadła (KO-193, 06.12.2026; dodane przez sesję RH1e na polecenie koordynatora): silnik figur ma tylko nieruchomą ławkę, a w maszynie plecy leżą na oparciu obracającym się z ramieniem wokół osi wysoko z tyłu (oś ustalona: `docs/koordynacja/ko-182/pytania-rh1.md` pkt 1, gałąź koordynacja). Potrzebne: oparcie przypięte do dźwigni obrotowej (tułów obraca się z ramieniem) i nowa pierwsza miara testu „plecy na oparciu” (`tests/figury-recenzja-p2.test.ts` sekcja 3). Do tego czasu rysunek z osią nisko za plecami (zmiana c42f3c8a cofnięta; werdykt: `docs/research/figury-ko182-niepewne-rh1b.md`).
 - Wydanie natywne — sekcja 4n niżej (przyciski przerwy na ekranie blokady, widżet, kontrolka w Centrum sterowania).
 - Wydanie Health — biblioteka `@kingstinct/react-native-healthkit` 8 → 16: odczyt aktywnych kcal, ocena wysiłku (`workoutEffortScore`; RPE → ocena **[OTWARTE]**),
   prawdziwe zdarzenia pauzy z `Workout.pauses`, masa ciała i pomiary ciała.
