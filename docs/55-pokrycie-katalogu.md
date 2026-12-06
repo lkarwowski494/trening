@@ -13,21 +13,21 @@ angielski tekst zastępczy nie liczy się jako przekład.
 
 | Co | Ćwiczeń | Udział |
 |---|---:|---:|
-| Figura v2 w aplikacji (rodzina gotowa) | 221 | 31,2% |
+| Figura v2 w aplikacji (rodzina gotowa) | 215 | 30,4% |
 | Figura v1 w aplikacji (bez v2) | 3 | 0,4% |
-| Bez figury w aplikacji | 484 | 68,4% |
-| — z czego: dane póz v2 są, rodzina jeszcze niewłączona | 256 | 36,2% |
-| — z czego: wyjątek bez animacji (brak źródła techniki, powód w danych) | 181 | 25,6% |
-| Animowany błąd | 127 | 17,9% |
+| Bez figury w aplikacji | 490 | 69,2% |
+| — z czego: dane póz v2 są, rodzina jeszcze niewłączona | 262 | 37% |
+| — z czego: wyjątek bez animacji (brak źródła techniki, powód w danych) | 183 | 25,8% |
+| Animowany błąd | 124 | 17,5% |
 | Własne wskazówki (źródłowe) | 310 | 43,8% |
 | — z czego z częstymi błędami | 198 | 28% |
-| Zestaw ogólny wskazówek wzorca ruchu | 129 | 18,2% |
-| Bez tekstu wskazówek | 269 | 38% |
-| Częste błędy (własne albo zestaw ogólny) | 319 | 45,1% |
+| Zestaw ogólny wskazówek wzorca ruchu | 126 | 17,8% |
+| Bez tekstu wskazówek | 272 | 38,4% |
+| Częste błędy (własne albo zestaw ogólny) | 316 | 44,6% |
 | Role mięśni | 513 | 72,5% |
-| **Pełna karta** | 199 | 28,1% |
-| **Pełna karta + błąd** | 121 | 17,1% |
-| Figura z aktualną recenzją ruchu (bramka 4) | 221 | 31,2% |
+| **Pełna karta** | 193 | 27,3% |
+| **Pełna karta + błąd** | 118 | 16,7% |
+| Figura z aktualną recenzją ruchu (bramka 4) | 215 | 30,4% |
 
 ## Cele wersji
 
@@ -41,15 +41,15 @@ Cel osiągnięty: **nie** (38 z 47 liczb).
 
 | Metryka | Cel | Stan | Brakuje |
 |---|---:|---:|---:|
-| figura v2 w aplikacji | 528 | 221 | 307 |
-| figura w aplikacji (v2 albo v1) | 531 | 224 | 307 |
+| figura v2 w aplikacji | 528 | 215 | 313 |
+| figura w aplikacji (v2 albo v1) | 531 | 218 | 313 |
 | ćwiczenia z danymi figury v2 (włączonymi albo nie) | 534 | 477 | 57 |
-| animowany błąd | 274 | 127 | 147 |
-| wskazówki (własne lub zestaw ogólny) | 570 | 439 | 131 |
-| częste błędy (tekst) | 443 | 319 | 124 |
+| animowany błąd | 274 | 124 | 150 |
+| wskazówki (własne lub zestaw ogólny) | 570 | 436 | 134 |
+| częste błędy (tekst) | 443 | 316 | 127 |
 | role mięśni | 586 | 513 | 73 |
-| pełna karta | 523 | 199 | 324 |
-| figura z aktualną recenzją ruchu | 528 | 221 | 307 |
+| pełna karta | 523 | 193 | 330 |
+| figura z aktualną recenzją ruchu | 528 | 215 | 313 |
 
 ## Rodziny ruchu
 
@@ -84,7 +84,7 @@ Cel osiągnięty: **nie** (38 z 47 liczb).
 | `foam_roll` | do zrobienia | 10 | 0 | 0 | 0 | 8 | 0 | 2 | 0 | 0 |
 | `strongman` | gotowa | 10 | 0 | 1 | 0 | 1 | 0 | 9 | 0 | 0 |
 | `hip_abd_add` | gotowa | 8 | 4 | 0 | 0 | 1 | 4 | 3 | 4 | 4 |
-| `leg_machine` | gotowa | 8 | 6 | 0 | 1 | 4 | 3 | 1 | 6 | 6 |
+| `leg_machine` | gotowa | 8 | 0 | 6 | 1 | 4 | 0 | 4 | 0 | 0 |
 | `rotator_cuff` | gotowa | 8 | 0 | 7 | 0 | 6 | 0 | 2 | 0 | 0 |
 | `shrug` | gotowa | 8 | 0 | 8 | 0 | 5 | 0 | 3 | 0 | 0 |
 | `carry` | gotowa | 7 | 7 | 0 | 0 | 2 | 5 | 0 | 5 | 7 |
@@ -143,15 +143,15 @@ Kart z tekstami (wskazówki albo role mięśni): **633**. „Komplet” = karta 
 
 ## Ćwiczenia najbliżej pełnej karty
 
-Pełnych kart: 199 (z błędem: 121). Poniżej ćwiczenia, którym brakuje jednego elementu pełnej karty (grupy dłuższe niż 25 — tylko liczba).
+Pełnych kart: 193 (z błędem: 118). Poniżej ćwiczenia, którym brakuje jednego elementu pełnej karty (grupy dłuższe niż 25 — tylko liczba).
 
 - Brakuje tylko: wskazówki (własne albo zrecenzowany zestaw ogólny) — 2: Crucifix, Smith Machine Shoulder Press
-- Brakuje tylko: figura v2 w aplikacji — 188
+- Brakuje tylko: figura v2 w aplikacji — 191
 - Brakuje tylko: role mięśni — 18: Backward Medicine Ball Throw, Barbell Rollout from Bench, Double Kettlebell Front Rack Carry, Medicine Ball Scoop Throw, Medicine Ball Slam, Mountain Climbers, One-Arm Medicine Ball Slam, Overhead Carry (hantle), Plank, Plank Shoulder Taps, Rollout (sztanga), Scapular Pull-Up, Sled Drag (Harness), Sled Push, Standing Barbell Rollout, Standing Two-Arm Overhead Throw, Suspended Fallout, Wall Ball
 
 | Brakujących elementów pełnej karty | Ćwiczeń |
 |---:|---:|
-| 0 | 199 |
-| 1 | 208 |
-| 2 | 228 |
+| 0 | 193 |
+| 1 | 211 |
+| 2 | 231 |
 | 3 | 73 |
