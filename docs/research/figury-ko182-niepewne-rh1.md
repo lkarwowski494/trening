@@ -29,3 +29,5 @@ Stan: część pozycji rozstrzygnięta, reszta w „Zostało” (sesja kończy p
 - Pkt 9: Single Leg Hip Thrust — znacznik toru pod ciałem (kosmetyka arkusza) — nie obejrzane.
 - Pkt 10: pozostałe rodziny RH1 ze sztangą szeroko (olympic, lunge, calf_raise, thruster, plyo) — obejrzeć u=1 z przodu na nowych arkuszach.
 - Poprawki otwarte: Hack Squat (zakres kąta prowadnicy — wspólny plik), Belt Squat Machine (pas/dźwignia), siedzące wspięcia (stopa przednią częścią na podwyższeniu, rozciągnięcie w dole).
+- Pkt 11 (koordynator 06.12.2026, regresja po RE f1d5d97f, BŁĄD): Clean Shrug / Snatch Shrug — uniesienie barków zaczyna się przed u=0,9 (`tests/figury-olympic-przygotowanie`); naprawić pozę/parametryzację u, bez zmiany założeń testu.
+- Pkt 12 (jw., BŁĄD): Block Power Clean — staw kąta knee zamiast hip (`tests/figures-v2-olympic-petla`); naprawić dane, bez zmiany testu.
