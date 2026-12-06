@@ -15,11 +15,13 @@ import { BODY, SIDES } from './skeleton';
 
 const r2 = (x: number): number => Math.round(x * 100) / 100;
 const v3 = (v: V3): V3 => [r2(v[0]), r2(v[1]), r2(v[2])];
+/** Biegun łokcia z dokładnością 0,001: biegun sztangi na plecach zależy od pochylenia tułowia (KO-183, 03.12.2026), zaokrąglenie do 0,01 przesuwało łokieć przykładu o 0,9 mm względem rigu. */
+const v3p = (v: V3): V3 => v.map(x => Math.round(x * 1000) / 1000) as V3;
 const headDefault = (p: PoseIn): number => p.headPitch ?? Math.max(-20, Math.min(60, p.trunkPitch * 0.4));
 /** Poza rigu → klatka kontraktu (wartości domyślne jawnie, zaokrąglenie do 0,01). */
 export function keyFrameOf(p: PoseIn, u: number): KeyFrame {
   const leg = (s: Side) => { const l = p.legs[s]; const toe = l.toeOut ?? 10; return { kostka: v3(l.ankle), podbicie: r2(l.footPitch ?? 0), rotacjaStopy: r2(toe), odchylenieKolana: r2(l.kneeOut ?? toe * 2) }; };
-  const arm = (s: Side) => { const a = p.arms[s]; return { chwyt: v3(a.grip), ...(a.elbowPole ? { biegunLokcia: v3(a.elbowPole) } : {}), ...(a.lower !== undefined ? { dolnaCzesc: r2(a.lower) } : {}) }; };
+  const arm = (s: Side) => { const a = p.arms[s]; return { chwyt: v3(a.grip), ...(a.elbowPole ? { biegunLokcia: v3p(a.elbowPole) } : {}), ...(a.lower !== undefined ? { dolnaCzesc: r2(a.lower) } : {}) }; };
   return { u: r2(u), miednica: v3(p.pelvis), pochylenieTulowia: r2(p.trunkPitch), zgiecieKregoslupa: r2(p.spineBend ?? 0), pochylenieGlowy: r2(headDefault(p)), nogi: { R: leg('R'), L: leg('L') }, rece: { R: arm('R'), L: arm('L') } };
 }
 const dv = (a: V3, b: V3): V3 | undefined => { const d: V3 = [r2(b[0] - a[0]), r2(b[1] - a[1]), r2(b[2] - a[2])]; return d.some(x => x !== 0) ? d : undefined; };
