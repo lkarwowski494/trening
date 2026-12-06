@@ -45,3 +45,14 @@ export function legFK(K: number, rule: ShinRule, ankle: V3, dz = 0): { knee: V3;
   return { knee, hip, sigma };
 }
 
+
+/** RK (KO-196, 06.12.2026): kierunek kolana (°) zależny od zgięcia — `kneeOut` przy zgięciu ≥ `kneeOutTop.k[1]`, `kneeOutTop.deg` przy ≤ `k[0]`, liniowo pomiędzy; bez `kneeOutTop` = stały `kneeOut`.
+ * Szeroki rozstaw (sumo): prostująca się noga kładzie kolano na linii biodro–kostka, przyśrodkowo od osi stopy, więc przy wstawaniu kolano musi „celować” bardziej na zewnątrz niż w dole.
+ * Zgięcie z odległości biodro–kostka (nie zależy od kierunku kolana); biodro jak w legJoints (miednica ± BODY.hipHalf). */
+export type KneeOutTop = { deg: number; k: [number, number] };
+export function kneeOutAt(p: { kneeOut?: number; kneeOutTop?: KneeOutTop }, pel: V3, s: Side, ankles: Record<Side, V3>): number | undefined {
+  const ankle = ankles[s]; if (!p.kneeOutTop || p.kneeOut === undefined) return p.kneeOut;
+  const hip: V3 = [pel[0], pel[1], (s === 'R' ? 1 : -1) * BODY.hipHalf]; const d = Math.hypot(hip[0] - ankle[0], hip[1] - ankle[1], hip[2] - ankle[2]);
+  const flex = 180 - Math.acos(clamp((BODY.thigh ** 2 + BODY.shank ** 2 - d * d) / (2 * BODY.thigh * BODY.shank), -1, 1)) * 180 / Math.PI;
+  const [k0, k1] = p.kneeOutTop.k; return p.kneeOut + (p.kneeOutTop.deg - p.kneeOut) * clamp((k1 - flex) / (k1 - k0), 0, 1);
+}
