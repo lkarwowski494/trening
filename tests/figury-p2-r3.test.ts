@@ -100,12 +100,14 @@ describe('5. U-L1: widoki na poziomie ćwiczenia (suwnice tylko z boku), zgodnie
     expect(viewsOf('Hack Squat', 'leg_machine')).toEqual(['side', 'front']); expect(viewsOf('Pendulum Squat', 'leg_machine')).toEqual(['side', 'front']);
     for (const f of FAMILIES) expect(viewsOf('Nieistniejące ćwiczenie', f.id)).toEqual(f.views);
   });
-  test('wyjątki widoków ćwiczeń są jawne: tylko suwnice, z powodem, i tylko podzbiór widoków rodziny', () => {
+  test('wyjątki widoków ćwiczeń są jawne: suwnice i podzbiory, z powodem, i tylko podzbiór widoków rodziny (poza jawnymi rozszerzeniami)', () => {
     /* rozszerzenie widoków (28.10.2026, recenzja treści plyo/sanie Z3): Wall Ball dostaje widok z przodu, bo błąd „kolana do środka” widać tylko z przodu; reszta rodziny sled_throw zostaje z boku */
     /* The Straddle (KO-182 „1B”, 03.12.2026): rozkrok widać tylko z przodu (recenzja wzrokowa RW4) */
     /* Side-Lying Quad Stretch (RH1d, KO-188, 06.12.2026): widok z góry — zgięcie kolana leżąc na boku idzie wzdłuż osi kamery z boku */
     const ROZSZERZENIA = ['Wall Ball', 'The Straddle', 'Side-Lying Quad Stretch']; const DODANY: Record<string, 'front' | 'top'> = { 'Side-Lying Quad Stretch': 'top' };
-    expect(Object.keys(EXERCISE_VIEWS).sort()).toEqual([...SUWNICE, ...ROZSZERZENIA].sort());
+    /* High Cable Curl (KO-188, 06.12.2026): tylko z przodu — z boku ramiona idą wzdłuż linii wzroku (pozycje niepewne RH2, tests/figury-anatomia-rh2.test.ts) */
+    const PODZBIORY = ['High Cable Curl'];
+    expect(Object.keys(EXERCISE_VIEWS).sort()).toEqual([...SUWNICE, ...PODZBIORY, ...ROZSZERZENIA].sort());
     for (const [cw, v] of Object.entries(EXERCISE_VIEWS)) { expect(v.reason.length).toBeGreaterThan(20); if (!ROZSZERZENIA.includes(cw)) for (const x of v.views) expect(FAMILY[v.family].views).toContain(x); expect(cw.length).toBeGreaterThan(0); }
     for (const cw of ROZSZERZENIA) expect(EXERCISE_VIEWS[cw].views).toEqual([...FAMILY[EXERCISE_VIEWS[cw].family].views, DODANY[cw] ?? 'front']);
   });
