@@ -87,7 +87,10 @@ function ciag(o) {
     W.push(ext({ pitch: e.pitch, shrug: SHRUG, A: stopa(PE, 0.1, 1), bar: bar((sn ? 96 : 91) - 2.1, 18.5) })); /* wzruszenie na końcu: palce na podłodze (≤ 1 cm) */
     for (const w of W) w.shrug = w.shrug ?? 0; /* pole uniesienieBarkow w każdej klatce (brak pola = wartość z najbliższej klatki, nie zero) */
   }
-  for (const w of W) if (w !== e && w.ra.pole[1] === -1) w.ra.pole = POLE_CIAG; /* KO-182: ciąg (ręce proste) — łokieć w tył i na zewnątrz; klatka wyprostu bez zmian (obrót pod sztangę) */
+  const iE = W.indexOf(e);
+  for (const [i, w] of W.entries()) if (i < iE && w.ra.pole[1] === -1) w.ra.pole = POLE_CIAG; /* KO-182: ciąg (ręce proste) — łokieć w tył i na zewnątrz; klatka wyprostu bez zmian (obrót pod sztangę) */
+  /* RH1c (06.12.2026): klatki PO wyproście (wzruszenie barków w ciągu i wzruszeniu) mają biegun łokcia klatki wyprostu — zmiana bieguna między wyprostem a wzruszeniem
+   * (f1d5d97f) dokładała drogę łokcia w ostatnim odcinku, przesuwała klatkę wyprostu wcześniej (u 0,83 / 0,73) i uniesienie barków zaczynało się przed u = 0,9 (test olympic poprawka 2). */
   return W;
 }
 
@@ -152,7 +155,7 @@ const wLocieZ = (W, gl, nad) => {
   W.splice(W.length - 1, 0, m, l);
 };
 const LOT_PRZOD = 3; /* wysokość palców przedniej stopy w locie nad podłogą (cm) */
-function zarzut(cw, o) { const W = ciag({ ...o, koniec: 'rack' }); podSztanga(W, lapRack(o.glebokosc)); wLocieZ(W, o.glebokosc, false); return gotowe(cw, sprzetDla(o.start), W); }
+function zarzut(cw, o) { const W = ciag({ ...o, koniec: 'rack' }); podSztanga(W, lapRack(o.glebokosc, o.lap)); wLocieZ(W, o.glebokosc, false); return gotowe(cw, sprzetDla(o.start), W); }
 function rwanie(cw, o) { const W = ciag({ ...o, chwyt: 'szeroki', koniec: 'rack' }); podSztangeNad(W, lapNad(o.glebokosc, 40), 40); wLocieZ(W, o.glebokosc, true); return gotowe(cw, sprzetDla(o.start), W); }
 function ciagi(cw, o) { return gotowe(cw, SPRZ(), ciag({ ...o, start: 'podloga', koniec: 'wyprost' })); }
 function wzruszenie(cw, o) { const W = ciag({ ...o, start: 'zawis', koniec: 'wzrus' }); return gotowe(cw, SPRZ(), W); }
@@ -226,7 +229,10 @@ export function generuj() {
   G['Split Clean'] = () => zarzut('Split Clean', { start: 'podloga', glebokosc: 'split' });
   G['Hang Clean'] = () => zarzut('Hang Clean', { start: 'zawis', glebokosc: 'pelny' });
   G['Block Clean'] = () => zarzut('Block Clean', { start: 'bloki', glebokosc: 'pelny' });
-  G['Block Power Clean'] = () => zarzut('Block Power Clean', { start: 'bloki', glebokosc: 'power' });
+  /* RH1c (06.12.2026): przyjęcie w płytkim przysiadzie (karta olympic.powerMove: nie niżej niż do równoległego ud) z kolanem 74° zamiast 78°. Przy 78° zakres kolana (75,0°)
+   * wyprzedzał zakres biodra (74,2°) o 0,8° i rysunek mierzył kolano zamiast biodra (test figures-v2-olympic-petla). Uwaga dla RD: na górze ciągu biodro zostaje zgięte ok. 8°
+   * (kolano ok. 2°), a karta olympic.triple mówi „pełny wyprost” — zmiana wspólnej klatki wyprostu łamie regułę rece_proste_do_wyprostu w kilku ćwiczeniach rodziny (próba RH1c: al 5 i 3 — 8 i 17 z 24 pozy nieważne). */
+  G['Block Power Clean'] = () => zarzut('Block Power Clean', { start: 'bloki', glebokosc: 'power', lap: { k: 74 } });
   G['Barbell Snatch'] = () => rwanie('Barbell Snatch', { start: 'podloga', glebokosc: 'pelny' });
   G['Power Snatch'] = () => rwanie('Power Snatch', { start: 'podloga', glebokosc: 'power' });
   G['Split Snatch'] = () => rwanie('Split Snatch', { start: 'podloga', glebokosc: 'split' });
