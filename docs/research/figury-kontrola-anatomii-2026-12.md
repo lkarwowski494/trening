@@ -188,7 +188,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | Grafika | Źródło | Widoki | Klatki kluczowe | Próbki | Pozy błędów | Ćwiczenia |
 |---|---|---|---:|---:|---:|---|
 | v2-64f29661 | v2 back_extension (dane pozy) | side | 5 | 21 | 0 | Back Extension |
-| v2-aee6980d | v2 back_extension (dane pozy) | side | 5 | 21 | 0 | Lower Back Curl |
+| v2-328b2764 | v2 back_extension (dane pozy) | side | 5 | 21 | 0 | Lower Back Curl |
 | v2-4eb10a3b | v2 back_extension (dane pozy) | side | 12 | 21 | 0 | Reverse Hyperextension |
 | v2-940d95cc | v2 bench_press (rig) | side, top | rig | 21 | 1 | Band Bench Press |
 | v2-762b754d | v2 bench_press (rig) | side, top | rig | 21 | 1 | Barbell Guillotine Bench Press |
@@ -325,7 +325,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-9e48f97c | v2 curl (dane pozy) | side, front | 5 | 21 | 1 | EZ Bar Curl |
 | v2-931816e5 | v2 curl (dane pozy) | side, front | 5 | 21 | 1 | Hammer Curl |
 | v2-0ffcc61d | v2 curl (dane pozy) | side, front | 5 | 21 | 1 | Hammer Curl (linki) |
-| v2-4baaf836 | v2 curl (dane pozy) | side, front | 5 | 21 | 0 | High Cable Curl |
+| v2-19719e31 | v2 curl (dane pozy) | front | 5 | 21 | 0 | High Cable Curl |
 | v2-0b6bee7d | v2 curl (dane pozy) | side, front | 5 | 21 | 1 | Incline Curl (hantle) |
 | v2-3035228f | v2 curl (dane pozy) | side, front | 5 | 21 | 1 | Incline Hammer Curl |
 | v2-4449ad42 | v2 curl (dane pozy) | side, front | 5 | 21 | 0 | Lying Cable Curl |
@@ -381,17 +381,17 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-55ab9554 | v2 dip (dane pozy) | side, front | 5 | 21 | 0 | Dip Machine |
 | v2-398f527c | v2 dip (dane pozy) | side, front | 5 | 21 | 0 | Ring Dips |
 | v2-3080a8a5 | v2 dip (dane pozy) | side, front | 5 | 21 | 0 | Triceps Dip |
-| v2-05a8d363 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Barbell Reverse Wrist Curl |
-| v2-9362432e | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Barbell Wrist Curl |
+| v2-6be6485d | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Barbell Reverse Wrist Curl |
+| v2-d24dfb69 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Barbell Wrist Curl |
 | v2-023a0431 | v2 forearm (dane pozy) | side | 9 | 21 | 0 | Behind-the-Back Barbell Wrist Curl |
-| v2-817a4d96 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Cable Wrist Curl |
-| v2-437b24d0 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Pronation |
-| v2-09caf474 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Supination |
-| v2-0a809aee | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Reverse Wrist Curl |
-| v2-d74c8604 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Wrist Curl |
+| v2-b8b940ad | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Cable Wrist Curl |
+| v2-fe6706f3 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Pronation |
+| v2-a6081907 | v2 forearm (dane pozy) | side | 5 | 21 | 0 | Dumbbell Lying Supination |
+| v2-3c48e90b | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Reverse Wrist Curl |
+| v2-54c92c27 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | One-Arm Dumbbell Wrist Curl |
 | v2-5f5eb316 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Reverse Plate Curls |
-| v2-a9ddcf07 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Reverse Wrist Curl (hantle) |
-| v2-6e8381b3 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Wrist Curl (hantle) |
+| v2-1b137346 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Reverse Wrist Curl (hantle) |
+| v2-e2ee4e34 | v2 forearm (dane pozy) | side | 5 | 21 | 1 | Wrist Curl (hantle) |
 | v2-d9d5cfdd | v2 glute_floor (dane pozy) | side, front | 5 | 21 | 1 | Cable Kickback |
 | v2-ad1883b4 | v2 glute_floor (dane pozy) | side, front | 5 | 21 | 0 | Clamshell |
 | v2-2bd3cc76 | v2 glute_floor (dane pozy) | side, front | 5 | 21 | 1 | Donkey Kick |
@@ -470,7 +470,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-dccd20d7 | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 2 | Belt Squat Machine |
 | v2-779e7cdc | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 0 | Hack Squat |
 | v2-a13ebdd8 | v2 leg_machine (dane pozy) | side | 5 | 21 | 0 | Leg Press |
-| v2-2987e218 | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 1 | Lying Machine Squat |
+| v2-454877ba | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 1 | Lying Machine Squat |
 | v2-2587cc3d | v2 leg_machine (dane pozy) | side, front | 5 | 21 | 1 | Pendulum Squat |
 | v2-f0898c65 | v2 leg_machine (dane pozy) | side | 5 | 21 | 0 | Single Leg Press |
 | v2-ad419fc0 | v2 lunge (dane pozy) | side, front | 9 | 21 | 1 | Barbell Side Split Squat |
@@ -500,7 +500,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-2c9eacfd | v2 mobility_floor (dane pozy) | side | 2 | 1 | 0 | Kneeling Hip Flexor Stretch |
 | v2-3c98ea27 | v2 mobility_floor (dane pozy) | side | 2 | 1 | 0 | Seated Calf Stretch |
 | v2-5a937c29 | v2 mobility_floor (dane pozy) | side | 2 | 1 | 0 | Seated Floor Hamstring Stretch |
-| v2-720ab850 | v2 mobility_floor (dane pozy) | side | 2 | 1 | 0 | Side-Lying Quad Stretch |
+| v2-0b5e1bd5 | v2 mobility_floor (dane pozy) | side, top | 2 | 1 | 0 | Side-Lying Quad Stretch |
 | v2-5833bdb4 | v2 mobility_floor (dane pozy) | side | 2 | 1 | 0 | Supine Hamstring Stretch |
 | v2-e7d01e90 | v2 mobility_floor (dane pozy) | side, front | 2 | 1 | 0 | The Straddle |
 | v2-29c3db7f | v2 mobility_stand (dane pozy) | side, front | 2 | 1 | 0 | Chin To Chest Stretch |
@@ -513,12 +513,12 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-065e8416 | v2 mobility_stand (dane pozy) | side, front | 2 | 1 | 0 | Wall Calf Stretch |
 | v2-0f2b4967 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Barbell Snatch |
 | v2-23f30da5 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Block Clean |
-| v2-571fdd54 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Block Power Clean |
+| v2-9b96755c | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Block Power Clean |
 | v2-2d9a9798 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Block Power Snatch |
 | v2-a7859761 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Block Snatch |
 | v2-5a68d83e | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Clean |
 | v2-a0d2e907 | v2 olympic (dane pozy) | side | 20 | 21 | 0 | Clean and Jerk |
-| v2-b6d00d59 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Clean Pull |
+| v2-ccec6da7 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Clean Pull |
 | v2-8bfb662b | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Hang Clean |
 | v2-6fb2804f | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Hang Snatch |
 | v2-62c9cd55 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Jerk Balance |
@@ -528,7 +528,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-cc415a52 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Power Jerk |
 | v2-1f8c0252 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Power Snatch |
 | v2-2aa4c788 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Snatch Balance |
-| v2-805327a1 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Snatch Pull |
+| v2-f10a3c31 | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Snatch Pull |
 | v2-44cf51bf | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Split Clean |
 | v2-e6b33cba | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Split Jerk |
 | v2-e5302b2e | v2 olympic (dane pozy) | side | 12 | 21 | 0 | Split Snatch |
@@ -562,7 +562,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-180c6270 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Broad Jump |
 | v2-2b03274b | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Depth Jump |
 | v2-5d133db6 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Double Leg Butt Kick |
-| v2-f59d1e83 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Dumbbell Seated Box Jump |
+| v2-422511d4 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Dumbbell Seated Box Jump |
 | v2-6a47a192 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Frog Hops |
 | v2-76043073 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Front Cone Hops |
 | v2-1a13ae62 | v2 plyo (dane pozy) | side, front | 12 | 21 | 0 | Jump Squat |
@@ -591,12 +591,12 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-606cb12f | v2 pull_up (dane pozy) | side, front | 3 | 21 | 1 | Scapular Pull-Up |
 | v2-98389761 | v2 pull_up (dane pozy) | side, front | 6 | 21 | 1 | Side To Side Chins |
 | v2-918f18f1 | v2 pull_up (dane pozy) | side, front | 6 | 21 | 1 | Wide-Grip Rear Pull-Up |
-| v2-042477b7 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Close-Grip Front Lat Pulldown |
+| v2-13a17ec1 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Close-Grip Front Lat Pulldown |
 | v2-cc52c176 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Full Range-Of-Motion Lat Pulldown |
 | v2-6b18b2d4 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Lat Pulldown |
 | v2-51b2ddc0 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Single Arm Lat Pulldown |
 | v2-f99e9812 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Straight Arm Pulldown |
-| v2-642a9626 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Underhand Lat Pulldown |
+| v2-beafaa84 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Underhand Lat Pulldown |
 | v2-12d67923 | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | V-Bar Pulldown |
 | v2-bf9f4c9f | v2 pulldown (dane pozy) | side, front | 9 | 21 | 0 | Wide-Grip Pulldown Behind The Neck |
 | v2-580a7697 | v2 pushup_plank (dane pozy) | side, front | 9 | 21 | 1 | Barbell Rollout from Bench |
@@ -677,9 +677,9 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-b5d21cbd | v2 squat (rig) | side, front | rig | 1 | 0 | Wall Sit |
 | v2-bc41eb23 | v2 squat (rig) | side, front | rig | 21 | 2 | Zercher Squat |
 | v2-30483bf5 | v2 strongman (dane pozy) | side | 12 | 21 | 0 | Yoke Walk |
-| v2-bfa9d870 | v2 thruster (dane pozy) | side | 12 | 21 | 1 | Clean and Press |
+| v2-dbd31918 | v2 thruster (dane pozy) | side | 12 | 21 | 1 | Clean and Press |
 | v2-e0d1de86 | v2 thruster (dane pozy) | side | 12 | 21 | 1 | Kettlebell Thruster |
-| v2-927aac8a | v2 thruster (dane pozy) | side | 12 | 21 | 1 | Thruster (hantle) |
+| v2-3dccbe98 | v2 thruster (dane pozy) | side | 12 | 21 | 1 | Thruster (hantle) |
 | v2-b66bacf5 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Band Overhead Triceps Extension |
 | v2-34e33921 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Band Skull Crusher |
 | v2-7de751a9 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Cable Incline Triceps Extension |
@@ -691,7 +691,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-dc174045 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Dumbbell One-Arm Triceps Extension |
 | v2-6a4b3743 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Incline Barbell Triceps Extension |
 | v2-2d03b927 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Kettlebell Overhead Triceps Extension |
-| v2-b2ac8310 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Kneeling Cable Triceps Extension |
+| v2-e5dbebee | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Kneeling Cable Triceps Extension |
 | v2-6f87c933 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Lying Close-Grip Barbell Triceps Extension Behind The Head |
 | v2-0dfdde29 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Machine Triceps Extension |
 | v2-b69fa461 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | One-Arm Lying Dumbbell Triceps Extension |
@@ -705,7 +705,7 @@ Klatki kluczowe: liczba klatek danych pozy (v2 dane) albo pozycji v1; „rig” 
 | v2-036183e5 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Standing Low-Pulley One-Arm Triceps Extension |
 | v2-ebf8b033 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Standing Overhead Barbell Triceps Extension |
 | v2-93f7f3b2 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Tate Press |
-| v2-5c1b1d2d | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Triceps Kickback |
+| v2-7ef2ed22 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Triceps Kickback |
 | v2-5e67259e | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Triceps Kickback (linki) |
 | v2-02b8c2e9 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Triceps Pushdown |
 | v2-c2b5ebc6 | v2 triceps (dane pozy) | side | 5 | 21 | 0 | Two-Arm Dumbbell Kickback |
