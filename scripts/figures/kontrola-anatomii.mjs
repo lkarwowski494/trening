@@ -104,7 +104,8 @@ export function raport(eng, wynik) {
   const nC = Object.keys(wynik.cwiczenia).length; const v1 = G.filter(g => g.wersja === 'v1');
   const L = [];
   L.push('# Kontrola anatomii grafik ćwiczeń — grudzień 2026 (KO-182)', '',
-    '> Wygenerowane: `node scripts/figures/kontrola-anatomii.mjs --raport` (nie edytować ręcznie). Pierwszy przebieg (03.12.2026): kod figur z `integracja-1-1` (02ad5ee) = wydanie 1.1.1 (tag `v1.1.1-b1042`, d9382db), przypięte też na stronie z ćwiczeniami. Bieżący stan: po naprawach KO-183 (gałąź `figury/anatomia-scalenie`, 06.12.2026) — rodziny ze zmienionymi pozami czekają na recenzję niezależną (bramka 4).', '',
+    '> Wygenerowane: `node scripts/figures/kontrola-anatomii.mjs --raport` (nie edytować ręcznie). Pierwszy przebieg (03.12.2026): kod figur z `integracja-1-1` (02ad5ee) = wydanie 1.1.1 (tag `v1.1.1-b1042`, d9382db), przypięte też na stronie z ćwiczeniami.', '',
+    'Bieżący stan: po naprawach KO-183 (gałąź `figury/anatomia-scalenie`, 06.12.2026) — rodziny ze zmienionymi pozami czekają na recenzję niezależną (bramka 4).', '',
     '## Decyzja i zakres', '',
     '- Decyzja właściciela KO-182 (03.12.2026): wariant A (automatyczna kontrola geometrii + przegląd wzrokowy) dla wszystkich ćwiczeń z grafiką; powód — zgłoszenie z TestFlight o wywiniętych rękach w Hip Thrust, także w innych ćwiczeniach. Zakres napraw: KO-183 (wszystko z listy zbiorczej).',
     '- Zakres: każda grafika, którą pokazuje aplikacja (figura v2 z rodziny `ready` z aktualną recenzją, bez `V2_WSTRZYMANE`; figura v1 tylko tam, gdzie nie ma v2) i strona z ćwiczeniami (eksport strony = te same rodziny v2 co aplikacja, sprawdzone `scripts/strona/recenzja-figur.mjs --skroty`: 40 = 40; v1 strona nie eksportuje). Od wariantu C (KO-183, 03.12.2026) kontrola obejmuje też figury v2 rodzin ukrytych do recenzji (`kontrolowanaSpec`) — inaczej poprawione grafiki nie byłyby sprawdzane.',

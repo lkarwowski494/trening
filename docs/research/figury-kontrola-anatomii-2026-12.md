@@ -1,6 +1,8 @@
 # Kontrola anatomii grafik ćwiczeń — grudzień 2026 (KO-182)
 
-> Wygenerowane: `node scripts/figures/kontrola-anatomii.mjs --raport` (nie edytować ręcznie). Pierwszy przebieg (03.12.2026): kod figur z `integracja-1-1` (02ad5ee) = wydanie 1.1.1 (tag `v1.1.1-b1042`, d9382db), przypięte też na stronie z ćwiczeniami. Bieżący stan: po naprawach KO-183 (gałąź `figury/anatomia-scalenie`, 06.12.2026) — rodziny ze zmienionymi pozami czekają na recenzję niezależną (bramka 4).
+> Wygenerowane: `node scripts/figures/kontrola-anatomii.mjs --raport` (nie edytować ręcznie). Pierwszy przebieg (03.12.2026): kod figur z `integracja-1-1` (02ad5ee) = wydanie 1.1.1 (tag `v1.1.1-b1042`, d9382db), przypięte też na stronie z ćwiczeniami.
+
+Bieżący stan: po naprawach KO-183 (gałąź `figury/anatomia-scalenie`, 06.12.2026) — rodziny ze zmienionymi pozami czekają na recenzję niezależną (bramka 4).
 
 ## Decyzja i zakres
 
