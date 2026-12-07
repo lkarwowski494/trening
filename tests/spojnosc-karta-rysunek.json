@@ -1,11 +1,12 @@
 {
- "_opis": "Konfiguracja strażnika spójności karty z rysunkiem (tests/spojnosc-karta-rysunek.test.ts; decyzja właściciela 04.11.2026, wariant A, docs/18). To JEDNO miejsce zakresu strażnika: rodziny z listy `rodziny`, ćwiczenia z shownFigureSpec != null; reguła rysunku z pewnością „ustalone” (albo bez pola pewnosc) i niepustym `cue`, która ma zdanie, musi mieć na karcie TEGO ćwiczenia (cueIdsOf: karta własna albo zestaw ogólny — treść bez względu na stan recenzji) zdanie reguły (`cue`, `cue_dodatkowe`, zdania z `wskazowki_na_reguly`) albo zdanie wariantu z `cue_wariant` (w data/zrodla/figury-sens.json) albo wpis w `wyjatki` (z powodem). `ogolne_bez_ruchu`: reguły, których zdanie jest zdaniem sekcji „Ruch”, a zestaw ogólny jej nie ma (decyzja projektowa czeka na właściciela).",
+ "_opis": "Konfiguracja strażnika spójności karty z rysunkiem (tests/spojnosc-karta-rysunek.test.ts; decyzja właściciela 04.11.2026, wariant A, docs/18). To JEDNO miejsce zakresu strażnika: rodziny z listy `rodziny`, ćwiczenia z shownFigureSpec != null; reguła rysunku z pewnością „ustalone” (albo bez pola pewnosc) i niepustym `cue`, która ma zdanie, musi mieć na karcie TEGO ćwiczenia (cueIdsOf: karta własna albo zestaw ogólny — treść bez względu na stan recenzji) zdanie reguły (`cue`, `cue_dodatkowe`, zdania z `wskazowki_na_reguly`) albo zdanie wariantu z `cue_wariant` (w data/zrodla/figury-sens.json) albo wpis w `wyjatki` (z powodem). `ogolne_bez_ruchu`: reguły, których zdanie jest zdaniem sekcji „Ruch”, a zestaw ogólny jej nie ma (decyzja projektowa czeka na właściciela). `ciezar_w_dloniach` (KO-197, 07.12.2026): zdania o ciężarze w dłoniach, zakazane na karcie ćwiczenia, którego rysunek ma dźwignię z punktem styku innym niż dłonie (shrug w zakresie od 07.12.2026).",
  "rodziny": [
   "squat",
   "bench_press",
   "hinge",
   "curl",
-  "pull_up"
+  "pull_up",
+  "shrug"
  ],
  "wyjatki": {
   "Goblet Squat": {
@@ -51,6 +52,18 @@
   },
   "Clean Deadlift": {
    "wyprost_na_gorze": "karta własna P1 kończy na „aż minie kolana” (cdl.move); wyprost na górze potwierdza tylko Catalyst 176 („finish extending the legs into a standing position”) — jedno źródło, bez zdania; rysunek pokazuje pełny poprawny ruch rodziny; zdanie bez 2 organizacji — p1-klucze otwarte; zdjęcie sprawdzeń sensu (warianty) przy najbliższej zmianie plików wspólnych silnika, ZB-055 (decyzja koordynatora 09.11.2026, wariant Z)"
+  },
+  "Calf-Machine Shoulder Shrug": {
+   "rece_proste": "KO-197 (06.12.2026): maszyna do łydek — ciężar na barkach (poduszki), dłonie puste; zdanie shrug.setup („z ciężarem w opuszczonych rękach”) przeczy rysunkowi, a własne zdanie ustawienia maszyny jest w backlogu 1.1.x (badacz, rejestr twierdzeń, tłumaczenia); zestaw „do poprawy” (RD5-1)"
+  },
+  "Smith Machine Behind the Back Shrug": {
+   "rece_proste": "luka ujawniona przy włączeniu shrug do zakresu (07.12.2026, KO-197): zestaw ogólny tej odmiany (cue-sets.json) nie ma zdania ustawienia shrug.setup/shrug.setupBehind, rysunek ręce proste zgodny z ruchem; dopisanie zdania przez badacza → backlog docs/21 (1.1.x)"
+  },
+  "Leverage Shrug": {
+   "tulow_prosto": "luka ujawniona przy włączeniu shrug do zakresu (07.12.2026, KO-197): karta własna bez zdania shrug.tall (tułów nieruchomo), rysunek tułów prosto; dopisanie zdania przez autora karty i recenzję → backlog docs/21 (1.1.x)"
+  },
+  "Barbell Shrug Behind The Back": {
+   "tulow_prosto": "luka ujawniona przy włączeniu shrug do zakresu (07.12.2026, KO-197): karta własna bez zdania shrug.tall (tułów nieruchomo), rysunek tułów prosto; dopisanie zdania przez autora karty i recenzję → backlog docs/21 (1.1.x)"
   }
  },
  "ogolne_bez_ruchu": {
@@ -67,5 +80,12 @@
   "pull_up": {
    "broda_nad_drazkiem": "zestaw ogólny nie ma sekcji „Ruch” (pu.pull to zdanie ruchu); decyzja projektowa — do właściciela (audyt 04.11.2026, klasa 14)"
   }
+ },
+ "ciezar_w_dloniach": {
+  "zdania": [
+   "shrug.setup",
+   "shrug.mis.elbows"
+  ],
+  "powod": "KO-197 (06.12.2026, RD5-1): zdania zakładające ciężar w dłoniach; rysunek z ciężarem na ciele (dźwignia z punktem styku innym niż dłonie, np. poduszka na barkach) nie może mieć ich na karcie — zmiana sprzętu na rysunku bez zmiany zdań czerwieni test"
  }
 }

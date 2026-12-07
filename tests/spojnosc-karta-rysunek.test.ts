@@ -12,10 +12,11 @@ import * as path from 'path';
 import { execFileSync } from 'child_process';
 import { CATALOG } from '@/lib/catalog.generated';
 import { shownFigureSpec } from '@/lib/figures/v2/figure';
+import { poseFile } from '@/lib/figures/v2/poseData';
 
 jest.setTimeout(120000);
 const ROOT = path.join(__dirname, '..');
-type Cfg = { rodziny: string[]; ogolne_bez_ruchu: Record<string, Record<string, string>>; wyjatki: Record<string, Record<string, string>>; };
+type Cfg = { rodziny: string[]; ogolne_bez_ruchu: Record<string, Record<string, string>>; wyjatki: Record<string, Record<string, string>>; ciezar_w_dloniach: { zdania: string[]; powod: string } };
 const CFG: Cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/spojnosc-karta-rysunek.json'), 'utf8'));
 type Regula = { id: string; cue?: string | null; cue_dodatkowe?: string[]; pewnosc?: string; cue_wariant?: Record<string, { cue: string | null; powod?: string }> };
 type Sec = { c: string }[];
@@ -58,13 +59,34 @@ export function sprawdz(cfg: Cfg = CFG): Wynik {
   return w;
 }
 
+/** KO-197 (07.12.2026): punkt styku dźwigni na rysunku (null = bez dźwigni; „dlonie” — domyślny). */
+const punktDzwigni = (family: string, k: string): string | null => { const g = poseFile(family)?.cwiczenia[k]?.sprzet.find((x) => x.rodzaj === 'dzwignia') as { punkt?: string } | undefined; return g ? g.punkt ?? 'dlonie' : null; };
+/** KO-197: karta z ciężarem w dłoniach przy rysunku z ciężarem na ciele (dźwignia z punktem innym niż dłonie). */
+export function sprzecznosciSprzetu(lista: { k: string; family: string }[], punkt: (f: string, k: string) => string | null = punktDzwigni, karta: (k: string) => Set<string> = (k) => kartaTresc(k).ids, zdania: string[] = CFG.ciezar_w_dloniach.zdania): string[] {
+  const out: string[] = [];
+  for (const { k, family } of lista) { const p = punkt(family, k); if (!p || p === 'dlonie') continue; for (const z of zdania) if (karta(k).has(z)) out.push(`${family} | ${k} | ciężar na „${p}”, a karta ma ${z} (ciężar w dłoniach)`); }
+  return out;
+}
+
 describe('spójność karty z rysunkiem (decyzja 04.11.2026, A)', () => {
   const w = sprawdz();
-  test('dane: zakres to 5 rodzin gotowych; każda ma wyświetlane ćwiczenia (132) i reguły', () => {
-    expect(CFG.rodziny).toEqual(['squat', 'bench_press', 'hinge', 'curl', 'pull_up']);
+  test('dane: zakres to 5 rodzin gotowych + shrug (KO-197, 07.12.2026); każda ma wyświetlane ćwiczenia (132 + 8 shrug = 140) i reguły', () => {
+    expect(CFG.rodziny).toEqual(['squat', 'bench_press', 'hinge', 'curl', 'pull_up', 'shrug']);
     const n = Object.fromEntries(CFG.rodziny.map((f) => [f, pary.filter((p) => p.family === f).length]));
-    expect(n).toEqual({ squat: 25, bench_press: 30, hinge: 32, curl: 34, pull_up: 11 });
-    expect(pary).toHaveLength(132);
+    expect(n).toEqual({ squat: 25, bench_press: 30, hinge: 32, curl: 34, pull_up: 11, shrug: 8 });
+    expect(pary).toHaveLength(140);
+  });
+  test('KO-197 (07.12.2026): rysunek z ciężarem na ciele (dźwignia z punktem innym niż dłonie) nie ma na karcie zdań o ciężarze w dłoniach', () => {
+    expect(CFG.ciezar_w_dloniach.powod.length).toBeGreaterThan(15); for (const z of CFG.ciezar_w_dloniach.zdania) expect([z, z in PL]).toEqual([z, true]);
+    expect(pary.filter((p) => p.family === 'shrug').map((p) => [p.k, punktDzwigni(p.family, p.k)]).filter(([, x]) => x && x !== 'dlonie')).toEqual([['Calf-Machine Shoulder Shrug', 'barki']]);
+    expect(sprzecznosciSprzetu(pary)).toEqual([]);
+  });
+  test('KO-197 negatyw: maszyna z poduszką na barkach i zdanie o ciężarze w rękach na karcie → błąd; ten sam tekst przy ciężarze w dłoniach → bez błędu', () => {
+    const kartaZ = () => new Set(['shrug.setup', 'shrug.move']);
+    expect(sprzecznosciSprzetu([{ k: 'Calf-Machine Shoulder Shrug', family: 'shrug' }], undefined, kartaZ)).toEqual(['shrug | Calf-Machine Shoulder Shrug | ciężar na „barki”, a karta ma shrug.setup (ciężar w dłoniach)']);
+    expect(sprzecznosciSprzetu([{ k: 'Leverage Shrug', family: 'shrug' }], undefined, kartaZ)).toEqual([]); /* dźwignia trzymana w dłoniach */
+    expect(sprzecznosciSprzetu([{ k: 'X', family: 'shrug' }], () => 'barki', () => new Set(['shrug.mis.elbows']))).toHaveLength(1);
+    expect(sprzecznosciSprzetu([{ k: 'X', family: 'shrug' }], () => null, kartaZ)).toEqual([]); /* bez dźwigni (hantle, sztanga) */
   });
   test('regresja: żadna reguła rysunku ze zdaniem nie ma luki na karcie wariantu (brak = dopisz zdanie, cue_wariant albo wyjątek z powodem)', () => { expect(w.luki).toEqual([]); });
   test('niezmiennik: wyjątki mają powód, są prawdziwe (użyte) i dotyczą wyświetlanych ćwiczeń; cue_wariant null ma powód', () => {
