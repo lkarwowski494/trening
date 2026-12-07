@@ -4,8 +4,8 @@
     "cwiczen": 708,
     "figura": {
       "v2": 528,
-      "v1": 2,
-      "bezFigury": 178,
+      "v1": 3,
+      "bezFigury": 177,
       "daneV2NieWlaczone": 6,
       "wyjatekBezAnimacji": 45
     },
@@ -81,7 +81,7 @@
       "cwiczen": 5,
       "figuraV2": 4,
       "daneV2NieWlaczone": 1,
-      "v1": 0,
+      "v1": 1,
       "wlasne": 2,
       "ogolne": 3,
       "bezTekstu": 0,
@@ -798,7 +798,7 @@
   },
   "dobre": {
     "figura.v2": 528,
-    "figura.wAplikacji": 530,
+    "figura.wAplikacji": 531,
     "figura.zDanymiV2": 534,
     "animowanyBlad": 273,
     "wskazowki.wlasne": 310,
