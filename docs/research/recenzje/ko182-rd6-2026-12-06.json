@@ -1,0 +1,929 @@
+{
+ "format": "recenzja-ko182-rd@1",
+ "opis": "Recenzja niezależna RD6 (bramka 4, L-047, L-050) — wypełnione szkielety scripts/recenzja-szkielet.mjs dla 5 rodzin; wpisy przenosi do docs/research/figury-recenzja.json przepisujący (inna sesja). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz na pliku jednej rodziny (pole rodziny[<r>]).",
+ "stan": "figury/anatomia-scalenie @ 495a41b9",
+ "odniesienie": "figury/kontrola-anatomii @ c75b527e",
+ "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+ "rodziny": {
+  "row": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "row",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB, RE, RF), turze RH (RH2, RH2b, RH2c) i RJ, 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RB (session_01T66VBzSHCV61df9JbL1qU3; 809b4f4a — Seal Row kolano) + koordynator scalenia RC/RI",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Zmienione 1: Seal Row (sztanga) — nogi wyprostowane na ławce (RW NISKIE „kolano 12°” usunięte; tests/figury-anatomia-rb.test.ts bez znalezisk kierunku, wpis w tests/figury-anatomia-wyjatki.json zdjęty); tułów, ręce i tor gryfu wzrokowo bez zmian (kadry u = 0; 0,5; 1 z boku obok c75b527e). Bez znalezisk. Bez zmian 11 (md5 ruchu równy c75b527e): Barbell Rear Delt Row, Bent Over Row (hantle), Bent Over Row (linki), Bent Over Row (sztanga), Chest Supported Row, Lying T-Bar Row, One Arm Row (hantle), Pendlay Row, Reverse Grip Bent Over Row, Smith Machine Bent Over Row, T-Bar Row. Bez rysunku: Meadows Row.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) dla każdego zmienionego ćwiczenia i każdego widoku z views — stan 495a41b9 i c75b527e (27 arkuszy na stan); kadry u = 0; 0,25; 0,5; 0,75; 1 (Bent Press także 0,6–0,9) renderowane z silnika obok siebie (stary/nowy) i oglądane w pełnej rozdzielczości. Styki i anatomia: docs/research/figury-kontrola-anatomii-2026-12.md (po RJ, próbki co 0,05, pozy błędów) — 0 znalezisk w rodzinie. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→495a41b9: Seal Row (sztanga): fefd48b89b→99be7b9df5.",
+     "sha": "4b413ef47ce7",
+     "liczba": 13,
+     "cwiczenia": [
+      "Barbell Rear Delt Row",
+      "Bent Over Row (hantle)",
+      "Bent Over Row (linki)",
+      "Bent Over Row (sztanga)",
+      "Chest Supported Row",
+      "Lying T-Bar Row",
+      "Meadows Row",
+      "One Arm Row (hantle)",
+      "Pendlay Row",
+      "Reverse Grip Bent Over Row",
+      "Seal Row (sztanga)",
+      "Smith Machine Bent Over Row",
+      "T-Bar Row"
+     ],
+     "bez_rysunku": [
+      "Meadows Row"
+     ]
+    }
+   },
+   "v1": {
+    "Bent Over Row (hantle)": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 5a447a42e01b = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "5a447a42e01b"
+    },
+    "Bent Over Row (sztanga)": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót c68db590960f = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "c68db590960f"
+    },
+    "Chest Supported Row": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót ee1ec9a77fde = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "ee1ec9a77fde"
+    },
+    "One Arm Row (hantle)": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9998036bd3a9 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "9998036bd3a9"
+    },
+    "Pendlay Row": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 74a518fe67a5 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "74a518fe67a5"
+    },
+    "T-Bar Row": {
+     "rodzina": "row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 91f7e0300067 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "91f7e0300067"
+    }
+   },
+   "karty": {
+    "Bent Over Row (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót dc20a50e5e65 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "dc20a50e5e65"
+    },
+    "Bent Over Row (linki)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 83160f950e31 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "83160f950e31"
+    },
+    "Bent Over Row (sztanga)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 60840343dff9 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "60840343dff9"
+    },
+    "Chest Supported Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót e8abcaf3ccea = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "e8abcaf3ccea"
+    },
+    "One Arm Row (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 3d8664a2b089 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "3d8664a2b089"
+    },
+    "Pendlay Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista r2/pendlay",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8ed7ee45c7ed = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8ed7ee45c7ed"
+    },
+    "T-Bar Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 79fb2a8a54e6 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "79fb2a8a54e6"
+    }
+   },
+   "zestawy": {
+    "Barbell Rear Delt Row": {
+     "rodzina": "rowBent",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 7c6bbc8acd1f = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "7c6bbc8acd1f"
+    },
+    "Lying T-Bar Row": {
+     "rodzina": "row",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 5ed172b545db = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "5ed172b545db"
+    },
+    "Reverse Grip Bent Over Row": {
+     "rodzina": "rowBent",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9b80c8ad4ad1 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "9b80c8ad4ad1"
+    },
+    "Seal Row (sztanga)": {
+     "rodzina": "row",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 5ed172b545db = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "5ed172b545db"
+    },
+    "Smith Machine Bent Over Row": {
+     "rodzina": "rowBent",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 1 (figury/partia-1-row)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9b80c8ad4ad1 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "9b80c8ad4ad1"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "cable_row": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "cable_row",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "cable_row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB, RE, RF), turze RH (RH2, RH2b, RH2c) i RJ, 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RB (session_01T66VBzSHCV61df9JbL1qU3; 809b4f4a — Kneeling High Pulley Row), programista RH2c (session_01BM51of9yWMr1AX4yH26jm6; 4d91218a — Cable Rope Rear-Delt Rows) + koordynator scalenia RI",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Zmienione 2. Kneeling High Pulley Row: łokcie przy tułowiu z przodu w całym ruchu (przed: łokieć 37° w złą stronę, RW ŚREDNIE — usunięte); klęk, tor uchwytu i linka bez zmian. Cable Rope Rear-Delt Rows: końce liny rozchodzą się — start ±6 cm, koniec ±23 cm (pomiar frameAt, z grip R) — POTWIERDZAM pozycję listy do RD (jedno źródło szczebla 4 + definicja szczebla 5). ZNALEZISKO RD6-2 (ŚREDNIE, realny, backlog): łokcie ponad barkami — na końcu 14,5 cm, szczyt 19,3 cm przy u = 0,8 (bark y 102,8; łokieć 117,3 / 122,1 cm), ramię ok. 30–40° nad poziomem; dłonie na końcu 12 cm nad barkiem (wysokość brody); definicja wariantu (pytania-rh2 pkt 1, szczebel 5) mówi „ramiona poziomo”, lina do górnej części klatki/szyi; przed RH2c łokieć w linii barku (101,7–105,0). Karta (fp.elbowsBack, fp.chest) nie podaje wysokości łokci — rysunek nie przeczy tekstowi, uczy tylko wyższego toru łokci niż definicja; wysokość łokci jest też niemonotoniczna (wznosi się do u = 0,8 i opada o 4,8 cm). Rekomendacja: łokcie na wysokości barków (±5 cm) w generatorze RH2c, test odtwarzający. Machine Row, Leverage High Row: NIE BŁĄD potwierdzam — dźwignia z przodu nierysowana, z przodu w u = 1 łokieć przy pasie łatwo wziąć za dłoń (czytelność, bez zmiany ruchu, md5 równy c75b527e). Bez zmian 7 (md5 ruchu równy c75b527e): Face Pull, Leverage High Row, Machine Row, Seated Cable Row, Single Arm Cable Row, Standing Cable Row, Wiosłowanie na linkach (siedząc). Bez rysunku: Sled Row.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) dla każdego zmienionego ćwiczenia i każdego widoku z views — stan 495a41b9 i c75b527e (27 arkuszy na stan); kadry u = 0; 0,25; 0,5; 0,75; 1 (Bent Press także 0,6–0,9) renderowane z silnika obok siebie (stary/nowy) i oglądane w pełnej rozdzielczości. Styki i anatomia: docs/research/figury-kontrola-anatomii-2026-12.md (po RJ, próbki co 0,05, pozy błędów) — 0 znalezisk w rodzinie. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→495a41b9: Cable Rope Rear-Delt Rows: bf400d2e51→8888c74e1d; Kneeling High Pulley Row: c2da6911c4→c8755f77c5.",
+     "sha": "6db752a83165",
+     "liczba": 10,
+     "cwiczenia": [
+      "Cable Rope Rear-Delt Rows",
+      "Face Pull",
+      "Kneeling High Pulley Row",
+      "Leverage High Row",
+      "Machine Row",
+      "Seated Cable Row",
+      "Single Arm Cable Row",
+      "Sled Row",
+      "Standing Cable Row",
+      "Wiosłowanie na linkach (siedząc)"
+     ],
+     "bez_rysunku": [
+      "Sled Row"
+     ]
+    }
+   },
+   "v1": {
+    "Face Pull": {
+     "rodzina": "cable_row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 1251dc39e393 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "1251dc39e393"
+    },
+    "Seated Cable Row": {
+     "rodzina": "cable_row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 0502282c1ef4 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "0502282c1ef4"
+    },
+    "Wiosłowanie na linkach (siedząc)": {
+     "rodzina": "cable_row",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 0502282c1ef4 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "0502282c1ef4"
+    }
+   },
+   "karty": {
+    "Face Pull": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (wskazówki etapu 1; lib/cues/data.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót bd285386594c = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "bd285386594c"
+    },
+    "Machine Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót b027d28f1998 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "b027d28f1998"
+    },
+    "Seated Cable Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (wskazówki etapu 1; lib/cues/data.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót b145fef11405 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "b145fef11405"
+    },
+    "Standing Cable Row": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 42d8d9fa1a34 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "42d8d9fa1a34"
+    },
+    "Wiosłowanie na linkach (siedząc)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (wskazówki etapu 1; lib/cues/data.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót b145fef11405 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "b145fef11405"
+    }
+   },
+   "zestawy": {
+    "Cable Rope Rear-Delt Rows": {
+     "rodzina": "faceRow",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9bd2a94eb9d4 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "9bd2a94eb9d4"
+    },
+    "Kneeling High Pulley Row": {
+     "rodzina": "row",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót e8bcb0ee335b = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "e8bcb0ee335b"
+    },
+    "Leverage High Row": {
+     "rodzina": "row",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json); poprawka S3: programista, 0f069d93",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót e8bcb0ee335b = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "e8bcb0ee335b"
+    },
+    "Single Arm Cable Row": {
+     "rodzina": "row",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json); poprawka S3: programista, 0f069d93",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót e8bcb0ee335b = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "e8bcb0ee335b"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "pulldown": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "pulldown",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB, RE, RF), turze RH (RH2, RH2b, RH2c) i RJ, 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RF (session_01T66VBwFXxJFs54rKG7SXpM; 9cfb2e9d, e57237d9 — Wide-Grip Pulldown Behind The Neck), programista RH2b (session_01BM51ogcQWm3FfrF8A3sMe5; 85d6879d — Underhand, Close-Grip) + koordynator scalenia RI",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Zmienione 3. Underhand Lat Pulldown, Close-Grip Front Lat Pulldown: łokcie w dół i lekko w tył, blisko tułowia z przodu w całym ruchu (przed: łokcie szeroko w bok jak w szerokim chwycie), drążek do górnej części klatki — POTWIERDZAM obie pozycje listy do RD (Underhand ustalone; Close-Grip uproszczenie wariantu chwytu + praktyka, [OTWARTE] źródło ≤ 4 dla nachwytu wąskiego bez zmian). Wide-Grip Pulldown Behind The Neck: kolumna przed osobą, wysięgnik i bloczek nad drążkiem, linka pionowa (przed: kolumna za plecami, RW ŚREDNIE — usunięte); tor za głową bez zmian, wyjątek toru Wide-Grip…|side w tests/tor-wyjatki.json nadal prawdziwy. Lat Pulldown: NIE BŁĄD potwierdzam (md5 równy c75b527e; z przodu łokcie szeroko — szeroki nachwyt). Ekran: tests/figury-recenzja.test.tsx „Lat Pulldown się renderuje” czerwony tylko z braku wpisu recenzji — zniknie po przeniesieniu wpisu. Bez znalezisk. Bez zmian 5 (md5 ruchu równy c75b527e): Full Range-Of-Motion Lat Pulldown, Lat Pulldown, Single Arm Lat Pulldown, Straight Arm Pulldown, V-Bar Pulldown.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) dla każdego zmienionego ćwiczenia i każdego widoku z views — stan 495a41b9 i c75b527e (27 arkuszy na stan); kadry u = 0; 0,25; 0,5; 0,75; 1 (Bent Press także 0,6–0,9) renderowane z silnika obok siebie (stary/nowy) i oglądane w pełnej rozdzielczości. Styki i anatomia: docs/research/figury-kontrola-anatomii-2026-12.md (po RJ, próbki co 0,05, pozy błędów) — 0 znalezisk w rodzinie. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→495a41b9: Close-Grip Front Lat Pulldown: 3ea0e4dbf9→c46837cc27; Underhand Lat Pulldown: 56eb578074→21bcd22a65; Wide-Grip Pulldown Behind The Neck: c15c9d3416→1a4b66ecf8.",
+     "sha": "3c40686a1666",
+     "liczba": 8,
+     "cwiczenia": [
+      "Close-Grip Front Lat Pulldown",
+      "Full Range-Of-Motion Lat Pulldown",
+      "Lat Pulldown",
+      "Single Arm Lat Pulldown",
+      "Straight Arm Pulldown",
+      "Underhand Lat Pulldown",
+      "V-Bar Pulldown",
+      "Wide-Grip Pulldown Behind The Neck"
+     ],
+     "bez_rysunku": []
+    }
+   },
+   "v1": {
+    "Lat Pulldown": {
+     "rodzina": "pulldown",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 72f6a47c92d4 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "docelowy": "zastapiona",
+     "sha": "72f6a47c92d4"
+    }
+   },
+   "karty": {
+    "Close-Grip Front Lat Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 1e21937a5a34 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "1e21937a5a34"
+    },
+    "Lat Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (karta własna; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json); rysunek v2: programista partii 3 (figury/partia-3 a9c220be)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 2ad35a7ac5a6 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "2ad35a7ac5a6"
+    },
+    "Single Arm Lat Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 2e9c7470fe9e = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "2e9c7470fe9e"
+    },
+    "Straight Arm Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 2e38186de1a0 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "2e38186de1a0"
+    },
+    "Underhand Lat Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9ae90b1e6ea3 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "9ae90b1e6ea3"
+    },
+    "V-Bar Pulldown": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista A3",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót e571966124a6 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "e571966124a6"
+    }
+   },
+   "zestawy": {
+    "Full Range-Of-Motion Lat Pulldown": {
+     "rodzina": "vpull",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 3 (figury/partia-3 a9c220be)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 82ac6379f373 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "82ac6379f373"
+    },
+    "Wide-Grip Pulldown Behind The Neck": {
+     "rodzina": "vpull",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "programista partii 3 (figury/partia-3 a9c220be)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót d08a46fced0c = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "d08a46fced0c"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "forearm": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "forearm",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "forearm": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB, RE, RF), turze RH (RH2, RH2b, RH2c) i RJ, 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RH2 (session_01BM51oeRab8EtmNPVjbPMyf; 3655e97c, c5e39280 — uginania nadgarstków siedząc ×7), programista RH2b (session_01BM51ogcQWm3FfrF8A3sMe5; 85d6879d — Lying Pronation/Supination), programista RJ (session_01BM51ocpEJyxQfHyHCjtLky; cb35b0d6 — nogi leżąc na boku) + koordynator scalenia RI",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Zmienione 9. Uginania nadgarstków siedząc ×7 (Barbell / Cable / Barbell Reverse Wrist Curl, Wrist Curl (hantle), Reverse Wrist Curl (hantle), One-Arm Dumbbell Wrist Curl, One-Arm Dumbbell Reverse Wrist Curl): przedramię oparte na udzie, nadgarstek za kolanem, rusza się tylko dłoń — zgodne z kartą wr.forearms („Przedramiona oparte — rusza się tylko nadgarstek”) — POTWIERDZAM pozycję listy do RD. Dumbbell Lying Pronation / Supination: leżenie na boku na ławce, ćwiczy ręka górna, łokieć zgięty ok. 90° z przedramieniem na boku talii (łokieć x −19,2, miednica x 0), ruch tylko obrotem przedramienia; po RJ górna noga leży na dolnej bez przenikania (tests/figury-p2-r3/r4 zielone) — POTWIERDZAM (podparcie przedramienia — jedno źródło; rekord katalogu „Prone on a bench” przeczy → backlog, jak w liście). ZNALEZISKO RD6-3 (NISKIE, backlog): podudzia za końcem ławki w powietrzu — kostki x 76,9 cm przy końcu siedziska x 55 (22–31 cm poza ławką, na wysokości 50 i 64 cm, nic pod nimi), nogi proste; nazwane uproszczenie (ławka krótsza od ciała) albo ugięte kolana / mata. Bez zmian 2 (md5 ruchu równy c75b527e): Behind-the-Back Barbell Wrist Curl, Reverse Plate Curls. Bez rysunku: Plate Pinch, Wrist Roller.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) dla każdego zmienionego ćwiczenia i każdego widoku z views — stan 495a41b9 i c75b527e (27 arkuszy na stan); kadry u = 0; 0,25; 0,5; 0,75; 1 (Bent Press także 0,6–0,9) renderowane z silnika obok siebie (stary/nowy) i oglądane w pełnej rozdzielczości. Styki i anatomia: docs/research/figury-kontrola-anatomii-2026-12.md (po RJ, próbki co 0,05, pozy błędów) — 0 znalezisk w rodzinie. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→495a41b9: Barbell Reverse Wrist Curl: c534c1be8b→38194104a0; Barbell Wrist Curl: 8dc0c74bc2→958dc9fb6e; Cable Wrist Curl: 3aaa6245c0→6b585535e0; Dumbbell Lying Pronation: 2e3c3a1b21→a6cad4e85f; Dumbbell Lying Supination: 8bc6a6b377→a35430a9f7; One-Arm Dumbbell Reverse Wrist Curl: eb48357ac8→bb99fa9577; One-Arm Dumbbell Wrist Curl: e920712289→f24672d5f3; Reverse Wrist Curl (hantle): 3e47030954→d8093c5851; Wrist Curl (hantle): 695db726e4→0e997aef0b.",
+     "sha": "1a89d552cff2",
+     "liczba": 13,
+     "cwiczenia": [
+      "Barbell Reverse Wrist Curl",
+      "Barbell Wrist Curl",
+      "Behind-the-Back Barbell Wrist Curl",
+      "Cable Wrist Curl",
+      "Dumbbell Lying Pronation",
+      "Dumbbell Lying Supination",
+      "One-Arm Dumbbell Reverse Wrist Curl",
+      "One-Arm Dumbbell Wrist Curl",
+      "Plate Pinch",
+      "Reverse Plate Curls",
+      "Reverse Wrist Curl (hantle)",
+      "Wrist Curl (hantle)",
+      "Wrist Roller"
+     ],
+     "bez_rysunku": [
+      "Plate Pinch",
+      "Wrist Roller"
+     ]
+    }
+   },
+   "v1": {},
+   "karty": {},
+   "zestawy": {
+    "Barbell Reverse Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "Barbell Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "Behind-the-Back Barbell Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8f9b3d083294 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8f9b3d083294"
+    },
+    "Cable Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "One-Arm Dumbbell Reverse Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "One-Arm Dumbbell Wrist Curl": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "Reverse Plate Curls": {
+     "rodzina": "curl",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 88e974d922c7 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "88e974d922c7"
+    },
+    "Reverse Wrist Curl (hantle)": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    },
+    "Wrist Curl (hantle)": {
+     "rodzina": "wrist",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b1a50266007 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b1a50266007"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "core_standing": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "core_standing",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "core_standing": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy po naprawach KO-182/183 (RB, RE, RF), turze RH (RH2, RH2b, RH2c) i RJ, 0 × KRYTYCZNE/WYSOKIE",
+     "autor": "programista RE (session_01T66VBw3qzP9B5f6c63H15G; f1d5d97f — Barbell Side Bend, sztanga na plecach), programista RH2c (session_01BM51of9yWMr1AX4yH26jm6; 4d91218a — Bent Press, Bosu), programista RJ (session_01BM51ocpEJyxQfHyHCjtLky; cb35b0d6 — Bosu, głowa) + koordynator scalenia RI",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Zmienione 3. Bent Press: łokieć prostuje się stopniowo, gdy tułów schodzi pod hantel, blokada na końcu, ramię pionowo (kadry 0,6–1 z boku i z przodu) — POTWIERDZAM. Automat kierunku łokcia R (u ≈ 0,65–0,9, 3 klatki, 36°, wyjątek w tests/figury-anatomia-wyjatki.json): wzrokowo z boku łokieć z przodu, przedramię pionowo pod hantlem, bez przeprostu — fałszywy alarm przy zgięciu barku ponad 180°, wyjątek POTWIERDZAM. Wyjątek zakresu barku shSag 201 → 212 (pomiar ok. 208°, data/zrodla/figury-sens.json): skręt 40° i skłon boczny 35° na granicach kontraktu, w rzucie strzałkowym ramię za linią tułowia — nazwane uproszczenie, wyjątek z powodem POTWIERDZAM (poluzowanie uzasadnione pomiarem). ZNALEZISKO RD6-1 (NISKIE): tor hantla z boku 5,6 cm od prostej, 1 zawrócenie (próg 4 cm, tests/figures-v2-tor.test.ts:15) — hantel wychodzi do przodu o 8,2 cm (x 18,0 → 26,2 przy u ≈ 0,5) i wraca o 3,5 cm (x 22,7 w u = 1) w fazie prostowania łokcia; przed RH2c 0,1 cm. Ruch w granicy konwencji „ciężar stoi” (przesunięcie ≤ 15 cm, tests/figury-recenzja-p4b.test.ts:220), wzrokowo ślad krótki przy dłoni; nie błąd rysunku blokujący — rekomendacja A: wyjątek „Bent Press|side” w tests/tor-wyjatki.json z pomiarem i powodem (łuk z prostowania łokcia przy skręcie klatki); B: wygładzenie klatek pośrednich (ryzyko dla blokady łokcia). Bosu Ball Cable Crunch With Side Bends: leżenie tyłem na kopule, lędźwie na kopule, pośladki tuż nad podłogą, stopy na podłodze, wyciąg dolny za głową; po RJ głowa idzie za zgięciem kręgosłupa (z boku u = 0 → 1) — POTWIERDZAM; skłony boczne widoczne z przodu od u ≈ 0,3, faza skłonów [OTWARTE] bez zmian (uproszczenie, analogia). Barbell Side Bend: zmiana celowa RE (sztanga na plecach: chwyt ±37,8 cm, łokieć 10 cm za barkiem, w dół i na bok — jak naprawa RW1 w squat); figura nadal wstrzymana (V2_WSTRZYMANE, P8-CS-1: gryf poziomo przy skłonie — widoczne z przodu u = 1), nie wyświetlana; odcisk tests/figury-recenzja-p4a.test.ts „core_standing / Barbell Side Bend: poza bez zmian” do przepisania jako zmiana celowa (RD6-4, NISKIE). Bez zmian 13 (md5 ruchu równy c75b527e): Cable Judo Flip, Cable Russian Twists, Cable Woodchop, Double Kettlebell Windmill, Kettlebell Windmill, Landmine Rotation, Medicine Ball Full Twist, One-Arm High-Pulley Cable Side Bends, Pallof Press, Pallof Press With Rotation, Russian Twist, Side Bend (hantel), Weighted Ball Side Bend. Bez rysunku: Kettlebell Figure 8, Seated Barbell Twist, Spell Caster.",
+     "slad": "Arkusze arkusz-slad.mjs (21 kadrów co 0,05, motyw jasny, PNG) dla każdego zmienionego ćwiczenia i każdego widoku z views — stan 495a41b9 i c75b527e (27 arkuszy na stan); kadry u = 0; 0,25; 0,5; 0,75; 1 (Bent Press także 0,6–0,9) renderowane z silnika obok siebie (stary/nowy) i oglądane w pełnej rozdzielczości. Styki i anatomia: docs/research/figury-kontrola-anatomii-2026-12.md (po RJ, próbki co 0,05, pozy błędów) — 0 znalezisk w rodzinie. md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor, u co 1/16, wszystkie widoki; poza poprawna i każda poza błędu) c75b527e→495a41b9: Barbell Side Bend: 182457ea7e→654e2db3c2; Bent Press: 219d49717e→f9331900fc; Bosu Ball Cable Crunch With Side Bends: 8d1963dcf2→e2ab48a24d.",
+     "sha": "3b1c7187d7bf",
+     "liczba": 19,
+     "cwiczenia": [
+      "Barbell Side Bend",
+      "Bent Press",
+      "Bosu Ball Cable Crunch With Side Bends",
+      "Cable Judo Flip",
+      "Cable Russian Twists",
+      "Cable Woodchop",
+      "Double Kettlebell Windmill",
+      "Kettlebell Figure 8",
+      "Kettlebell Windmill",
+      "Landmine Rotation",
+      "Medicine Ball Full Twist",
+      "One-Arm High-Pulley Cable Side Bends",
+      "Pallof Press",
+      "Pallof Press With Rotation",
+      "Russian Twist",
+      "Seated Barbell Twist",
+      "Side Bend (hantel)",
+      "Spell Caster",
+      "Weighted Ball Side Bend"
+     ],
+     "bez_rysunku": [
+      "Kettlebell Figure 8",
+      "Seated Barbell Twist",
+      "Spell Caster"
+     ]
+    }
+   },
+   "v1": {},
+   "karty": {
+    "Cable Russian Twists": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; data/zrodla/cues.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 8b67938595ee = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "8b67938595ee"
+    },
+    "Double Kettlebell Windmill": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; data/zrodla/cues.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót a5abca82301a = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "a5abca82301a"
+    },
+    "Kettlebell Windmill": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; data/zrodla/cues.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót a318476c5b31 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "a318476c5b31"
+    },
+    "Pallof Press": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; data/zrodla/cues.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót ff78fc52665f = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "ff78fc52665f"
+    },
+    "Russian Twist": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny i programista (agenci; data/zrodla/cues.json, lib/cues/text/pl.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 9408bbfb2743 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "9408bbfb2743"
+    }
+   },
+   "zestawy": {
+    "Barbell Side Bend": {
+     "rodzina": "sideBend",
+     "werdykt": "do poprawy",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 70e3174cbfa7 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "70e3174cbfa7"
+    },
+    "Bent Press": {
+     "rodzina": "windmill",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 48aad8b1b1e6 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "48aad8b1b1e6"
+    },
+    "Cable Judo Flip": {
+     "rodzina": "rotation",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 4cbde3736060 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "4cbde3736060"
+    },
+    "Cable Woodchop": {
+     "rodzina": "rotation",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 27424f82b775 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "27424f82b775"
+    },
+    "Landmine Rotation": {
+     "rodzina": "rotation",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 4cbde3736060 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "4cbde3736060"
+    },
+    "Medicine Ball Full Twist": {
+     "rodzina": "rotation",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 4cbde3736060 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "4cbde3736060"
+    },
+    "One-Arm High-Pulley Cable Side Bends": {
+     "rodzina": "sideBend",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 70e3174cbfa7 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "70e3174cbfa7"
+    },
+    "Pallof Press With Rotation": {
+     "rodzina": "rotation",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 4cbde3736060 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "4cbde3736060"
+    },
+    "Weighted Ball Side Bend": {
+     "rodzina": "sideBend",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD6 — recenzja niezależna różnicy figury/anatomia-scalenie @ 495a41b9 (po RJ cb35b0d6) względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06–07.12.2026; raport docs/research/recenzje/ko182-rd6-2026-12-06.md",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
+     "uwagi": "Skrót 70e3174cbfa7 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
+     "sha": "70e3174cbfa7"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  }
+ }
+}
