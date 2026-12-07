@@ -88,7 +88,7 @@ describe('P2 moc: bramka 4 i poprawki po recenzjach (03.11.2026)', () => {
   test('runda 2 (03.11.2026): karty ze zmienioną treścią po rundzie 1 mają w zapisie recenzji rundę 2, nie tylko przepisany skrót', () => {
     const ZMIENIONE = ['Power Snatch', 'Power Jerk', 'Hang Snatch', 'Thruster (hantle)', 'Kettlebell Thruster', 'Sled Push'];
     /* 07.12.2026 (KO-194): wpis rundy 2 może zastąpić późniejsza recenzja niezależna RD (ko182-rd<N>), datowana po 03.11.2026 — nadal nie sam przepisany skrót z rundy 1 */
-    for (const k of ZMIENIONE) expect([k, /runda 2/.test(REC.karty[k].kto) || (/^audytor RD\d/.test(REC.karty[k].kto) && REC.karty[k].data > '2026-11-03')]).toEqual([k, true]);
+    for (const k of ZMIENIONE) expect([k, /runda 2/.test(REC.karty[k].kto) || (/^audytor RD\d/.test(REC.karty[k].kto) && (REC.karty[k] as { data?: string }).data! > '2026-11-03')]).toEqual([k, true]);
   });
 
   test('Power Snatch (runda 2, 03.11.2026): po skróceniu zdania zaimek nie wskazuje podłogi — „wejdź pod sztangę”', () => {
