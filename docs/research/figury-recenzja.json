@@ -611,15 +611,13 @@
     },
     "Triceps Dips (ławka)": {
       "rodzina": "dip",
-      "werdykt": "zastapiona",
-      "data": "2026-12-06",
-      "kto": "audytor RD5 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd5-2026-12-06.md",
-      "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
-      "autor": "",
-      "recenzent": "audytor RD5 (session_01BM51ofz6TnF3MVxKgCHmHG)",
-      "uwagi": "Skrót 0e72ab5e0fbf = zapisany; treść figury v1 bez zmian w c75b527e..1f025a92.",
-      "docelowy": "zastapiona",
-      "sha": "0e72ab5e0fbf"
+      "werdykt": "wyswietlana",
+      "data": "2026-10-27",
+      "kto": "06-tresci — recenzja bramki 4 (agent spoza autorów figur v1; M1-audytor-generalny-005): podgląd PNG klatek i póz pośrednich, tory punktów, karta (wskazówki, mięśnie)",
+      "sha": "0e72ab5e0fbf",
+      "uwagi": "Poprawiona po recenzji (decyzja właściciela 27.10.2026, pkt 7a): Nowe pozy: ręce prawie pionowo na górze, biodra 2–8 j. przed krawędzią ławki, pięty w jednym miejscu (ślizg ok. 2,7 j. w pozach pośrednich, było 9,7). Sprawdzone podglądem PNG i testem regresji tests/figury-recenzja.test.tsx (zasada audytów pkt 2: naprawę sprawdza test, nie kolejna recenzja). Mięśnie z katalogu: przegląd wiarygodności (źródła mięśni nieotwierane w tej recenzji).",
+      "wada": "Pięty przesuwają się po podłodze o ok. 9 j. i odrywają (3,5 j.) między pozycjami; biodra startują ok. 18 j. przed ławką i cofają się pod jej krawędź — ciało ma się opuszczać w dół przy ławce, stopy w miejscu.",
+      "poprawka": "Ręce prawie pionowo na górze, biodra przy krawędzi ławki, pięty w jednym miejscu (≤ 3 j.)."
     },
     "Lateral Raise (hantle)": {
       "rodzina": "delt_raise",
@@ -6624,7 +6622,8 @@
       "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026)",
       "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
       "uwagi": "Skrót równy wpisowi z 2026-11-09 (do poprawy) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
-      "sha": "67ad773288df"
+      "sha": "67ad773288df",
+      "poprawka": "ponowna recenzja zestawu razem z poprawionym rysunkiem Machine Hip Thrust (prowadnica dźwigni poza miednicą, ślad dźwigni po figury/slad-dzwignia) i zdjęciem wstrzymania V2_WSTRZYMANE — uzupełnienie pola przez leada partii ze słów recenzenta (stan, uwagi), 09.11.2026"
     },
     "Stability Ball Hip Bridge": {
       "rodzina": "bridge",
@@ -8233,7 +8232,8 @@
       "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026; lib/figures/v2/cue-sets.json)",
       "recenzent": "audytor RD6 (session_01BM51odMYyD9WnLYDgiiC9B)",
       "uwagi": "Skrót 70e3174cbfa7 = zapisany; treść karty/zestawu/figury v1 bez zmian w c75b527e..495a41b9.",
-      "sha": "70e3174cbfa7"
+      "sha": "70e3174cbfa7",
+      "poprawka": "ponowna ocena przy powrocie figury (P8-CS-1)"
     },
     "One-Arm High-Pulley Cable Side Bends": {
       "rodzina": "sideBend",
