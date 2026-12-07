@@ -7454,13 +7454,14 @@
     },
     "Dip Machine": {
       "rodzina": "dip",
-      "werdykt": "wyswietlana",
-      "data": "2026-12-06",
-      "kto": "audytor RD5 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (worktree odłączony w katalogu roboczym recenzenta, poza repo), 06.12.2026; raport docs/research/recenzje/ko182-rd5-2026-12-06.md",
-      "stan": "zrecenzowana niezależnie (bramka 4, L-047) — skrót równy wpisowi w docs/research/figury-recenzja.json, bez zmian od ostatniej recenzji; wpis istniejący aktualny",
+      "werdykt": "do poprawy",
+      "data": "2026-11-10",
+      "stan": "zrecenzowana niezależnie (bramka 4, L-047 A), r1–r4 10.11.2026 — W3 WYSOKIE, dane bez zmian; backlog P4-DIP-2 (wariant A koordynatora)",
       "autor": "badacz merytoryczny (zestaw dip, wskazowki-cwiczenia-05); włączenie rodziny: programista partia 4 (figury/partia-4-dip @ fb8cf48)",
-      "recenzent": "audytor RD5 (session_01BM51ofz6TnF3MVxKgCHmHG)",
-      "uwagi": "Skrót 90516c549650 = zapisany; treść zestawu bez zmian w c75b527e..1f025a92.",
+      "recenzent": "audytor (recenzja niezależna r1–r4, 10.11.2026; nie pisał rodziny, poprawek, nakładki, kart ani zestawów)",
+      "kto": "audytor — recenzja niezależna r4 rodziny dip (bramka 4, L-047, L-050), figury/partia-4-dip @ c918a066 (r3 83f4ba0, r2 e3c79af, r1 fb8cf48), czysta kopia; raport docs/research/recenzje/partia4-dip-r4-audytor-2026-11-10.md (zestaw bez zmian danych względem r1)",
+      "uwagi": "W3: zdania przeczą maszynie siedzącej. bdip.move „Opuść się … wypchnij się do wyprostu” — miednica stoi (przesunięcie 0,0 cm); bdip.range „w górę do wyprostu rąk” — na rysunku wyprost (21,3°) przy chwycie na dole (y 34,7 cm), zgięcie (89,8°) na górze (y 60,2 cm).",
+      "poprawka": "Badacz: zestaw dla maszyny (wypychanie uchwytów w dół do wyprostu, powrót do ok. kąta prostego) albo wyłączenie bdip.move/bdip.range dla Dip Machine (CUE_NOT_IN_FAMILY / CUE_REQUIRES, lib/figures/v2/cueSets.ts); test: zdania zestawu Dip Machine nie zawierają „Opuść się” ani „w górę do wyprostu”.",
       "sha": "90516c549650"
     },
     "Leverage Incline Chest Press": {
