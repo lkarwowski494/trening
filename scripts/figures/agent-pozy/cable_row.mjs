@@ -1,6 +1,7 @@
 // Generator póz rodziny cable_row po stronie agenta (26.10.2026): wiosłowanie siedząc i stojąc na wyciągu, maszyny do wiosłowania (dźwignia obrotowa), face pull.
 // Tułów stoi pionowo i nie rusza się (tulow_stabilny), plecy neutralne; łokcie z prawie prostych (≤ 20°) do ≥ 70° i za linią barku (≥ 5 cm). Błędów rysowanych brak (jedyny błąd katalogu to szarpanie = tempo).
 import { v2, BODY, R, r1, lerp, Y_STOJ, SPRZET, poza, nogiStoj, noga3, bark, buduj, wyc, U9 } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'cable_row';
 const POL = (s) => (s === 'R' ? 1 : -1);
@@ -23,8 +24,9 @@ function siedzWyc() {
 function rece(S0, o) {
   return (u) => { const out = {}; for (const s of SIDES) { const sg = POL(s); const S = [S0[0], S0[1], sg * 19]; const pracuje = !o.jedna || o.jedna === s;
     if (!pracuje) { out[s] = WOLNA_BIODRO(S, sg); continue; }
-    const dz = (o.zr ?? 11) - 19; const dy0 = o.dy0 ?? -3; const dx0 = Math.sqrt(Math.max(1, (o.reach ?? 63.1) ** 2 - dy0 * dy0 - dz * dz));
-    const g = [lerp(S[0] + dx0, S[0] + (o.x1 ?? 14), u), lerp(S[1] + dy0, S[1] + (o.dy1 ?? -38), u), sg * (o.zr ?? 11)];
+    const zr = Array.isArray(o.zr) ? o.zr : [o.zr ?? 11, o.zr ?? 11]; /* [start, koniec]: lina — końce rozchodzą się w ruchu (KO-192, 06.12.2026) */
+    const dz = zr[0] - 19; const dy0 = o.dy0 ?? -3; const dx0 = Math.sqrt(Math.max(1, (o.reach ?? 63.1) ** 2 - dy0 * dy0 - dz * dz));
+    const g = [lerp(S[0] + dx0, S[0] + (o.x1 ?? 14), u), lerp(S[1] + dy0, S[1] + (o.dy1 ?? -38), u), sg * lerp(zr[0], zr[1], u)];
     out[s] = { g, pole: (o.pole ?? [-1, 0.2, 0.4]).map((x, i) => (i === 2 ? x * sg : x)), obrot: o.obrot ?? 0 }; } return out; };
 }
 
@@ -66,7 +68,9 @@ export function generuj() {
   const S = siedzWyc(); const sedz = (cw, o) => cw_(cw, { tulow: { m: S.m, p: 0, nogi: S.nogi }, dodatki: S.dodatki, ...o });
   G['Seated Cable Row'] = () => sedz('Seated Cable Row', { sprzet: [wyc({ chwyt: 'drazek', x: 132, y: SIEDZ_BLOCZEK })], ruch: { zr: 11, dy0: SIEDZ_DY0, dy1: SIEDZ_DY1, obrot: 0 } });
   G['Wiosłowanie na linkach (siedząc)'] = () => sedz('Wiosłowanie na linkach (siedząc)', { sprzet: [wyc({ chwyt: 'uchwyt', x: 132, y: SIEDZ_BLOCZEK })], ruch: { zr: 12, dy0: SIEDZ_DY0, dy1: SIEDZ_DY1, obrot: 0 } });
-  G['Cable Rope Rear-Delt Rows'] = () => sedz('Cable Rope Rear-Delt Rows', { sprzet: [wyc({ chwyt: 'lina', x: 132, y: 55 })], ruch: { zr: 33, dy0: 4, dy1: -2, x1: 14, pole: [-1.3, 0, 1], obrot: 0 } });
+  /* KO-192 RH2c (06.12.2026; docs/koordynacja/ko-182/pytania-rh2.md pkt 1): lina to nie sztywny drążek — na starcie końce liny blisko siebie (dłonie ±6 cm), przy przyciąganiu
+     rozchodzą się; na końcu dłonie przed barkami (z = ±23, bark ±19; węziej łokieć nie leży za linią barku w zakresie zgięcia ≤ 149°) na wysokości szyi (12 cm nad barkiem, 12 cm przed nim), łokcie wysoko i w bok. Dawniej stałe ±33 cm i koniec 2 cm pod barkiem. */
+  G['Cable Rope Rear-Delt Rows'] = () => sedz('Cable Rope Rear-Delt Rows', { sprzet: [wyc({ chwyt: 'lina', x: 132, y: 55 })], ruch: { zr: [6, 23], dy0: 4, dy1: 12, x1: 12, pole: [-1.3, 0.2, 1], obrot: 0 } });
   G['Standing Cable Row'] = () => cw_('Standing Cable Row', { sprzet: [wyc({ chwyt: 'drazek', x: 120, y: STOJ_BLOCZEK })], ruch: { zr: 11, dy0: STOJ_DY, dy1: STOJ_DY, obrot: 0 } });
   G['Single Arm Cable Row'] = () => cw_('Single Arm Cable Row', { sprzet: [wyc({ chwyt: 'uchwyt', x: 120, y: STOJ_BLOCZEK, trzyma: 'R' })], ruch: { zr: 20, dy0: STOJ_DY, dy1: STOJ_DY, jedna: 'R', obrot: 0 } });
   G['Face Pull'] = () => cw_('Face Pull', { sprzet: [wyc({ chwyt: 'lina', x: 110, y: 150 })], ruch: { zr: 31, dy0: 8, dy1: 8, x1: 12, pole: [-1.3, 0, 1], obrot: 0 } });
@@ -74,5 +78,5 @@ export function generuj() {
   G['Kneeling High Pulley Row'] = () => cw_('Kneeling High Pulley Row', { tulow: klek, sprzet: [wyc({ chwyt: 'drazek', x: 120, y: 190 })], ruch: { zr: 11, dy0: 4, dy1: -26, x1: 14, obrot: 0 } });
   G['Machine Row'] = () => maszyna('Machine Row', { h0: [63.2, -2.5], h1: [12, -28], r: 70, zr: 19 });
   G['Leverage High Row'] = () => maszyna('Leverage High Row', { h0: [62, 13], h1: [16, -22], r: 70, zr: 19 });
-  return G;
+  return zPoprawkamiKO182(G);
 }

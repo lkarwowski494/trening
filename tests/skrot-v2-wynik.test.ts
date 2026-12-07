@@ -107,6 +107,7 @@ const POKRYCIE: Record<string, string> = {
   'overlay/hinge.ts': 'wynik', 'overlay/squat.ts': 'wynik', 'poseData.ts': 'wynik', 'rodziny/index.ts': 'wynik', 'poseInterp.ts': 'wynik', 'reguly-cwiczen.json': 'wynik', 'rigs/common.ts': 'wynik', 'scene.ts': 'wynik', 'skeleton.ts': 'wynik',
   'ui.ts': 'wynik', 'variants.ts': 'wynik', 'overlayShapes.ts': 'wynik', 'grupy.json': 'wynik',
   'leverGuard.ts': 'wynik', /* decyzja „rysować dźwignię” dotyczy rodzin z DZWIGNIA_BEZ_GLOWY (leg_machine, dziś planowana): jej skutek wchodzi do wyniku, gdy rodzina zostanie podłączona */
+  'drawTower.ts': 'wynik', /* KO-182 RF (03.12.2026): kształt kolumny wyciągu z wysięgnikiem — wołany z draw.ts (jak draw.ts: wynik) i stała wysięgnika w koliderach (colliders.ts) */
   'render.ts': 'render', 'palette.ts': 'render',
   'styki.json': 'poza: styki wymagane w pozie poprawnej to reguła sensu sprawdzana testami (requiredContacts, docs/53) — nie rysuje; poświaty styków liczy contactShapes z klatki (scenariusz „walidacja”)',
   'overheadException.ts': 'poza: wyjątek zakresu barku nad głową działa tylko w validatePose (contract.ts:422) — sprawdza pozy, nie rysuje (scenariusz „walidacja”)',

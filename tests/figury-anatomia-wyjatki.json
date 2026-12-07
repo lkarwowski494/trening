@@ -1,0 +1,73 @@
+{
+ "_opis": "Znane nieprawidłowości grafik ćwiczeń z kontroli anatomii (KO-182, decyzja właściciela 03.12.2026, wariant A dla wszystkich ćwiczeń). Strażnik tests/figury-anatomia.test.ts: lista znalezisk każdego ćwiczenia musi być DOKŁADNIE równa wpisowi — nowe znalezisko albo znikający wpis (np. po poprawce figury) wymaga przeglądu i zmiany tego pliku. Identyfikator: [poza błędu:]reguła[/strona] (reguły: lib/figures/kontrolaAnatomii.ts REGULY). Raport: docs/research/figury-kontrola-anatomii-2026-12.md.",
+ "wyjatki": {
+  "Bent Press": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "po poprawce KO-192 RH2c (06.12.2026; pytania-rh2.md pkt 6): ręka prostuje się, gdy tułów schodzi pod ciężar, na końcu łokieć zablokowany (zgięcie 0°, ramię 12° od pionu nad barkiem); automat oznacza fazę prostowania u ≈ 0,65–0,9 (zgięcie 57→10°): przedramię stoi pionowo pod ciężarem (reguła przedramie_pod_ciezarem, źródła), a kierunek zgięcia względem przodu ramienia przy skręcie klatki 40° i skłonie bocznym 35° zależy od rotacji ramienia, której punkty nie niosą — z boku łokieć wskazuje ku głowie jak przy wyciskaniu; do potwierdzenia przez RD na arkuszu (docs/research/figury-ko182-niepewne-rh2c.md)"
+  },
+  "Butterfly Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "fałszywy alarm — rzut nogi zrotowanej na zewnątrz, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Child's Pose": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "fałszywy alarm — pełne zgięcie kolan, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Double Kettlebell Windmill": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "fałszywy alarm — 13° na granicy, niewidoczne na arkuszu (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Frog Sit-Ups": {
+   "znaleziska": [
+    "kolano-kierunek/L",
+    "kolano-kierunek/R"
+   ],
+   "powod": "fałszywy alarm — pozycja żaby (kolana na zewnątrz), automat liczy rzut uda zrotowanego (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Front Squat": {
+   "znaleziska": [
+    "heels:lokiec-zakres/L",
+    "heels:lokiec-zakres/R",
+    "kneesIn:lokiec-zakres/L",
+    "kneesIn:lokiec-zakres/R",
+    "lokiec-zakres/L",
+    "lokiec-zakres/R"
+   ],
+   "powod": "fałszywy alarm — front rack: łokieć mocno zgięty z gryfem na barkach jest poprawny (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Kettlebell Windmill": {
+   "znaleziska": [
+    "lokiec-kierunek/R"
+   ],
+   "powod": "fałszywy alarm — 13° na granicy, niewidoczne na arkuszu (przegląd wzrokowy RW3, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Seated Floor Hamstring Stretch": {
+   "znaleziska": [
+    "kolano-kierunek/L"
+   ],
+   "powod": "fałszywy alarm — rzut nogi zrotowanej, poprawne (przegląd wzrokowy RW4, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Single Arm Overhead Press (hantel)": {
+   "znaleziska": [
+    "lokiec-kierunek/L"
+   ],
+   "powod": "fałszywy alarm (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
+  },
+  "Single Arm RDL (hantel/linka)": {
+   "znaleziska": [
+    "roundBack:lokiec-kierunek/L"
+   ],
+   "powod": "fałszywy alarm — poza błędu roundBack (przegląd wzrokowy RW1, 03.12.2026; ko-182/zbiorczy.md)"
+  }
+ }
+}

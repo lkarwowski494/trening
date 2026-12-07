@@ -1,0 +1,1178 @@
+{
+ "format": "recenzja-rd@1",
+ "rodziny": {
+  "calf_raise": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "calf_raise",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "calf_raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RB (KO-182/183 „1B”: sztanga na plecach — łokcie w dół i w tył, c4447369), RG (KO-186: hantel na udzie, 427bab2f), RH1b (siedzące wspięcia z podestem 10 cm, 53800c54), RH1e (generator odtwarza, 60431f4e); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 6: Calf Raise (sztanga) i Smith Machine Calf Raise — tylko ręce przy sztandze na plecach: łokieć pod i za gryfem (bark 32°, łokieć 49°; c75b527e: łokieć przed klatką), gryf na górze pleców, z Smith pionowo po prowadnicy (x stałe). Siedzące ×4 (Seated, Barbell Seated, Seated (hantle), Dumbbell Seated One-Leg): podest 10 cm, podstawa palców na krawędzi w dole (x 55,0 przy krawędzi 54; y 10,4), pięta 3,6 cm — 6,8 cm pod podstawą palców (rozciągnięcie, kostka 87° → 159°, zgodnie z calf.move); hantel na udzie tuż nad kolanem (zgodnie z ustaleniem hantel-wspiecia); jednonóż — noga wolna zostaje na krawędzi w rozciągnięciu. Stojące: kolana 174–175° (calf.knees „lekko ugięte”), kostka 89° → 152° (zgięcie podeszwowe ok. 41° od stania), miednica w górę o 14,2 cm. Znalezisko NISKIE N1 (nazwane uproszczenie, potwierdzam z listy RD): stopa sztywna — we wspięciu styk na czubku buta, podstawa palców 4,8 cm (stojąc) / 4,1 cm (siedząc) nad krawędzią przy u = 1. Bez znalezisk KRYTYCZNYCH/WYSOKICH.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (7): Band Calf Raise; Calf Raise (linki); Donkey Calf Raise; Single Leg Calf Raise; Smith Machine Reverse Calf Raise; Standing Calf Raise; Łydki na stopniu. Zmienione (6) z md5 c75b527e→1f025a92: Barbell Seated Calf Raise e4bc7e01f0→2f69e604c9; Calf Raise (sztanga) 5e28eddc4e→3dc043af45; Dumbbell Seated One-Leg Calf Raise e1a677d0bb→4d857ac34f; Seated Calf Raise e49c67305f→7265ab6319; Seated Calf Raise (hantle) c5feb1afdb→158062191a; Smith Machine Calf Raise 831add9fda→bf13a3791e. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "c0fffa8a8824",
+     "liczba": 13,
+     "cwiczenia": [
+      "Band Calf Raise",
+      "Barbell Seated Calf Raise",
+      "Calf Raise (linki)",
+      "Calf Raise (sztanga)",
+      "Donkey Calf Raise",
+      "Dumbbell Seated One-Leg Calf Raise",
+      "Seated Calf Raise",
+      "Seated Calf Raise (hantle)",
+      "Single Leg Calf Raise",
+      "Smith Machine Calf Raise",
+      "Smith Machine Reverse Calf Raise",
+      "Standing Calf Raise",
+      "Łydki na stopniu"
+     ],
+     "bez_rysunku": [
+      "Smith Machine Reverse Calf Raise"
+     ]
+    }
+   },
+   "v1": {
+    "Standing Calf Raise": {
+     "rodzina": "calf_raise",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "autor wpisu z 2026-11-11",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-11 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "docelowy": "zastapiona",
+     "sha": "9f988839b4bf"
+    },
+    "Łydki na stopniu": {
+     "rodzina": "calf_raise",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "autor wpisu z 2026-10-27",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-27 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "docelowy": "zastapiona",
+     "sha": "c9c064b6d644"
+    }
+   },
+   "karty": {
+    "Band Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "515cadf17b7d"
+    },
+    "Barbell Seated Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "3aad793b63ec"
+    },
+    "Calf Raise (linki)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "ecbc9d005955"
+    },
+    "Calf Raise (sztanga)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "ba118e804b14"
+    },
+    "Dumbbell Seated One-Leg Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "14eb7315f1d8"
+    },
+    "Seated Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny i programista (agenci; wskazówki etapu 1 od 08.10.2026, docs/18; dane data/zrodla/cues.json, teksty lib/cues/text/pl.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-28 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "391a8cab9dab"
+    },
+    "Seated Calf Raise (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "3aad793b63ec"
+    },
+    "Single Leg Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "8a286d41591b"
+    },
+    "Smith Machine Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "ba118e804b14"
+    },
+    "Standing Calf Raise": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "tlumacz r2/cues-en",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-29 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "ba118e804b14"
+    },
+    "Łydki na stopniu": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "97256f2c49e7"
+    }
+   },
+   "zestawy": {
+    "Donkey Calf Raise": {
+     "rodzina": "calf",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "58dfc0b13605"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "hip_bridge": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "hip_bridge",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "hip_bridge": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RB (KO-182/183 „1B”: łokcie ku plecom i na zewnątrz, 57f9c608; zgłoszenie z TestFlight); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 3 (Glute Bridge (sztanga), Hip Thrust (sztanga), Smith Machine Hip Thrust) — tylko biegun łokcia: łokieć teraz pod linią barków ku podłodze (Hip Thrust u = 0: łokieć y 40,0 przy barkach 52,5; c75b527e: 63,2 — ku sufitowi, „łokcie odwrotnie”), ramię wzdłuż tułowia, dłonie na gryfie; Glute Bridge — łokieć 7,4 cm nad podłogą, bez przenikania. Nogi i miednica bajtowo jak w c75b527e (biodro 117° → 162°, kolano na górze 98°; gb.move „barki, biodra i kolana w linii” — bez zmian od recenzji). Smith: gryf pionowo po prowadnicy. Bez znalezisk.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (8): Frog Pump; Glute Bridge; Hip Thrust (hantel); London Bridges; Machine Hip Thrust; Single Leg Glute Bridge; Single Leg Hip Thrust; Stability Ball Hip Bridge. Zmienione (3) z md5 c75b527e→1f025a92: Glute Bridge (sztanga) 2ef2d80092→5c0efbfd56; Hip Thrust (sztanga) 9c4ac942f1→dbe476d978; Smith Machine Hip Thrust 24f1b9ebb6→8697fefc36. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "d97af2c7fb10",
+     "liczba": 11,
+     "cwiczenia": [
+      "Frog Pump",
+      "Glute Bridge",
+      "Glute Bridge (sztanga)",
+      "Hip Thrust (hantel)",
+      "Hip Thrust (sztanga)",
+      "London Bridges",
+      "Machine Hip Thrust",
+      "Single Leg Glute Bridge",
+      "Single Leg Hip Thrust",
+      "Smith Machine Hip Thrust",
+      "Stability Ball Hip Bridge"
+     ],
+     "bez_rysunku": [
+      "London Bridges"
+     ]
+    }
+   },
+   "v1": {
+    "Glute Bridge": {
+     "rodzina": "hip_bridge",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050), linia 1.1, 31.10.2026",
+     "autor": "programista (wykonawca ACG, 31.10.2026)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-31 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "docelowy": "zastapiona",
+     "sha": "51c837437b08"
+    },
+    "Hip Thrust (hantel)": {
+     "rodzina": "hip_bridge",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "autor wpisu z 2026-10-27",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-27 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "docelowy": "zastapiona",
+     "sha": "ea79c35cb1c3"
+    },
+    "Hip Thrust (sztanga)": {
+     "rodzina": "hip_bridge",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "autor wpisu z 2026-10-27",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-10-27 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "docelowy": "zastapiona",
+     "sha": "cf66415fde99"
+    }
+   },
+   "karty": {
+    "Glute Bridge": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (karta własna, lib/cues/data.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "f32edd829b53"
+    },
+    "Glute Bridge (sztanga)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "67dad95fa67f"
+    },
+    "Hip Thrust (hantel)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (karta własna, lib/cues/data.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "6326ebc613fc"
+    },
+    "Hip Thrust (sztanga)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (karta własna, lib/cues/data.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "bf169c7b0d2c"
+    },
+    "Single Leg Glute Bridge": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "31f568d6405f"
+    },
+    "Single Leg Hip Thrust": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista A2",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-08 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "b35ad6424e1d"
+    }
+   },
+   "zestawy": {
+    "Frog Pump": {
+     "rodzina": "bridge",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "77bf4058d062"
+    },
+    "Machine Hip Thrust": {
+     "rodzina": "bridge",
+     "werdykt": "do poprawy",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (do poprawy) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "67ad773288df"
+    },
+    "Smith Machine Hip Thrust": {
+     "rodzina": "bridge",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "67ad773288df"
+    },
+    "Stability Ball Hip Bridge": {
+     "rodzina": "bridge",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne, 25.10.2026)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "cb742a908ec8"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "glute_floor": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "glute_floor",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "glute_floor": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RB (KO-182/183 „1B”: Hip Extension with Bands — dłonie na biodrach, poprawki-ko182.mjs); zmiana silnika rysowania draw.ts po c75b527e (słupki uchwytów z przodu — Machine Glute Kickback, pozy bez zmian); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 2. Hip Extension with Bands: dłonie na biodrach, łokcie w tył (z boku) i na boki (z przodu) zamiast „skrzydeł” przed klatką; nogi bez zmian. Machine Glute Kickback: dane pozy bajtowo równe c75b527e (poses/glute_floor.json), zmienia się tylko rysunek uchwytów w widoku z przodu — dwa słupki od dłoni do podłogi (uchwyty maszyny); z boku bez zmian; dźwignia z przodu po skosie od osi przy biodrze do kostki — jak w c75b527e (zrecenzowane). Bez znalezisk.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (5): Cable Kickback; Clamshell; Donkey Kick; Fire Hydrant; Prone Flutter Kicks. Zmienione (2) z md5 c75b527e→1f025a92: Hip Extension with Bands 7e8eb0d1ac→d45a0207e0; Machine Glute Kickback 2e4dffd720→6173907a8b. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "9fd377e5fea4",
+     "liczba": 7,
+     "cwiczenia": [
+      "Cable Kickback",
+      "Clamshell",
+      "Donkey Kick",
+      "Fire Hydrant",
+      "Hip Extension with Bands",
+      "Machine Glute Kickback",
+      "Prone Flutter Kicks"
+     ],
+     "bez_rysunku": []
+    }
+   },
+   "v1": {},
+   "karty": {
+    "Cable Kickback": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "00c3363b505c"
+    },
+    "Clamshell": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "eeb474aeef3c"
+    },
+    "Donkey Kick": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "90713799544e"
+    },
+    "Fire Hydrant": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "9941c4ec90d1"
+    },
+    "Hip Extension with Bands": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "8c83adfcf23f"
+    }
+   },
+   "zestawy": {
+    "Machine Glute Kickback": {
+     "rodzina": "hipExt",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "5541a16a3e76"
+    },
+    "Prone Flutter Kicks": {
+     "rodzina": "hipExt",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (subagent, partia 7, sesja D); poprawki r1 — inny programista (79a59d21)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "5541a16a3e76"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "olympic": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "olympic",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "olympic": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RE (KO-183: Clean and Jerk — podciągnięcie łokci, biegun ciągu 16–19°, f1d5d97f), RB (sztanga na plecach — Snatch Balance, c4447369), RH1c (regresje po RE: wzruszenie po wyproście, Block Power Clean kolano 74°, 9a4a67ee); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 19 (biegun łokcia w ciągu [−0,3; −1; 1] — łokcie w tył i na zewnątrz; Clean and Jerk z pełnym podciągnięciem łokci, 20 klatek; Snatch Balance start ze sztangą na plecach; 4 wzruszenia i Block Power Clean z RH1c). Ręce w ciągu 156–163° (zasięg 63,2 cm — przybliżenie z generatora), żadnego przeprostu łokcia (Clean and Jerk max 166° przy odbiorze nad głową; RW „przeprost w podciąganiu” usunięty). Potwierdzam z listy RD: Clean Shrug / Snatch Shrug / Clean Pull / Snatch Pull — barki w górę dopiero od u = 0,90 / 0,90 / 0,95 / 1,00, po osiągnięciu maks. wyprostu biodra (163° od u = 0,85; 0,85; 0,95; 0,95 — w Clean Pull wzruszenie 0,5 cm w tej samej próbce). Block Power Clean — przyjęcie przy zgięciu kolana 73° (kolano 107° w mojej mierze), biodro na górze ciągu 163° wobec 166° w staniu (zgięcie ok. 3–8° zależnie od miary) — przybliżenie wobec olympic.triple, NISKIE N2. Snatch Balance: start — łokcie pod gryfem w dół i w tył (naprawa „gryf za karkiem” potwierdzona). Znalezisko ŚREDNIE Ś1 (sprzed RH, ruch bajtowo jak w zrecenzowanym 08.11 poza rękami startu): gryf wyciskany 37 cm w górę (142 → 179 cm, u 0,40–0,65) przy stałym ugięciu kolan 142° i łokciu 104°, dopiero potem przysiad z gryfem opadającym do 143 cm — to bliżej wyciskania zza karku i przysiadu nad głową niż wybicia i szybkiego wejścia pod gryf (olympic.sbMove; błąd karty olympic.mis.slowDrop). NISKIE N3 (bez zmian od c75b527e): Clean and Jerk — nożyce na końcu głębokie (miednica 65 cm, stanie 107 cm; kolano tylnej nogi zgięte 111°). Bez znalezisk KRYTYCZNYCH/WYSOKICH.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (6): Jerk Balance; Jerk Dip Squat; Power Jerk; Rack Delivery; Split Jerk; Squat Jerk. Zmienione (19) z md5 c75b527e→1f025a92: Barbell Snatch 172a7f1de6→69924d0525; Block Clean d71669d37d→24356fbcf9; Block Power Clean 74e7f86e81→0683aa0279; Block Power Snatch 6e7815cc65→b0d6eb6377; Block Snatch 565a98ce7d→a955e0366f; Clean 87a7f8f5f9→f4730ce07e; Clean Pull 50144672e3→f7e133630e; Clean Shrug 283cb80ffb→603afbca68; Clean and Jerk 06a60679bc→43ffdf9a6a; Hang Clean 101c0c8653→7c976d98fa; Hang Snatch 990f2564b1→730ddb9b6f; Muscle Snatch 61e3433941→e2a57592b4; Power Clean 29302a5982→c1ab4fda96; Power Snatch 9313a56634→2475158799; Snatch Balance 613cf0d06b→08e6f8c362; Snatch Pull 6a358a894c→e623cf6e53; Snatch Shrug 964c203545→7224e171ce; Split Clean 884a0a92b9→14b53e76eb; Split Snatch a14b96ec64→1655a6790b. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "cae4ce95480b",
+     "liczba": 25,
+     "cwiczenia": [
+      "Barbell Snatch",
+      "Block Clean",
+      "Block Power Clean",
+      "Block Power Snatch",
+      "Block Snatch",
+      "Clean",
+      "Clean Pull",
+      "Clean Shrug",
+      "Clean and Jerk",
+      "Hang Clean",
+      "Hang Snatch",
+      "Jerk Balance",
+      "Jerk Dip Squat",
+      "Muscle Snatch",
+      "Power Clean",
+      "Power Jerk",
+      "Power Snatch",
+      "Rack Delivery",
+      "Snatch Balance",
+      "Snatch Pull",
+      "Snatch Shrug",
+      "Split Clean",
+      "Split Jerk",
+      "Split Snatch",
+      "Squat Jerk"
+     ],
+     "bez_rysunku": [
+      "Rack Delivery"
+     ]
+    }
+   },
+   "v1": {},
+   "karty": {
+    "Barbell Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "902ba4a32345"
+    },
+    "Block Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "8acfe0d687b2"
+    },
+    "Block Power Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "22b60748d197"
+    },
+    "Block Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "0fd7d39fb6f6"
+    },
+    "Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "86b3cd5106dc"
+    },
+    "Clean Pull": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "b3a5a8382e26"
+    },
+    "Clean and Jerk": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "3a85656d4b68"
+    },
+    "Hang Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "6d4aeefcbd8e"
+    },
+    "Hang Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "a91710c16eaf"
+    },
+    "Jerk Balance": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "489d1780af9d"
+    },
+    "Jerk Dip Squat": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "0f7aacdf6bc6"
+    },
+    "Muscle Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "73dd69c0b004"
+    },
+    "Power Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "8c1429ed1b57"
+    },
+    "Power Jerk": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "c139725fa438"
+    },
+    "Power Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "180a76738d4d"
+    },
+    "Snatch Balance": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "4b798318dab4"
+    },
+    "Snatch Pull": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "2b3fe9cfd271"
+    },
+    "Split Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "b387e35c4cdc"
+    },
+    "Split Jerk": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "1a7a3827dd0a"
+    },
+    "Split Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "ddb6f2c695b0"
+    },
+    "Squat Jerk": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "d2a548469d36"
+    }
+   },
+   "zestawy": {
+    "Block Power Snatch": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-02 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "232b3661bba2"
+    },
+    "Clean Shrug": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne na wzorzec ruchu; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Nowy wpis (brak w figury-recenzja.json): zestaw ogólny oly — oly.back („Na starcie plecy proste, klatka do góry.”), oly.close („Sztanga blisko ciała przez cały ciąg.”), błąd oly.mis; zgodne z rysunkiem (start z zawisu przy udach z prostymi plecami, gryf przy udach, wzruszenie po wyproście).",
+     "sha": "40d3dbef1702"
+    },
+    "Snatch Shrug": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestawy ogólne na wzorzec ruchu; lib/figures/v2/cue-sets.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Nowy wpis (brak w figury-recenzja.json): zestaw ogólny oly — oly.back („Na starcie plecy proste, klatka do góry.”), oly.close („Sztanga blisko ciała przez cały ciąg.”), błąd oly.mis; zgodne z rysunkiem (start z zawisu przy udach z prostymi plecami, gryf przy udach, wzruszenie po wyproście).",
+     "sha": "40d3dbef1702"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "thruster": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "thruster",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "thruster": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RH1d (KO-190 c.d.: Clean and Press start z podłogi, Thruster (hantle) chwyt neutralny, 997eadb8); scalenie RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 2. Clean and Press — potwierdzam z listy RD: start z podłogi (gryf 22,4 cm — talerze na ziemi), gryf 11,4 cm przed kostką (przednia część śródstopia), miednica 50,8 cm — 4,5 cm nad kolanami, goleń 16°, plecy proste; gryf mija kolana z przodu, potem zarzut i wyciskanie (łokieć 160° na górze); pętla wraca na podłogę bez odłożenia (nazwane przybliżenie). Thruster (hantle) — potwierdzam: chwyt neutralny w każdej klatce (z boku hantel wzdłuż osi przód–tył), przysiad do zgięcia kolana 124° (thruster.depth). NISKIE N4 (bez zmian od c75b527e): na górze łokieć 136–139° (thruster.fullExt „ręce wyprostowane”), a w Clean and Press na starcie łokieć 139° — zgięcie wyłącznie w płaszczyźnie czołowej (łokieć na zewnątrz), w jedynym widoku z boku ręka wygląda na prostą. Bez znalezisk KRYTYCZNYCH/WYSOKICH.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (1): Kettlebell Thruster. Zmienione (2) z md5 c75b527e→1f025a92: Clean and Press f1f406e4f7→0aff35e20d; Thruster (hantle) bf57dc2fd3→a58b604ecf. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "63134d71759e",
+     "liczba": 3,
+     "cwiczenia": [
+      "Clean and Press",
+      "Kettlebell Thruster",
+      "Thruster (hantle)"
+     ],
+     "bez_rysunku": []
+    }
+   },
+   "v1": {},
+   "karty": {
+    "Kettlebell Thruster": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (karta); rysunek: programista partii 4",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "175baa530c3a"
+    },
+    "Thruster (hantle)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (karta); rysunek: programista partii 4",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "6606839c306f"
+    }
+   },
+   "zestawy": {
+    "Clean and Press": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestaw oly; źródła data/zrodla/wskazowki-ogolne.json); włączenie rodziny i poprawki rysunku: programista partii 4 (figury/partia-4-thruster @ 0ee59a94)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "84f205b001d6"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "strongman": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "strongman",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "strongman": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RB (KO-182/183 „1B”: Yoke Walk — rozstaw dłoni ±42 cm i łokieć z rigu sztangi na plecach, c4447369); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmieniony 1: Yoke Walk — ręce: łokieć w dół i w tył pod gryfem (było: ręka złożona 149°, przedramię przez klatkę); chód i położenie gryfu bez zmian. Potwierdzam z listy RD: jarzmo rysowane jako sztanga z talerzami — talerz zasłania tył głowy w widoku z boku (talerze leżą bocznie, nazwane uproszczenie PRZYBLIZENIA). 9 ćwiczeń bez rysunku (otwarte, Jefferson Squat) bez zmian. Bez znalezisk.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (9): Atlas Stones; Circus Bell; Conan's Wheel; Jefferson Squat; Keg Load; Log Lift; Power Stairs; Sandbag Load; Tire Flip. Zmienione (1) z md5 c75b527e→1f025a92: Yoke Walk 404b12d4cb→169c2bf12f. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "86d19c63a290",
+     "liczba": 10,
+     "cwiczenia": [
+      "Atlas Stones",
+      "Circus Bell",
+      "Conan's Wheel",
+      "Jefferson Squat",
+      "Keg Load",
+      "Log Lift",
+      "Power Stairs",
+      "Sandbag Load",
+      "Tire Flip",
+      "Yoke Walk"
+     ],
+     "bez_rysunku": [
+      "Atlas Stones",
+      "Circus Bell",
+      "Conan's Wheel",
+      "Jefferson Squat",
+      "Keg Load",
+      "Log Lift",
+      "Power Stairs",
+      "Sandbag Load",
+      "Tire Flip"
+     ]
+    }
+   },
+   "v1": {},
+   "karty": {},
+   "zestawy": {
+    "Yoke Walk": {
+     "rodzina": "carry",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (zestaw carry, 25.10.2026; źródła data/zrodla/wskazowki-ogolne.json); włączenie rodziny: programista partii 8 (figury/partia-8-sled_strongman; pozy poses/sled_throw.json i poses/strongman.json, nakładki overlay/sled_throw.ts i overlay/strongman.ts)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "21ce36d7bae6"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  },
+  "kb_ballistic": {
+   "format": "recenzja-szkielet@1",
+   "rodzina": "kb_ballistic",
+   "opis": "Szkielet wpisów recenzji rodziny v2 (scripts/recenzja-szkielet.mjs). Recenzent wypełnia werdykt, data, kto, stan, autor, recenzent, uwagi (v2: także slad); pola sha, liczba, rodzina i cwiczenia są wyliczone — nie zmieniać. v1: werdykt „zastapiona” (pole docelowy). Sprawdzenie: node scripts/recenzja-szkielet.mjs --sprawdz <plik>.",
+   "v2": {
+    "kb_ballistic": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista RB (KO-182/183 „1B”: wolna ręka zwisa swobodnie −90°/18°, 07717e16); scalenia RC/RI — koordynator",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Zmienione 7 (jednorącz: Kettlebell Clean, Kettlebell Snatch, One-Arm Kettlebell Clean and Jerk, Jerk, Push Press, Split Jerk, Snatch (hantel)) — tylko wolna ręka: zwisa pionowo z barku (w skłonie ku podłodze), łokieć lekko zgięty; ręka z ciężarem i nogi bajtowo jak w c75b527e. Karta milczy o wolnej ręce — bez twierdzenia. Rack przy barku z łokciem przy tułowiu (kbb.rack) bez zmian. Bez znalezisk.",
+     "slad": "md5 ruchu (shapesAt z mięśniami + contactShapes + trailFor; u co 1/16, wszystkie widoki, poza poprawna i każda poza błędu z doboru po kartach) policzone w c75b527e (git worktree) i 1f025a92; pełny wynik skrot-v2-wynik równy dla ćwiczeń bez zmian ruchu. Bez zmian ruchu (10): Bottoms-Up Clean From The Hang Position; Double Kettlebell Clean; Double Kettlebell Jerk; Double Kettlebell Push Press; Double Kettlebell Snatch; Dumbbell Clean; Kettlebell Pirate Ships; Kettlebell Sumo High Pull; Kettlebell Swing; One-Arm Kettlebell Swings. Zmienione (7) z md5 c75b527e→1f025a92: Kettlebell Clean 1537cc906f→156b2e435d; Kettlebell Snatch 8ba4bf5039→f66f36433b; One-Arm Kettlebell Clean and Jerk 6d1fa7f8b8→18380731fd; One-Arm Kettlebell Jerk 1eabcc3d23→f80bda437a; One-Arm Kettlebell Push Press 5a447e073c→d9917d3fa4; One-Arm Kettlebell Split Jerk b0aaa8656a→f9a5125e47; Snatch (hantel) 605657ebfb→acf77f6049. Arkusze arkusz-slad.mjs (21 kadrów co 0,05, ślad toru, odstęp ciężaru) dla każdego zmienionego ćwiczenia i każdego widoku z views; kadry u = 0 / 0,5 / 1 (calf_raise, hip_bridge, glute_floor) i co 0,15 (olympic, thruster, strongman, kb_ballistic) oglądane w powiększeniu 1–2× z SVG; kąty stawów z frameAt co 0,05 (skrypty w scratchpadzie recenzenta).",
+     "sha": "2672512e69a3",
+     "liczba": 17,
+     "cwiczenia": [
+      "Bottoms-Up Clean From The Hang Position",
+      "Double Kettlebell Clean",
+      "Double Kettlebell Jerk",
+      "Double Kettlebell Push Press",
+      "Double Kettlebell Snatch",
+      "Dumbbell Clean",
+      "Kettlebell Clean",
+      "Kettlebell Pirate Ships",
+      "Kettlebell Snatch",
+      "Kettlebell Sumo High Pull",
+      "Kettlebell Swing",
+      "One-Arm Kettlebell Clean and Jerk",
+      "One-Arm Kettlebell Jerk",
+      "One-Arm Kettlebell Push Press",
+      "One-Arm Kettlebell Split Jerk",
+      "One-Arm Kettlebell Swings",
+      "Snatch (hantel)"
+     ],
+     "bez_rysunku": [
+      "Kettlebell Pirate Ships"
+     ]
+    }
+   },
+   "v1": {
+    "Kettlebell Swing": {
+     "rodzina": "kb_ballistic",
+     "werdykt": "zastapiona",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "autor wpisu z 2026-11-10",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (zastapiona) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "docelowy": "zastapiona",
+     "sha": "a7fcbadd5b3f"
+    }
+   },
+   "karty": {
+    "Double Kettlebell Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "9741b4eba017"
+    },
+    "Double Kettlebell Jerk": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista P2 (sesja koordynatora 1.1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-03 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "15a14aabe7a5"
+    },
+    "Double Kettlebell Push Press": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "6fe0557af3f0"
+    },
+    "Double Kettlebell Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "bd0269dc441b"
+    },
+    "Kettlebell Clean": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "ba3a64a7651d"
+    },
+    "Kettlebell Snatch": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "075672f7c818"
+    },
+    "Kettlebell Swing": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista partii 1 (figury/partia-1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "aa1b9306d7dd"
+    },
+    "One-Arm Kettlebell Push Press": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "4044c2cbfc23"
+    },
+    "Snatch (hantel)": {
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "4324b03aab39"
+    }
+   },
+   "zestawy": {
+    "Bottoms-Up Clean From The Hang Position": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista partii 1 (figury/partia-1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "20c8125fdfa2"
+    },
+    "Dumbbell Clean": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "20c8125fdfa2"
+    },
+    "Kettlebell Sumo High Pull": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista partii 1 (figury/partia-1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "322d108d0345"
+    },
+    "One-Arm Kettlebell Clean and Jerk": {
+     "rodzina": "oly",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista (partia 1, subagent)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-10 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "20c8125fdfa2"
+    },
+    "One-Arm Kettlebell Jerk": {
+     "rodzina": "pushPress",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "badacz merytoryczny (agent; zestawy ogólne na wzorzec ruchu, 25.10.2026; lib/figures/v2/cue-sets.json, źródła data/zrodla/wskazowki-ogolne.json)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-02 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "cb9bd7c3e35d"
+    },
+    "One-Arm Kettlebell Split Jerk": {
+     "rodzina": "pushPress",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista partii 1 (figury/partia-1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ćwiczenie ze zmienionym ruchem — zob. uwagi rodziny).",
+     "sha": "42579ee70605"
+    },
+    "One-Arm Kettlebell Swings": {
+     "rodzina": "kbSwing",
+     "werdykt": "wyswietlana",
+     "data": "2026-12-06",
+     "kto": "audytor RD2 — recenzja niezależna różnicy figury/anatomia-scalenie @ 1f025a92 względem figury/kontrola-anatomii @ c75b527e (KO-182, bramka 4, L-047, L-050), 06.12.2026",
+     "stan": "zrecenzowana niezależnie (bramka 4, L-047, L-050) — recenzja różnicy RD2 po naprawach KO-182/183 i turze RH, 06.12.2026",
+     "autor": "programista partii 1 (figury/partia-1)",
+     "recenzent": "audytor RD2 (session_01BM51ofWwKycf1xeoyPNipK)",
+     "uwagi": "Skrót równy wpisowi z 2026-11-09 (wyswietlana) — treść bez zmian od recenzji; zgodność z rysunkiem po zmianach RD2 sprawdzona (ruch bez zmian).",
+     "sha": "37ceed504440"
+    }
+   },
+   "kroki": [
+    "node scripts/zrodla-runtime.mjs --write",
+    "node scripts/pokrycie-katalogu.mjs --write",
+    "node scripts/test-matrix.mjs --write",
+    "node scripts/readme.mjs --write",
+    "node scripts/zrodla-runtime.mjs --check && node scripts/pokrycie-katalogu.mjs --check && node scripts/test-matrix.mjs --check && node scripts/readme.mjs --check",
+    "npx jest tests/figury-recenzja.test.tsx tests/karty-recenzja.test.tsx tests/recenzja-wyjatki-1-1.test.ts tests/l047-recenzja-niezalezna.test.ts tests/figures-v2-tor.test.ts --runInBand"
+   ]
+  }
+ },
+ "opis": "Wypełnione szkielety recenzji rodzin RD2 (scripts/recenzja-szkielet.mjs, stan figury/anatomia-scalenie @ 1f025a92). Wpisy do docs/research/figury-recenzja.json przenosi przepisujący (nie autor, K13). Sprawdzenie każdego szkieletu: node scripts/recenzja-szkielet.mjs --sprawdz (pole rodziny w osobnym pliku)."
+}

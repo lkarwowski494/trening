@@ -16,7 +16,7 @@ import type { Fault } from '../errors';
 import { distSegSeg, mul, sag, type V3 } from '../math';
 import type { Contact, Frame, Prop } from '../scene';
 import { EQUIP } from '../draw';
-import { ease, legFK, mkFrame, solveRoot, type ShinRule } from './common';
+import { ease, kneeOutAt, legFK, mkFrame, solveRoot, type KneeOutTop, type ShinRule } from './common';
 import { squatFrame, type SquatParams } from './squat';
 import type { PoseIn } from '../skeleton';
 
@@ -37,6 +37,7 @@ export type HingeParams = {
   knees?: { s: [number, number]; late?: number; back?: number };
   /** Kierunek zgięcia kolana od przodu w poziomie (°; domyślnie 2 × rotacja stóp jak w przysiadzie): w sumo kolana idą nad palcami, więc = rotacja stóp. */
   kneeOut?: number;
+  kneeOutTop?: KneeOutTop;
   /** Przesunięcie barku względem gryfu (cm, + = bark przed gryfem) na starcie i na końcu. */
   sx: [number, number];
   platform?: number; band?: boolean; chain?: boolean; oneArm?: boolean; pull?: boolean;
@@ -53,14 +54,13 @@ export const HINGE = {
   dbFloorGrip: 30,
   /** Ręce proste: długość ręki minus 0,05 cm (łokieć ≈ 3° zgięcia; dokładny wyprost = osobliwość IK). */
   arm: BODY.uarm + BODY.farm + BODY.hand - 0.05,
-  /** Najdalej do tyłu (x kostki = 0): ciężar nie schodzi za śródstopie (ręce przy bokach nie mają kontaktu z nogami). */
   /** Martwy ciąg jedną ręką z boku: środek gryfu (x nad środkiem stopy, z po zewnętrznej stronie uda), gryf wzdłuż x. */
   sideBar: [6.5, 26] as [number, number],
   /** RDL i martwy na prostych nogach: bark przed gryfem na dole (cm) — ręce lekko odchylone do tyłu, kolana ≤ 27° (docs/research/28: 15° ± 12°) przy tułowiu ok. 60° od pionu. */
   rdlSxEnd: 25,
-  /** Tor ciężaru z krzywą kolan (`knees`): najdalej tyle cm poniżej prostej między końcami toru (strażnik toru dopuszcza 4 cm; zapas na próbkowanie). */
+  /** Tor ciężaru z krzywą kolan (`knees`): najdalej tyle cm poniżej prostej między końcami toru (strażnik toru: 4 cm; zapas na próbkowanie). */
   dev: 3.5,
-  xMin: 4.5, clear: 0.0, pulley: [75, 14] as [number, number],
+  xMin: 4.5, /* ciężar nie za śródstopie */ clear: 0.0, pulley: [75, 14] as [number, number],
   shin: {
     floor: { stand: 3, perKnee: 0.32, max: 28 } as ShinRule,
     /** Martwy ciąg klasyczny: goleń prawie pionowo (gryf zostaje nad środkiem stopy, tor niemal pionowy); uproszczenie ilustracyjne. */
@@ -163,7 +163,7 @@ export function hingeFrame(p0: HingeParams, u: number, fault?: Fault): Frame {
   const chain = (K: number, uu = u) => legFK(K, ruleAt(uu), ankles.R, single ? 0 : dzLeg);
   const legsAt = (K: number, uu = u): { hip: V3; knee: V3; ankle: V3 }[] => {
     const c = chain(K, uu); const pel: V3 = [c.hip[0], c.hip[1], 0];
-    return (single ? ['R'] as const : ['R', 'L'] as const).map(s => { const j = legJoints(pel, s, { ankle: ankles[s], toeOut: p.toeOut, kneeOut: p.kneeOut }); return { hip: j.hip, knee: j.knee, ankle: ankles[s] }; });
+    return (single ? ['R'] as const : ['R', 'L'] as const).map(s => { const j = legJoints(pel, s, { ankle: ankles[s], toeOut: p.toeOut, kneeOut: kneeOutAt(p, pel, s, ankles) }); return { hip: j.hip, knee: j.knee, ankle: ankles[s] }; });
   };
   /** Zgięcie kolana, przy którym bark (ciężar + ręka) leży w długości tułowia od biodra, dla ciężaru w x w chwili uu. */
   const kneeFor = (uu: number, x: number): number => { const a = at(uu); const S: V3 = [x + a.sx, a.y + a.L, 0]; return solveRoot(kk => { const h = chain(kk, uu).hip; return Math.hypot(S[0] - h[0], S[1] - h[1]) - Tl; }, 0, 141); };
@@ -203,7 +203,7 @@ export function hingeFrame(p0: HingeParams, u: number, fault?: Fault): Frame {
   const props: Prop[] = [{ k: 'floor', x0: -95, x1: 120 }]; const info: Record<string, V3> = {}; const contacts: Contact[] = [];
   const g = (z: number): V3 => [barX, barY, z];
   let arms: PoseIn['arms'] = { R: { grip: g(gripHalf), elbowPole: [0, -1, 0.2] }, L: { grip: g(-gripHalf), elbowPole: [0, -1, -0.2] } };
-  let legs: PoseIn['legs'] = { R: { ankle: ankles.R, toeOut: p.toeOut, kneeOut: p.kneeOut }, L: { ankle: ankles.L, toeOut: p.toeOut, kneeOut: p.kneeOut } };
+  let legs: PoseIn['legs'] = { R: { ankle: ankles.R, toeOut: p.toeOut, kneeOut: kneeOutAt(p, hip, 'R', ankles) }, L: { ankle: ankles.L, toeOut: p.toeOut, kneeOut: kneeOutAt(p, hip, 'L', ankles) } };
   if (p.oneArm && !single) arms = { R: { grip: g(sideBar ? gz : rz), elbowPole: [0, -1, 0.2] }, L: { grip: [barX - 4, barY + 20, -BODY.shHalf - 6], elbowPole: [0, -1, -0.5] } };
   if (single) {
     const back = mul(sag(tau + 180), 1); void back;

@@ -2,11 +2,18 @@
  "_opis": "Przybliżenia póz figur v2, które powołują się na ograniczenie silnika albo kontraktu (słowa: model, kontrakt, silnik w PRZYBLIZENIA generatora). Recenzja ruchu r2 (28.10.2026, L4): uzasadnienie „model stopy nie ma palców do tyłu” przeżyło zmianę silnika (podbicie 91–270° od b07c7ed7) i przez dzień opisywało nieistniejące ograniczenie. Reguła: wpis jest albo przejrzany przy bieżącym odcisku schematu kontraktu (przejrzane_przy = odciskKontraktu(schematRepo()); po zmianie schematu test czerwienieje, aż wpis zostanie przejrzany), albo jawnie do_przegladu z powodem. Nowe przybliżenie z takim uzasadnieniem bez wpisu tutaj blokuje test (scripts/figures/ograniczenia-silnika.mjs).",
  "wpisy": [
   {
+   "rodzina": "back_extension",
+   "cwiczenie": "Lower Back Curl",
+   "ograniczenie": "przybliżenie: wysokość uniesienia tułowia ograniczona zakresem wyprostu biodra modelu przy sztywnym tułowiu (wyprost lędźwi rysowany jako wyprost biodra)",
+   "status": "do_przegladu",
+   "powod": "nowe przybliżenie RH1d (KO-188/KO-190, 06.12.2026; docs/research/figury-ko182-niepewne-rh1d.md) dopisane przy scaleniu RI — sztywność tułowia modelu i granicę −17° potwierdza recenzja niezależna RD (docs/research/figury-ko182-do-rd.md)"
+  },
+  {
    "rodzina": "cable_row",
    "cwiczenie": "Seated Cable Row",
    "ograniczenie": "uproszczenie: ławka płaska, podnóżek jako skrzynia (kontrakt nie ma siedziska maszyny z oparciem)",
    "status": "przejrzane",
-   "przejrzane_przy": "bb05b0deffb9",
+   "przejrzane_przy": "931efa0b5949", "przejrzane_przy_uwaga": "06.12.2026 (KO-188, scalenie RI): zmiana kontraktu RH1b (KO-189) rozszerzyła tylko zakres pola kat dla dźwigni w trybie prosta o PROWADNICA_KAT (contract.ts, gear.ts) — ani siedziska maszyny, ani jarzma nie doszło, ograniczenie nadal istnieje; wcześniej 06.12.2026 (KO-187, RC): KO-182 RF dodała tylko pole kolumna wyciągu",
    "powod": "przegląd recenzenta niezależnego r1, 09.11.2026: stacja złożona z ławki (siedzisko 43 cm), skrzyni pod stopy (12 cm) i wyciągu jest poprawnym kierunkowo uproszczeniem (stopy oparte, kolana ≈ 30°, miednica na siedzisku — styk w 41/41 kadrach); poprzedni opis „kontrakt nie ma rysunku stacji” był nieaktualny; przegląd po zmianie kontraktu 11.11.2026 (W-02, P1-CALF-1: doszły tylko punkty dźwigni „barki” i „uda” — poduszki maszyny na ciele): siedziska maszyny z oparciem nadal nie ma, ograniczenie istnieje"
   },
   {
@@ -91,7 +98,7 @@
    "cwiczenie": "Yoke Walk",
    "ograniczenie": "uproszczenie sprzętu: jarzmo rysowane jako sztanga z talerzami (kontrakt sprzętu nie ma jarzma)",
    "status": "przejrzane",
-   "przejrzane_przy": "bb05b0deffb9",
+   "przejrzane_przy": "931efa0b5949", "przejrzane_przy_uwaga": "06.12.2026 (KO-188, scalenie RI): zmiana kontraktu RH1b (KO-189) rozszerzyła tylko zakres pola kat dla dźwigni w trybie prosta o PROWADNICA_KAT (contract.ts, gear.ts) — ani siedziska maszyny, ani jarzma nie doszło, ograniczenie nadal istnieje; wcześniej 06.12.2026 (KO-187, RC): KO-182 RF dodała tylko pole kolumna wyciągu",
    "powod": "recenzja niezależna r1, 10.11.2026 (strongman Ś1): położenie ciężaru i chód poprawne (gryf 12,8 cm za środkiem barków, 2,3 cm niżej, na górze pleców; dłonie na gryfie ±30 cm), więc sztanga zamiast jarzma jest dopuszczalnym, nazwanym uproszczeniem sprzętu; brak jarzma w kontrakcie sprzętu; przegląd po zmianie kontraktu 11.11.2026 (W-02, P1-CALF-1: doszły tylko punkty dźwigni „barki” i „uda” — poduszki maszyny na ciele): jarzma nadal nie ma (dźwignia „barki” to poduszka na prowadnicy maszyny, nie ciężar niesiony na plecach), ograniczenie istnieje"
   }
  ]

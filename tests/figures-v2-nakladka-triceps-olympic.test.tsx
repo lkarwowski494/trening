@@ -67,10 +67,13 @@ describe('dane: elementy rodzin olympic i triceps ← reguły ze źródłem (04.
   });
 });
 
+/* 07.12.2026 (KO-194, recenzja RD7): Clean Shrug i Snatch Shrug mają zrecenzowany zestaw ogólny oly (oly.back, oly.close — wpis „zestawy” wyswietlana), więc z treści karty
+ * wynikają elementy; rysunek nadal wstrzymany (V2_WSTRZYMANE), więc techniquesOf = [] (tabela OLY_WANT) — element nie jest rysowany. */
+const OLY_ZESTAW_WSTRZYMANE: Record<string, string[]> = { 'Clean Shrug': ['olympicBackRef', 'olympicBarCloseRef'], 'Snatch Shrug': ['olympicBackRef', 'olympicBarCloseRef'] };
 describe('element ⇔ wskazówka na karcie i reguła „ustalone” wariantu: tabela ćwiczeń', () => {
   test('olympic: techniquesOf = tabela dla KAŻDEGO ćwiczenia rodziny (24 z figurą), zdanie elementu istnieje', () => {
     expect(OLY_KEYS.length).toBe(24); expect(Object.keys(OLY_WANT).sort()).toEqual([...OLY_KEYS].sort());
-    for (const [k, w] of Object.entries(OLY_WANT)) { expect([k, techniquesOf(k)]).toEqual([k, w]); const have = new Set(cueIdsOf(k).ids); expect(techniquesFor('olympic', have, k).map(d => d.id)).toEqual(w);
+    for (const [k, w] of Object.entries(OLY_WANT)) { expect([k, techniquesOf(k)]).toEqual([k, w]); const have = new Set(cueIdsOf(k).ids); expect(techniquesFor('olympic', have, k).map(d => d.id)).toEqual(OLY_ZESTAW_WSTRZYMANE[k] ?? w);
       for (const id of w) expect(errorText(TECHNIQUE.olympic.find(d => d.id === id)!.cue.find(c => have.has(c))!).length).toBeGreaterThan(0); }
   });
   test('triceps: element ruchu w każdym ćwiczeniu z karty „zginaj/prostuj łokcie”; pion łokcia tylko Pushdown i Reverse Grip Pushdown; bez elementu: Machine / Cable Incline / Kneeling Cable (zdania ogólne bez ruchu łokcia)', () => {

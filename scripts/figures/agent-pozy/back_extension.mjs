@@ -45,10 +45,14 @@ export function reverseHyper(cw, o = {}) {
   return poza(RODZINA, cw, [PODLOGA(-120, 160), { rodzaj: 'rzymska', x: xp, top, kat: 0, walki: false }], fr, []);
 }
 
-/** Lower Back Curl: leżenie przodem na podłodze (głowa +x), barki unoszą się o ok. 12 cm, miednica zostaje na podłodze, nogi leżą. */
-export function lowerBackCurl(cw) {
-  const Y0 = 9.5; const us = [0, 0.25, 0.5, 0.75, 1]; const D = NOGA_PROSTA;
-  const fr = us.map((u) => { const phi = lerp(0, 7, ease(u)); const p = 90 - phi; const a = [-D, Y0 + 1.5]; const Sx = [Math.cos(phi * R) * T(), Y0 + Math.sin(phi * R) * T()];
+/** Lower Back Curl: leżenie przodem na podłodze (głowa +x), tułów unosi się wyraźnie (mostek i barki nad podłogą), miednica i nogi zostają na podłodze, ręce wzdłuż boków.
+ *  RH1d (06.12.2026, KO-190; badacz: „tak wysoko, jak się da”, bez forsowania przeprostu — cobra.mis): uniesienie 7° → UNIES_LBC (przybliżenie rysunku, źródła nie podają liczby). Tułów w modelu jest sztywny (zgięcie bend nie przesuwa barków),
+ *  więc wyprost lędźwi rysuje się jako wyprost biodra; górną granicę wyznacza zakres biodra modelu (−17°): 16° → biodro −16°, a kostki o 1,5 cm niżej (0 nad miednicą) dają zapas 1°. Test: tests/figury-ko182-rh1d.test.ts. */
+const UNIES_LBC = 16;
+const KOSTKA_LBC = 0;
+export function lowerBackCurl(cw, o = {}) {
+  const { unies = UNIES_LBC, kostkaY = KOSTKA_LBC } = o; const Y0 = 9.5; const us = [0, 0.25, 0.5, 0.75, 1]; const D = NOGA_PROSTA;
+  const fr = us.map((u) => { const phi = lerp(0, unies, ease(u)); const p = 90 - phi; const a = [-D, Y0 + kostkaY]; const Sx = [Math.cos(phi * R) * T(), Y0 + Math.sin(phi * R) * T()];
     const nog = (z) => ({ ankle: a, strona: 'dol', stopaPrzodem: true, z, pole: [0.15, -1, 0.1 * Math.sign(z || 1)] }); /* leżenie przodem: kolano ku przodowi uda, czyli w dół (nie do tyłu) */
     return ramkaPodloga({ u, miednica: [0, Y0], p, glowa: p * 0.9, nogi: { R: nog(9), L: nog(-9) }, rece: { R: { g: [Sx[0] - 50, 6, 24], pole: [0, 0.3, 1] }, L: { g: [Sx[0] - 50, 6, -24], pole: [0, 0.3, -1] } } }); });
   return poza(RODZINA, cw, [PODLOGA(-170, 130)], fr, []);
@@ -58,7 +62,7 @@ export const WYJATKI = {
   'Weighted Ball Hyperextension': 'talerz w kontrakcie to tarcza stojąca w płaszczyźnie y–z (nie da się go położyć płasko na klatce leżącego przodem), a piłka gimnastyczna ma kontakt z osią tułowia w odległości promień + 9,5 cm (wgniecenie ≤ 3 cm): przy zgięciu biodra ≥ 70° (reguła zawias_biodrowy) tułów wchodzi w piłkę o ponad 3 cm, a przy wyprostowanym na górze (biodro ≤ 15°) leży pod kątem ≈ 45–68° nad poziomem; talerz trzymany na wyprostowanych ramionach zahacza o podłogę lub piłkę',
 };
 export const PRZYBLIZENIA = {
-  'Lower Back Curl': 'przybliżenie: stopy grzbietem w dół, palce do tyłu (zgięcie podeszwowe 50° względem goleni leżącej poziomo; podbicie liczone z kierunku goleni), bez kontaktu palców z podłogą',
+  'Lower Back Curl': 'przybliżenie: wysokość uniesienia tułowia (16° nad poziomem, barki ok. 14 cm wyżej; granica: zakres wyprostu biodra modelu przy sztywnym tułowiu) wybrana do rysunku — źródła mówią „tak wysoko, jak się da” bez liczby (RH1d, 06.12.2026); stopy grzbietem w dół, palce do tyłu (zgięcie podeszwowe 50° względem goleni leżącej poziomo; podbicie liczone z kierunku goleni), bez kontaktu palców z podłogą',
 };
 export function generuj() {
   return {

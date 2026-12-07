@@ -88,7 +88,7 @@ describe('rejestr rodzajów sprzętu (gear.ts)', () => {
     for (const k of GEAR) { expect(GEAR_KINDS[k].opis.length).toBeGreaterThan(10); expect(typeof GEAR_KINDS[k].props).toBe('function'); }
     expect(GEAR_CAPS).toEqual(expect.arrayContaining(['pullup.bar', 'rings', 'barbell', 'ez_bar', 'axle_bar', 'box', 'bench.flat', 'db', 'kb', 'plate', 'med_ball', 'rack', 'bench.uprights', 'rack.safeties', 'smith', 'landmine', 'wall', 'trap_bar', 'farmers_handles', 'chains', 'cable.high', 'cable.mid', 'cable.low', 'cable.dual', 'cable.row_seat', 'lat_pulldown', 'ankle_strap', 'cable.handles', 'cable.rope', 'bench.flat', 'bench.incline', 'bench.decline', 'bands', 'stability_ball', 'foam_roller', 'preacher_bench', 'suspension', 'climbing_rope', 'sled', 'dip.bars', 'atlas_stones', 'keg', 'sandbag', 'sliders', 'ab_wheel', 'bosu', 'dip_belt', 'wrist_roller', 'hyperext_bench', 'ghd', 'glute_ham_raise', 'reverse_hyper', 'log_bar', 'tire', 'sledgehammer', 'neck_harness', 'rickshaw', 'yoke', ...MACHINE_CAPS]));
     expect(GEAR_CAPS.filter((c, i) => GEAR_CAPS.indexOf(c) !== i)).toEqual(['plate']); /* jedyna możliwość z dwoma rodzajami: talerz w dłoni albo wiszący na pasie */
-    expect(GEAR_EXTRA_FIELDS).toEqual(['promien', 'pionowo', 'dzwon', 'przesuniecie', 'hak', 'z', 'przed', 'dwa', 'chwyt', 'kat', 'walki', 'mocowanie', 'tryb', 'punkt', 'siedzisko', 'trzymanie']); expect(BELL_MODES).toEqual(['dol', 'wzdluz', 'tyl', 'gora', 'wzdluz_gora']);
+    expect(GEAR_EXTRA_FIELDS).toEqual(['promien', 'pionowo', 'dzwon', 'przesuniecie', 'hak', 'z', 'przed', 'dwa', 'chwyt', 'kat', 'walki', 'mocowanie', 'tryb', 'punkt', 'siedzisko', 'trzymanie', 'kolumna']); /* kolumna: KO-182 RF 03.12.2026 („1B” właściciela) */ expect(BELL_MODES).toEqual(['dol', 'wzdluz', 'tyl', 'gora', 'wzdluz_gora']);
   });
   test('punkty odniesienia (ref) mają liczby z EQUIP i nazwy pól; rodzaje bez ref (stare) nie mają go', () => {
     for (const k of ['hantel', 'kettlebell', 'talerz', 'pilka_lekarska'] as const) { const r = GEAR_KINDS[k].ref?.().join(' ') ?? ''; expect(r).toContain(k === 'pilka_lekarska' ? 'pilka_lekarska' : k); expect(r).toMatch(/\d/); }
@@ -260,6 +260,13 @@ describe('propsFrom: rekwizyty ze sprzętu i chwytów (sprzęt trzymany podąża
       expect(texts(LEGEXT({ punkt, trzyma: 'R', dlugosc: 47.5 }))).toContain('„podeszwy”');
       const fs2 = keyframeFrame(SLIDE({ punkt, trzyma: 'R', kat: 0 }), 0); const sl = fs2.props.find(p => p.k === 'slide') as Extract<Prop, { k: 'slide' }>; const a = fs2.sk.legs.R.ankle;
       expect(sl.to[0]).toBeCloseTo(a[0] + BODY.ankleH, 6); expect(sl.to[1]).toBeCloseTo(a[1], 6); expect(sl.to[2]).toBeCloseTo(a[2], 6); return;
+    }
+    if (punkt === 'pas') { /* pas na biodrach z łańcuchem (KO-188 RH1b, 06.12.2026): tylko prowadnica „prosta”; cel = środek miednicy; rysunek: łańcuch i znacznik pasa, bez szyny i poduszki */
+      expect(texts(LEGEXT({ punkt, trzyma: 'R', dlugosc: 47.5 }))).toContain('„pas”');
+      const fp = keyframeFrame(SLIDE({ punkt, trzyma: 'R' }), 0); const sl = fp.props.find(p => p.k === 'slide') as Extract<Prop, { k: 'slide' }>;
+      for (let i = 0; i < 3; i++) expect(sl.to[i]).toBeCloseTo(fp.sk.pelvis[i], 6); expect(sl.pas).toBe(true);
+      for (const v of ['side', 'front', 'top'] as View[]) { const ids = propShapes(fp.props, v).map(x => x.id); expect(ids).toContain('slideChain'); expect(ids).not.toContain('slideRail'); }
+      return;
     }
     const f = keyframeFrame(LEGEXT({ punkt, trzyma: 'R', dlugosc: 47.5 }), 0); const pv = f.props.find(p => p.k === 'pivot') as Extract<Prop, { k: 'pivot' }>;
     /* barki/uda (P1-CALF-1): góra barku = staw + oś tułowia · GIRTH.uarm[0]; udo = punkt LEVER_PAD.udaT odcinka biodro–kolano + promień kolidera uda */

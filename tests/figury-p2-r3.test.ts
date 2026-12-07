@@ -100,12 +100,16 @@ describe('5. U-L1: widoki na poziomie ćwiczenia (suwnice tylko z boku), zgodnie
     expect(viewsOf('Hack Squat', 'leg_machine')).toEqual(['side', 'front']); expect(viewsOf('Pendulum Squat', 'leg_machine')).toEqual(['side', 'front']);
     for (const f of FAMILIES) expect(viewsOf('Nieistniejące ćwiczenie', f.id)).toEqual(f.views);
   });
-  test('wyjątki widoków ćwiczeń są jawne: tylko suwnice, z powodem, i tylko podzbiór widoków rodziny', () => {
+  test('wyjątki widoków ćwiczeń są jawne: suwnice i podzbiory, z powodem, i tylko podzbiór widoków rodziny (poza jawnymi rozszerzeniami)', () => {
     /* rozszerzenie widoków (28.10.2026, recenzja treści plyo/sanie Z3): Wall Ball dostaje widok z przodu, bo błąd „kolana do środka” widać tylko z przodu; reszta rodziny sled_throw zostaje z boku */
-    const ROZSZERZENIA = ['Wall Ball'];
-    expect(Object.keys(EXERCISE_VIEWS).sort()).toEqual([...SUWNICE, ...ROZSZERZENIA].sort());
+    /* The Straddle (KO-182 „1B”, 03.12.2026): rozkrok widać tylko z przodu (recenzja wzrokowa RW4) */
+    /* Side-Lying Quad Stretch (RH1d, KO-188, 06.12.2026): widok z góry — zgięcie kolana leżąc na boku idzie wzdłuż osi kamery z boku */
+    const ROZSZERZENIA = ['Wall Ball', 'The Straddle', 'Side-Lying Quad Stretch']; const DODANY: Record<string, 'front' | 'top'> = { 'Side-Lying Quad Stretch': 'top' };
+    /* High Cable Curl (KO-188, 06.12.2026): tylko z przodu — z boku ramiona idą wzdłuż linii wzroku (pozycje niepewne RH2, tests/figury-anatomia-rh2.test.ts) */
+    const PODZBIORY = ['High Cable Curl'];
+    expect(Object.keys(EXERCISE_VIEWS).sort()).toEqual([...SUWNICE, ...PODZBIORY, ...ROZSZERZENIA].sort());
     for (const [cw, v] of Object.entries(EXERCISE_VIEWS)) { expect(v.reason.length).toBeGreaterThan(20); if (!ROZSZERZENIA.includes(cw)) for (const x of v.views) expect(FAMILY[v.family].views).toContain(x); expect(cw.length).toBeGreaterThan(0); }
-    for (const cw of ROZSZERZENIA) expect(EXERCISE_VIEWS[cw].views).toEqual([...FAMILY[EXERCISE_VIEWS[cw].family].views, 'front']);
+    for (const cw of ROZSZERZENIA) expect(EXERCISE_VIEWS[cw].views).toEqual([...FAMILY[EXERCISE_VIEWS[cw].family].views, DODANY[cw] ?? 'front']);
   });
 });
 
@@ -118,7 +122,16 @@ describe('6. U-L2: Lying Machine Squat z przodu — pręt dźwigni nie przechodz
       for (const s of sh.filter(x => x.k === 'line' && x.id === 'landmine')) { const l = s as unknown as { a: [number, number]; b: [number, number] }; const dd = distSegSeg([l.a[0], l.a[1], 0], [l.b[0], l.b[1], 0], [glowa.c[0], glowa.c[1], 0], [glowa.c[0], glowa.c[1], 0]); expect([w, u, dd > glowa.ry]).toEqual([w, u, true]); }
     }
   });
-  test('w widoku z boku dźwignia nadal jest rysowana (zmiana dotyczy tylko rzutu przez głowę)', () => { expect(dataShapes(d, 0.5, 'side').some(s => s.id === 'landmine')).toBe(true); });
+  /* KO-188 RH1 (06.12.2026): dźwignię obrotową (landmine) zastąpiła prowadnica wzdłuż oparcia (slideRail). Było: z boku rysowana dźwignia. Teraz: z boku prowadnica w każdej klatce,
+   * dźwigni obrotowej brak; z przodu odcinki prowadnicy nie dotykają głowy (jak dawniej odcinki dźwigni). Zmiana testu: RH1e, 06.12.2026. */
+  test('w widoku z boku maszyna nadal jest rysowana — prowadnica (od 06.12.2026 zamiast dźwigni obrotowej); z przodu prowadnica nie dotyka głowy', () => {
+    for (const u of GRID) { const sh = dataShapes(d, u, 'side'); expect([u, sh.some(s => s.id === 'slideRail'), sh.some(s => s.id === 'landmine')]).toEqual([u, true, false]); }
+    for (const w of wiersze(d)) for (const u of GRID) {
+      const sh = dataShapes(d, u, 'front', w); const glowa = sh.find(s => s.id === 'head' && s.k === 'ellipse') as unknown as { c: [number, number]; ry: number };
+      const szyny = sh.filter(x => x.k === 'line' && x.id === 'slideRail'); expect([w, u, szyny.length > 0]).toEqual([w, u, true]);
+      for (const s of szyny) { const l = s as unknown as { a: [number, number]; b: [number, number] }; const dd = distSegSeg([l.a[0], l.a[1], 0], [l.b[0], l.b[1], 0], [glowa.c[0], glowa.c[1], 0], [glowa.c[0], glowa.c[1], 0]); expect([w, u, dd > glowa.ry]).toEqual([w, u, true]); }
+    }
+  });
   test('ramka widoku z przodu nie rośnie o pręt nad głową: kształty z przodu mają mniej niż 80 cm wysokości całkowitej ponad podłogą + zapas', () => {
     const ys = dataShapes(d, 0, 'front').flatMap(s => s.k === 'line' ? [s.a[1], s.b[1]] : s.k === 'circle' ? [s.c[1] + s.r] : []); expect(Math.max(...ys)).toBeLessThan(150);
   });

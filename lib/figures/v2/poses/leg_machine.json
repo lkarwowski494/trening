@@ -760,13 +760,14 @@
     },
     {
      "rodzaj": "dzwignia",
-     "tryb": "obrot",
-     "punkt": "miednica",
+     "tryb": "prosta",
+     "kat": -65,
+     "punkt": "barki",
      "trzyma": "R",
-     "x": 119.9,
-     "y": 116.2,
-     "z": 0,
-     "dlugosc": 140
+     "x": -36.5,
+     "y": 122.1,
+     "z": 19,
+     "dlugosc": 29.5
     }
    ],
    "klatki": [
@@ -1473,13 +1474,14 @@
     },
     {
      "rodzaj": "dzwignia",
-     "tryb": "obrot",
-     "punkt": "miednica",
+     "tryb": "prosta",
+     "kat": -42,
+     "punkt": "barki",
      "trzyma": "R",
-     "x": 82.7,
-     "y": 157,
-     "z": 0,
-     "dlugosc": 140
+     "x": -63.1,
+     "y": 100.8,
+     "z": 19,
+     "dlugosc": 28.3
     }
    ],
    "klatki": [
@@ -1850,13 +1852,14 @@
     },
     {
      "rodzaj": "dzwignia",
-     "tryb": "obrot",
-     "punkt": "miednica",
+     "tryb": "prosta",
+     "kat": 67,
+     "punkt": "pas",
      "trzyma": "R",
-     "x": 12.8,
-     "y": 60.7,
+     "x": -32.7,
+     "y": 19.7,
      "z": 0,
-     "dlugosc": 33
+     "dlugosc": 77
     }
    ],
    "klatki": [
@@ -1922,7 +1925,7 @@
     {
      "u": 0.25,
      "miednica": [
-      -7.5,
+      -3.8,
       87.6,
       0
      ],
@@ -1981,7 +1984,7 @@
     {
      "u": 0.5,
      "miednica": [
-      -15.5,
+      -8.1,
       77.6,
       0
      ],
@@ -2040,7 +2043,7 @@
     {
      "u": 0.75,
      "miednica": [
-      -19.2,
+      -15.1,
       61,
       0
      ],

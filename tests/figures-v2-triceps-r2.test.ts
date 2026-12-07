@@ -1,5 +1,5 @@
 /*
- * Rodzina triceps — poprawki po recenzji ruchu R1 (04.11.2026): Ś-1 Tate Press (hantle poprzecznie, nachwyt), Ś-2 Kneeling Cable Triceps Extension (ławka podpiera),
+ * Rodzina triceps — poprawki po recenzji ruchu R1 (04.11.2026): Ś-1 Tate Press (hantle poprzecznie, nachwyt), Ś-2 Kneeling Cable Triceps Extension (ławka podpiera; od 06.12.2026, KO-188 RH2b — klęk na podłodze, ławka pod ramionami),
  * Ś-3 Lying Close-Grip Barbell Triceps Extension Behind The Head (gryf za głową). Każda miara ma negatyw odtwarzający wadę z recenzji (stare dane / ćwiczenie o tym samym kształcie).
  */
 import { keyframeFrame, type PoseData } from '@/lib/figures/v2';
@@ -30,16 +30,18 @@ describe('triceps R1 Ś-1: Tate Press — hantle leżą poprzecznie, nachwytem',
 
 describe('triceps R1 Ś-2: każda ławka w rodzinie podpiera postać', () => {
   /* ławki płaskie i ujemne (|kąt| ≤ 20°): skośne i oparcie maszyny mają inny obrys (x od dolnego końca), poza zakresem tej miary */
-  const zLawka = Object.keys(DATA).filter(k => DATA[k].sprzet.some(g => g.rodzaj === 'lawka' && Math.abs((g as any).kat) <= 20));
+  /* KO-188 RH2b (06.12.2026; badacz, pytania-rh2 pkt 4): Kneeling Cable Triceps Extension klęczy na PODŁODZE przed ławką, ławka podpiera ramiona (nie miednicę ani kostki) —
+     odwrócenie Ś-2 z 04.11.2026 (klęk na ławce, bez źródła); miara ramion na ławce: tests/figury-anatomia-rh2b.test.ts */
+  const zLawka = Object.keys(DATA).filter(k => k !== KNEEL && DATA[k].sprzet.some(g => g.rodzaj === 'lawka' && Math.abs((g as any).kat) <= 20));
   /** Ławka obejmuje [x − długość, x]; postać (miednica albo kostka) ma być nad nią w zakresie x (±5 cm). */
   const podpiera = (d: PoseData) => { const l = d.sprzet.find(g => g.rodzaj === 'lawka') as any; return U.every(u => { const f = keyframeFrame(d, u); return [f.sk.pelvis[0], f.sk.legs.R.ankle[0], f.sk.legs.L.ankle[0]].some(x => x <= l.x + 5 && x >= l.x - l.dlugosc - 5); }); };
   test.each(zLawka)('%s: ławka pod postacią', k => { expect([k, podpiera(DATA[k])]).toEqual([k, true]); });
-  test('Kneeling Cable Triceps Extension: kostki i kolana spoczywają na siedzisku (kostka nad blatem ławki), a nie 1 m obok', () => {
+  test('Kneeling Cable Triceps Extension (KO-188 RH2b, 06.12.2026): klęk na podłodze, łokcie na ławce — nie na siedzisku (odwrócenie Ś-2)', () => {
     const l = DATA[KNEEL].sprzet.find(g => g.rodzaj === 'lawka') as any; expect(l).toBeTruthy();
-    for (const u of U) { const f = keyframeFrame(DATA[KNEEL], u); expect(f.sk.legs.R.ankle[1]).toBeGreaterThanOrEqual(l.top); expect(Math.abs(f.sk.legs.R.ankle[0] - l.x)).toBeLessThan(l.dlugosc); }
+    for (const u of U) { const f = keyframeFrame(DATA[KNEEL], u); expect(f.sk.legs.R.knee[1]).toBeLessThan(12); expect(f.sk.arms.R.elbow[1]).toBeGreaterThan(l.top); expect(f.sk.arms.R.elbow[0]).toBeGreaterThanOrEqual(l.x - l.dlugosc); }
   });
   test('negatyw: ławka 130 cm przed postacią (stan sprzed poprawki) nie podpiera', () => {
-    const stare = JSON.parse(JSON.stringify(DATA[KNEEL])) as PoseData; (stare.sprzet.find(g => g.rodzaj === 'lawka') as any).x = 130;
+    const stare = JSON.parse(JSON.stringify(DATA[SKULL])) as PoseData; (stare.sprzet.find(g => g.rodzaj === 'lawka') as any).x = 230; /* KO-188 RH2b: negatyw na Skullcrusherze (Kneeling nie leży na ławce) */
     expect(podpiera(stare)).toBe(false);
   });
 });

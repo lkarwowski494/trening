@@ -85,8 +85,11 @@ export function problemySkrotow(karty: Record<string, WpisR>, pliki: Record<stri
 }
 
 const wczytajListe = (): Lista => JSON.parse(read('tests/l047-lista-zamrozona.json'));
+/** Plik recenzenta w formacie README (`karty` na wierzchu) albo zbiór wypełnionych szkieletów `recenzja-szkielet@1` (`rodziny.<r>.karty`, recenzje RD1–RD7 KO-194, 07.12.2026). */
+export const kartyPliku = (d: PlikR & { rodziny?: Record<string, PlikR> }): PlikR =>
+  d.rodziny ? { karty: Object.assign({}, d.karty ?? {}, ...Object.values(d.rodziny).map(r => r.karty ?? {})) } : d;
 const wczytajPliki = (): Record<string, PlikR> => Object.fromEntries(
-  fs.readdirSync(path.join(ROOT, DIR_RECENZJE)).filter(f => f.endsWith('.json')).map(f => [f, JSON.parse(read(`${DIR_RECENZJE}/${f}`)) as PlikR]));
+  fs.readdirSync(path.join(ROOT, DIR_RECENZJE)).filter(f => f.endsWith('.json')).map(f => [f, kartyPliku(JSON.parse(read(`${DIR_RECENZJE}/${f}`)))]));
 
 describe('L-047 A: recenzja niezależna w zapisie recenzji', () => {
   test('docs/research/figury-recenzja.json: wpisy „wyswietlana” od 28.10.2026 mają recenzję niezależną (autor ≠ recenzent)', () => {
@@ -155,6 +158,13 @@ describe('L-047 A: recenzja niezależna w zapisie recenzji', () => {
     expect(problemySkrotow({ ...stare, N: w('333333333333', '2026-11-03') }, { 'p-r1.json': { karty: { N: w('333333333333', '2026-11-03') } } }, lista)).toEqual([]);
     // dopisanie nowej karty do listy zatrzymuje limit
     expect(problemyListy({ ...lista, zwolnione: ['S1', 'N'] }, { ...stare, N: w('333333333333', '2026-10-28') }, {}, '2026-11-04')).toEqual(['zwolnione: 2 > maks 0 (lista tylko maleje)']);
+  });
+  test('L-047-A (07.12.2026, KO-194): plik recenzenta w formacie szkieletu (rodziny.<r>.karty) liczy się jak format README; bez zgodnego wpisu nadal błąd', () => {
+    const w = (sha: string) => ({ werdykt: 'wyswietlana', data: '2026-12-06', sha, recenzent: 'audytor RD', autor: 'programista' });
+    const plik = kartyPliku({ rodziny: { a: { karty: { A: w('aaaaaaaaaaaa') } }, b: { karty: { B: w('bbbbbbbbbbbb') } } } });
+    expect(problemySkrotow({ A: w('aaaaaaaaaaaa'), B: w('bbbbbbbbbbbb') }, { 'rd-r1.json': plik })).toEqual([]);
+    expect(problemySkrotow({ A: w('aaaaaaaaaaaa'), B: w('b0b0b0b0b0b0') }, { 'rd-r1.json': plik })).toEqual(['karty/B: sha, werdykt albo recenzent różni się od wpisu w rd-r1.json']);
+    expect(kartyPliku({ karty: { A: w('aaaaaaaaaaaa') } })).toEqual({ karty: { A: w('aaaaaaaaaaaa') } });
   });
   test('L-047-A: README recenzji opisuje krok recenzenta i wskazuje ten strażnik', () => {
     const r = read(`${DIR_RECENZJE}/README.md`);

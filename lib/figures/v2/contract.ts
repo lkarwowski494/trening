@@ -11,7 +11,7 @@ import { OVERHEAD_SHOULDER_EXCEPTION, overheadShoulderRange, trunkLeanDeg } from
 export { OVERHEAD_SHOULDER_EXCEPTION, overheadShoulderRange, trunkLeanDeg } from './overheadException';
 import { BODY, EXT_ROM, SIDES, jointAngles, solveSkeleton, type Side } from './skeleton';
 import type { Frame } from './scene';
-import { leverBodyFrom, GEAR, GEAR_KINDS, SEAT_LEN, BELL_MODES, CABLE_ATTACH, BENCH_KAT, BAND_MOUNT, LEVER_MODE, LEVER_POINT, SLED_HOLD, contactsFrom, gearFieldIssues, gearSetIssues, propsFrom, resolveBells, type Gear } from './gear';
+import { leverBodyFrom, GEAR, GEAR_KINDS, SEAT_LEN, BELL_MODES, CABLE_ATTACH, BENCH_KAT, PROWADNICA_KAT, BAND_MOUNT, LEVER_MODE, LEVER_POINT, SLED_HOLD, contactsFrom, gearFieldIssues, gearSetIssues, propsFrom, resolveBells, type Gear } from './gear';
 import { ARM_EXT, TRUNK_EXT, applyDelta, deltaAt, mirrorKey, poseAt, toPoseIn } from './poseInterp';
 export { ARM_EXT, NEUTRAL_ANKLE_DEG, TRUNK_EXT, applyDelta, deltaAt, mirrorKey, neutralFootPitch, poseAt, toPoseIn } from './poseInterp';
 import { withDumbbellAxis } from './dumbbellAxis';
@@ -210,13 +210,14 @@ export function poseSchema(family: string, scope?: PromptScope): Sch {
     z: num(-CONTRACT.coord, CONTRACT.coord, 'Położenie w z (cm; domyślnie 0): oś obrotu landmine, oś obrotu albo początek prowadnicy dźwigni maszyny, środek piłki/wałka, kolumna wyciągu, zaczep taśm, lina pionowa; poręcze: połowa rozstawu.'),
     trzymanie: { type: 'string', enum: [...SLED_HOLD], description: 'Tylko sanie: slupki (dłonie na słupkach, domyślnie) albo lina (lina od przodu sań do dłoni).' },
     tryb: { type: 'string', enum: [...LEVER_MODE], description: 'Tylko dzwignia (maszyna): obrot (sztywne ramię wokół osi, domyślnie) albo prosta (prowadnica liniowa pod kątem kat).' },
-    punkt: { type: 'string', enum: [...LEVER_POINT], description: 'Tylko dzwignia: punkt ciała, do którego mocuje się dźwignia: dlonie (domyślnie), kostki (wałek przy kostce), podeszwy (platforma pod stopą, tylko prowadnica „prosta”), miednica, barki (poduszki na barkach, góra barku), uda (poduszka na udach tuż nad kolanami); trzyma wskazuje stronę (domyślnie R).' },
+    punkt: { type: 'string', enum: [...LEVER_POINT], description: 'Tylko dzwignia: punkt ciała, do którego mocuje się dźwignia: dlonie (domyślnie), kostki (wałek przy kostce), podeszwy (platforma pod stopą, tylko prowadnica „prosta”), miednica, barki (poduszki na barkach, góra barku), uda (poduszka na udach tuż nad kolanami), pas (pas na biodrach z łańcuchem wzdłuż prowadnicy do obciążenia — belt squat; tylko prowadnica „prosta”); trzyma wskazuje stronę (domyślnie R).' },
     mocowanie: { type: 'string', enum: [...BAND_MOUNT], description: 'Tylko guma: zaczep (stały punkt x, y, z → dłonie), zaczep_kostki (stały punkt x, y, z → kostki), stopy (guma pod stopami), kostki (pętla między kostkami), dlonie (guma między dłońmi), sztanga (od końców gryfu do punktu pod/nad).' },
-    kat: num(BENCH_KAT.min, BENCH_KAT.max, 'Kąt w stopniach od poziomu. Lawka: kąt oparcia (0 = płaska, dodatni = skos głową wyżej, ujemny = ławka ujemna). Dzwignia w trybie prosta: kąt prowadnicy (0 = do przodu +x, 90 = w górę). Modlitewnik: kąt podpórki od poziomu (30–80).'),
+    kat: num(Math.min(BENCH_KAT.min, PROWADNICA_KAT.min), Math.max(BENCH_KAT.max, PROWADNICA_KAT.max), `Kąt w stopniach od poziomu. Lawka: kąt oparcia ${BENCH_KAT.min}…${BENCH_KAT.max} (0 = płaska, dodatni = skos głową wyżej, ujemny = ławka ujemna). Dzwignia w trybie prosta: kąt prowadnicy ${PROWADNICA_KAT.min}…${PROWADNICA_KAT.max} (0 = do przodu +x, 90 = w górę, −65 = w dół do przodu wzdłuż oparcia hack squat). Modlitewnik: kąt podpórki od poziomu (30–80).`),
     siedzisko: num(SEAT_LEN.min, SEAT_LEN.max, 'Tylko lawka: długość siedziska od zawiasu w stronę +x w cm (domyślnie 55; maszyny i ławki do siedzenia ok. 40–45; 2 = samo oparcie maszyny bez siedziska).'),
     walki: { type: 'boolean', description: 'Tylko lawka: true = wałki na nogi (ławka ujemna).' },
     dwa: { type: 'boolean', description: 'Tylko wyciag: true = dwa wyciągi (kolumny i bloczki w z = ±|z|, po jednej lince na dłoń); domyślnie false = jeden wyciąg.' },
     chwyt: { type: 'string', enum: [...CABLE_ATTACH], description: 'Tylko wyciag: osprzęt linki: uchwyt (domyślnie), lina, drazek, kostka (opaska na kostkę; nogę wskazuje trzyma).' },
+    kolumna: { type: 'number', description: 'Tylko wyciag: x kolumny, gdy stoi gdzie indziej niż bloczek (x); poziomy wysięgnik od kolumny do bloczka na wysokości y. Domyślnie kolumna pod bloczkiem.' },
     przed: { type: 'boolean', description: 'Tylko sciana: true = ściana PRZED osobą (lita po stronie +x od x); domyślnie false = za osobą (lita po stronie −x).' },
     hak: num(0, CONTRACT.coord, 'Tylko slupek (stojak): wysokość haka na sztangę w cm (nie wyżej niż h).'),
     przesuniecie: vec('Tylko talerz i pilka_lekarska: położenie środka sprzętu względem środka między dłońmi [dx, dy, dz] w cm (domyślnie [0,0,0]; jedna dłoń: talerz [0, −(promień−1), 0], piłka [0, promień−1, 0]).', 40),

@@ -19,6 +19,7 @@ export const PRZYBLIZENIA = {
   'Single-Leg Stride Jump': 'jeden skok jednonóż na skrzynię; lądowanie na tej samej nodze',
   'Single-Leg Hop Progression': 'jeden skok jednonóż w przód (progresja = seria takich skoków)',
   'Front Cone Hops': 'jeden niski skok obunóż w przód (seria nad pachołkami = powtórzenia)',
+  'Dumbbell Seated Box Jump': 'uproszczenie (wariant bazowy): jeden hantel oburącz przy klatce przez cały ruch, bez zamachu rąk — definicja wariantu i analogia do skoku bez obciążenia z dłońmi przy klatce (badacz 06.12.2026, ocena otwarta/analogia, recenzja RD); tekst karty jump.drive (zamach rąk) nie zmieniony — backlog',
 };
 export const POMINIETE_BLEDY = {};
 export const WYJATKI_OPISU = wyjatkiOpisu(RODZINA);
@@ -166,17 +167,19 @@ function depth(cw) {
   return zbuduj({ rodzina: RODZINA, cwiczenie: cw, sprzet: sprz, klatki: r.klatki, bledy: [] });
 }
 
-/** Dumbbell Seated Box Jump: start siedząc na ławce (uda poziomo, hantle w opuszczonych rękach), wyskok na skrzynię z przodu, lądowanie z amortyzacją. */
+/** Dumbbell Seated Box Jump: start siedząc na ławce (uda poziomo), jeden hantel trzymany pionowo oburącz przy klatce przez cały ruch (bez zamachu rąk), wyskok na skrzynię z przodu, lądowanie z amortyzacją.
+ *  RH1d (06.12.2026, KO-190; badacz pkt 3): wcześniej hantle w opuszczonych rękach i nad głową w locie — brak źródła, sprzeczne z definicją wariantu. Test: tests/figury-ko182-rh1d.test.ts. */
+const PRZY_KLATCE = { rel: [-24, 17], z: 4 }; /* dłonie ok. 24 cm poniżej barków wzdłuż tułowia, 17 cm przed nim, razem (z = ±4) — hantel pionowo przy mostku */
 function siedzacy(cw) {
-  const top = 50; const sprz = SPR({ rodzaj: 'lawka', kat: 0, x: -4, top: 38, dlugosc: 60, siedzisko: 32 }, BOX(95, 165, top), { rodzaj: 'hantel' });
-  const a = { z: 28 }; const x1 = 128;
+  const top = 50; const sprz = SPR({ rodzaj: 'lawka', kat: 0, x: -4, top: 38, dlugosc: 60, siedzisko: 32 }, BOX(95, 165, top), { rodzaj: 'hantel', pionowo: true });
+  const a = PRZY_KLATCE; const x1 = 128;
   const W = [
-    { A: [38, 7], al: 0, k: 90, pod: 0, pitch: 4, ra: { psi: -90, th: 15, ...a }, zo: 0 },
-    { A: [38, 7], al: 20, k: 100, pod: 0, pitch: 24, ra: { psi: -105, th: 18, ...a }, zo: 0 },
-    { A: [42, yP(-45) + 4], al: 10, k: 10, pod: -45, pitch: 8, ra: { psi: 40, th: 30, ...a }, zo: 0 },
-    { A: [(42 + x1) / 2, top + yP(-45) + 26], al: 0, k: 40, pod: -45, pitch: 0, ra: { psi: 45, th: 30, ...a }, zo: 0 },
-    { A: [x1, top + yP(-12) + 0.5], al: 8, k: 22, pod: -12, pitch: 10, ra: { psi: -20, th: 25, ...a }, zo: 0 },
-    { A: [x1, top + 7], al: 26, k: 85, pod: 0, pitch: 30, ra: { psi: -45, th: 25, ...a }, zo: 0 },
+    { A: [38, 7], al: 0, k: 90, pod: 0, pitch: 4, ra: a, zo: 0 },
+    { A: [38, 7], al: 20, k: 100, pod: 0, pitch: 24, ra: a, zo: 0 },
+    { A: [42, yP(-45) + 4], al: 10, k: 10, pod: -45, pitch: 8, ra: a, zo: 0 },
+    { A: [(42 + x1) / 2, top + yP(-45) + 26], al: 0, k: 40, pod: -45, pitch: 0, ra: a, zo: 0 },
+    { A: [x1, top + yP(-12) + 0.5], al: 8, k: 22, pod: -12, pitch: 10, ra: a, zo: 0 },
+    { A: [x1, top + 7], al: 26, k: 85, pod: 0, pitch: 30, ra: a, zo: 0 },
   ];
   W.forEach((w) => { w.zR = 12; w.zL = 12; });
   const r = ruch(W, P, { rodzina: RODZINA, cw, sprzet: sprz });
@@ -184,7 +187,7 @@ function siedzacy(cw) {
   return zbuduj({ rodzina: RODZINA, cwiczenie: cw, sprzet: sprz, klatki: r.klatki, bledy: [] });
 }
 
-const SZTANGA_PLECY = { rel: [-3, -12.7], z: 32 };
+const SZTANGA_PLECY = { rel: [-3, -12.7], plecy: true }; /* KO-182: rozstaw dłoni i biegun łokcia z rigu przysiadu (chwytPlecy) */
 const SPRZET_SZTANGA = () => SPR({ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }, { rodzaj: 'slupek', x: -70, h: 215, hak: 140 });
 
 export function generuj() {

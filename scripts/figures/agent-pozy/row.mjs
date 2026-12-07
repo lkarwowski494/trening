@@ -5,6 +5,7 @@ import { lezyPrzodem, U9, stopyNaPalcach } from './gora.mjs';
 import { podbicieStopyPrzodem } from './core_floor.mjs';
 import { KOLANO_LEKKO_MAX_DEG } from '../v2-sens.mjs';
 import { v2, BODY, R, r1, lerp, Y_STOJ, SPRZET, poza, noga3, bark, ramieFK, buduj, wyc, naLawce, kier } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'row';
 /** Zgięcie kręgosłupa w pozie błędu „zaokrąglone plecy” na końcu ruchu (stopnie); reguła plecy_neutralne dopuszcza ≤ 10°. */
@@ -110,5 +111,5 @@ export function generuj() {
     return buduj({ rodzina: RODZINA, cw: 'Seal Row (sztanga)', sprzet: [SPRZET.podloga(-130, 130), { rodzaj: 'lawka', x: 0, top: 80, kat: 0, dlugosc: 110, siedzisko: 70 }, B], fr, us: U5 }); };
   G['Lying T-Bar Row'] = () => przodem('Lying T-Bar Row', { sprzet: [], dzwignia: { r: 70, wybor: 'gora' } });
   G['Chest Supported Row'] = () => przodem('Chest Supported Row', { h1: [14,-28], sprzet: [H] });
-  return G;
+  return zPoprawkamiKO182(G);
 }

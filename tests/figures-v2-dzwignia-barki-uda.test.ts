@@ -73,14 +73,21 @@ describe('P1-CALF-1: Seated Calf Raise — poduszka na udach nad kolanami (W2)',
 
 describe('P1-CALF-1: pozostałe ćwiczenia z dźwignią bez zmian (baza z 11.11.2026, przed poprawką)', () => {
   const baza = JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/dzwignia-punkty-bazowe.json'), 'utf8')) as Record<string, { punkt: string; tryb: string; u: { from?: number[]; to?: number[]; len?: number; trail: number[] | null }[] }>;
-  const ZMIENIONE = ['calf_raise|Standing Calf Raise', 'calf_raise|Seated Calf Raise'];
+  /* Zmiana celowa 06.12.2026 (KO-188 RH1/RH1b): maszyny przysiadu z oparciem — prowadnica wzdłuż oparcia na barkach (Lying Machine Squat, Hack Squat), Belt Squat — pas z łańcuchem;
+   * pilnuje ich tests/figury-ko182-rh1.test.ts, werdykty docs/research/figury-ko182-niepewne-rh1.md i -rh1b.md. */
+  const ZMIENIONE_KO188 = ['leg_machine|Lying Machine Squat', 'leg_machine|Hack Squat', 'leg_machine|Belt Squat Machine'];
+  /* Zmiana celowa 07.12.2026 (KO-182 RB, recenzja RD5, KO-197; przepisujący RP): Leverage Shrug — dłuższa prowadnica (od 45 cm, len 45), Calf-Machine Shoulder Shrug — poduszka
+   * na barkach (punkt „barki”); nowa baza (punkt, prowadnica, ślad u = 0, 0,5, 1) w tests/dane/dzwignia-punkty-ko182-rb.json, sprawdzana tym samym porównaniem niżej (nie samo wyłączenie). */
+  const bazaRB = JSON.parse(fs.readFileSync(path.join(__dirname, 'dane/dzwignia-punkty-ko182-rb.json'), 'utf8')) as typeof baza;
+  const ZMIENIONE_KO182_RB = ['shrug|Leverage Shrug', 'shrug|Calf-Machine Shoulder Shrug'];
+  const ZMIENIONE = ['calf_raise|Standing Calf Raise', 'calf_raise|Seated Calf Raise', ...ZMIENIONE_KO188, ...ZMIENIONE_KO182_RB];
   const klucze = Object.keys(baza).filter(k => !ZMIENIONE.includes(k));
   test('baza obejmuje wszystkie ćwiczenia z dźwignią w paczce póz (34); zmienione tylko dwa maszynowe', () => {
     const teraz: string[] = []; for (const fam of FAMILIES) { if (!hasPoseFile(fam.id)) continue; const pf = poseFile(fam.id)!; for (const k of poseKeys(fam.id)) if (pf.cwiczenia[k].sprzet.some(g => g.rodzaj === 'dzwignia')) teraz.push(`${fam.id}|${k}`); }
-    expect(teraz.sort()).toEqual(Object.keys(baza).sort()); expect(klucze.length).toBe(32);
+    expect(teraz.sort()).toEqual(Object.keys(baza).sort()); expect(klucze.length).toBe(32 - ZMIENIONE_KO188.length - ZMIENIONE_KO182_RB.length); expect(Object.keys(bazaRB).sort()).toEqual([...ZMIENIONE_KO182_RB].sort());
   });
-  test.each(klucze)('%s: punkt mocowania, ślad i prowadnica jak w bazie (u = 0, 0,5, 1)', klucz => {
-    const [fam, cw] = klucz.split('|'); const d = poseFile(fam)!.cwiczenia[cw]; const b = baza[klucz];
+  test.each([...klucze.map(k => [k, 'baza 11.11.2026'] as const), ...ZMIENIONE_KO182_RB.map(k => [k, 'baza KO-182 RB 07.12.2026'] as const)])('%s: punkt mocowania, ślad i prowadnica jak w bazie (u = 0, 0,5, 1) — %s', klucz => {
+    const [fam, cw] = klucz.split('|'); const d = poseFile(fam)!.cwiczenia[cw]; const b = ZMIENIONE_KO182_RB.includes(klucz) ? bazaRB[klucz] : baza[klucz];
     expect([lever(d).punkt ?? 'dlonie', lever(d).tryb ?? 'obrot']).toEqual([b.punkt, b.tryb]);
     [0, 0.5, 1].forEach((u, i) => { const f = keyframeFrame(d, u); const p = f.props.find(q => q.k === 'slide' || q.k === 'pivot') as { from: number[]; to: number[]; len?: number }; const e = b.u[i];
       for (let j = 0; j < 3; j++) { expect(p.to[j]).toBeCloseTo(e.to![j], 9); expect(p.from[j]).toBeCloseTo(e.from![j], 9); if (e.trail) expect(f.info.trail![j]).toBeCloseTo(e.trail[j], 9); } expect(p.len).toEqual(e.len); if (!e.trail) expect(f.info.trail ?? null).toBeNull(); });

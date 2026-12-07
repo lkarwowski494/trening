@@ -1,5 +1,5 @@
 // Silnik figur v2 dla przeglądarki (strona z biblioteką ćwiczeń, opcja „ten sam kod”): transpiluje do modułów ES wyłącznie to, co potrzebne do narysowania pozy
-// z próbek klatek (figury.json): math, skeleton, scene, draw, render, anim — bez rigów rodzin, wariantów, katalogu (340 KB), mięśni, walidacji kontraktu i koliderów
+// z próbek klatek (figury.json): math, skeleton, scene, draw (+ drawTower: kolumna wyciągu, KO-182 RF), render, anim — bez rigów rodzin, wariantów, katalogu (340 KB), mięśni, walidacji kontraktu i koliderów
 // (te działają w testach aplikacji i przy eksporcie). Wyjście: <out>/silnik/*.js + MANIFEST.json (wersja, commit).
 // Użycie: node scripts/strona/silnik-build.mjs --out <katalog> [--no-min] [--commit <sha>]
 import { createRequire } from 'node:module';
@@ -11,7 +11,7 @@ import { jestGlowny } from '../modul-glowny.mjs';
 
 const req = createRequire(import.meta.url);
 /** Moduły silnika wysyłane do przeglądarki (ścieżki względem lib/figures/v2, bez .ts). */
-export const MODULES = ['math', 'skeleton', 'scene', 'draw', 'render', 'anim'];
+export const MODULES = ['math', 'skeleton', 'scene', 'draw', 'drawTower', 'render', 'anim'];
 const gitCommit = () => { try { return execSync('git rev-parse HEAD', { cwd: repoRoot, encoding: 'utf8' }).trim(); } catch { return 'unknown'; } };
 /** `from './x'` → `from './x.js'` (moduły ES w przeglądarce wymagają rozszerzenia). */
 export const esmSpecifiers = js => js.replace(/(from\s*['"])(\.{1,2}\/[^'"]+)(['"])/g, (_m, a, p, c) => `${a}${p}.js${c}`);

@@ -125,9 +125,9 @@ describe('101-03 (L-056): ten sam pomiar — sumo ×4, martwy na prostych nogach
     'Smith Machine Stiff-Legged Deadlift': 'maszyna Smitha: szyna stoi w miejscu i prowadzi gryf po pionie (tests/figures-v2-tor.test.ts), więc gryf nie podąża za cofającym się udem — odstęp wynika z konstrukcji maszyny, nie z ruchu kolan',
     'Sumo Deadlift (kettlebell)': 'kettlebell wisi między nogami (stopy ±34 cm), a nie przed udami — odstęp od uda mierzony w poprzek ruchu, nie „blisko nóg” w sensie wskazówki dl.close',
   };
-  test('wyjątki: Smith SL i Sumo z kettlebellem nadal przekraczają próg (6,6 i 23,7 cm), mają powód i istnieją w katalogu', () => {
+  test('wyjątki: Smith SL i Sumo z kettlebellem nadal przekraczają próg (6,6 i 21,1 cm), mają powód i istnieją w katalogu (Sumo z kettlebellem: 23,7 → 21,1 cm po naprawie kolan RA i RK, KO-196, 06.12.2026)', () => {
     for (const [k, powod] of Object.entries(WYJATKI)) { expect([k, powod.length > 40]).toEqual([k, true]); expect([k, VARIANTS[k]?.family]).toEqual([k, 'hinge']); expect([k, podsumujStyk(stykTora(k)).maxOdstep > PROG_STYKU.odstepCm]).toEqual([k, true]); }
-    expect(+podsumujStyk(stykTora('Smith Machine Stiff-Legged Deadlift')).maxOdstep.toFixed(1)).toBe(6.6); /* 6,2 → 6,6: pomiar po scaleniu z linią 1.1 (31.10.2026; rig z sx [-2, 20] z reguł sensu r4 1.1) */ expect(+podsumujStyk(stykTora('Sumo Deadlift (kettlebell)')).maxOdstep.toFixed(1)).toBe(23.7);
+    expect(+podsumujStyk(stykTora('Smith Machine Stiff-Legged Deadlift')).maxOdstep.toFixed(1)).toBe(6.6); /* 6,2 → 6,6: pomiar po scaleniu z linią 1.1 (31.10.2026; rig z sx [-2, 20] z reguł sensu r4 1.1) */ expect(+podsumujStyk(stykTora('Sumo Deadlift (kettlebell)')).maxOdstep.toFixed(1)).toBe(21.1); /* 23,7 → 20,8 (RA, kolana w linii stóp w dole) → 21,1 (RK 06.12.2026: kolana nad stopami przy wstawaniu, kneeOutTop) */
   });
   test('ciężar obok nóg (hantle, drążek sześciokątny, gryf z boku) nie podlega progowi „przed udami” — odstęp boczny z konstrukcji (5–8 cm), bez przenikania', () => {
     for (const k of ['Deadlift (hantle)', 'Trap Bar Deadlift', 'Leverage Deadlift', 'Rickshaw Deadlift', 'One-Arm Side Deadlift']) expect([k, podsumujStyk(stykTora(k)).maxPrzenikanie <= PROG_STYKU.przenikanieCm]).toEqual([k, true]);
@@ -135,10 +135,10 @@ describe('101-03 (L-056): ten sam pomiar — sumo ×4, martwy na prostych nogach
 });
 
 describe('101-04: sumo — tor ukośny (D2 = A: zostaje, ponowny pomiar z nowym ruchem kolan); RDL — ramiona pionowo (D3 = B: pomiar niewykonalności)', () => {
-  test('D2: przesunięcie gryfu w poziomie od startu do wyprostu — było 8,0 cm (4,5 → 12,5) w sumo ×4, jest 2,5 cm (6,6 → 9,0); sumo z kettlebellem bez zmian 6,1 cm', () => {
+  test('D2: przesunięcie gryfu w poziomie od startu do wyprostu — było 8,0 cm (4,5 → 12,5) w sumo ×4, jest 2,5 cm (6,6 → 9,0); sumo z kettlebellem 6,6 cm (RK, 06.12.2026)', () => {
     const dx = (k: string) => frameAt(figureSpec(k)!, 1).info.load[0] - frameAt(figureSpec(k)!, 0).info.load[0];
     for (const k of SUMO_KLUCZE) { expect(+dx(k).toFixed(1)).toBe(2.5); const st = staryStan(k, [3, -9]); expect(+(hingeFrame(st, 1).info.load[0] - hingeFrame(st, 0).info.load[0]).toFixed(1)).toBeGreaterThanOrEqual(6); }
-    expect(+dx('Sumo Deadlift (kettlebell)').toFixed(1)).toBe(6.1);
+    expect(+dx('Sumo Deadlift (kettlebell)').toFixed(1)).toBe(6.6); /* 6,1 → 7,9 (RA) → 6,6 (RK, KO-196, 06.12.2026: kierunek kolana zależny od zgięcia zmienia drogę ud, a z nią tor kettlebell) */
   });
   test('D3 (decyzja właściciela 29.10.2026): RDL (sztanga) — ramiona ok. 17° od pionu na dole (było 23°): kąt 15–18°, kolano ≤ 27°, tułów 50–80°; dwie miary: kąt ramienia i styk (odstęp ≤ 3,5 cm, przenikanie ≤ 0,3 cm)', () => {
     const k = 'RDL (sztanga)'; const f = frameAt(figureSpec(k)!, 1); const A = f.sk.arms.R; const L = f.sk.legs.R;

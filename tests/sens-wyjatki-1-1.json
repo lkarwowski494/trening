@@ -18,9 +18,6 @@
   "Floor Press (sztanga)": [
    "przedramie_pod_sztanga"
   ],
-  "Sumo Deadlift (kettlebell)": [
-   "ciezar_przy_nogach"
-  ],
   "One-Arm Kettlebell Floor Press": [
    "przedramie_pod_sztanga"
   ],
@@ -77,6 +74,12 @@
   "Single Leg RDL (hantel)": [
    "ciezar_przy_nogach_jednonoz",
    "wyprost_na_gorze_jednonoz"
+  ],
+  "Sumo Squat (hantel)": [
+   "kolana_nad_stopami"
   ]
+ },
+ "powody": {
+  "Sumo Squat (hantel)": "KO-195 wariant A (07.12.2026, RD1-1): strażnik RA (kolana wypchnięte poza stopy w sumo, KO-182) i reguła kolana_nad_stopami (środek kolana ≤ 4 cm od osi stopy) nie dają się spełnić naraz przy szerokim rozstawie; pomiar 07.12.2026: środek kolana 6,3 cm przyśrodkowo od osi stopy (RD1: kneeOut 50–80); rysunek poprawny wg recenzji RD1. Odrzucone: luzowanie miary dla sumo (osłabia regułę dla innych ćwiczeń). Sumo Deadlift (kettlebell): wyjątek ciezar_przy_nogach usunięty — po RK (KO-196) bez naruszeń."
  }
 }

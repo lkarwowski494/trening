@@ -34,7 +34,7 @@ const RACK = () => ({ rodzaj: 'slupek', x: -75, h: 215, hak: 140 });
  * z rozstaw chwytu (połowa), pole łokcia, AL (lewa stopa, IK; wykrok), zs rozstaw kostek.
  */
 function wp(o) {
-  const A = o.A ?? [0, 7]; const ra = { g: o.bar ?? [0, 0], rel: o.rel ?? [0, 0], w: o.w ?? 1, z: o.z ?? 25, pole: o.pole ?? [0, -1, 0.25], reach: o.reach ?? 63.2 };
+  const A = o.A ?? [0, 7]; const ra = { g: o.bar ?? [0, 0], rel: o.rel ?? [0, 0], w: o.w ?? 1, z: o.z ?? 25, pole: o.pole ?? [0, -1, 0.25], reach: o.reach ?? 63.2, ...(o.plecy ? { plecy: true } : {}) };
   const hip = biodroZKostki(A, -90 - o.al + o.k, o.k); const pitch = o.pitch ?? pitchDoChwytu(hip, ra, 0);
   const w = { A, al: o.al, k: o.k, pod: o.pod ?? 0, pitch, ra, ...(o.shrug !== undefined ? { shrug: o.shrug } : {}), kz: o.kz ?? 0.12, zR: (o.zs ?? 14) + dzKostki(o.pod ?? 0), zL: (o.zs ?? 14) + dzKostki(o.podL ?? (o.AL ? -60 : (o.pod ?? 0))), head: o.head ?? pitch * 0.4 };
   w.AL = o.AL ?? [A[0], A[1]]; w.podL = o.podL ?? (o.AL ? -60 : (o.pod ?? 0)); /* lewa stopa zawsze opisana (ciągłość: brak klucza w jednym punkcie zwrotnym = skok) */
@@ -53,6 +53,10 @@ function kor(p) {
 const PODEXT = -48; /* podbicie pięty przy wyproście na palcach, rwania (stopień) */
 const PODEXT_ZARZUT = -40; /* zarzuty: mniejsze podbicie, bo przesunięcie kostki (palce stoją, R6) nie może pochylić nogi tak, by biodro prostowało się > 10° po zgięciu łokci (reguła rece_proste_do_wyprostu); pomiar 04.11.2026: -40…-44 daje 24/24, -36 i mniej pada */
 const BAR0 = 22.5;
+/** Biegun łokcia w ciągu (KO-182, 03.12.2026, „1B”; karta olympic.legsFirst: „ręce zostają proste”): ręka z zasięgiem 63,2 cm ma ok. 18° zgięcia, więc biegun wyznacza, w którą
+ *  stronę „wygina się” łokieć. Dawny [0; −1; 0,25] leżał prawie wzdłuż ramienia i przyśrodkowo od skośnej linii bark–dłoń (rwanie: dłonie 40 cm od osi) → łokieć wygięty do środka,
+ *  przedramię ku tyłowi ramienia (kontrola anatomii: 16–19° w złą stronę w 11 ćwiczeniach). Biegun w tył i na zewnątrz — łokcie skierowane na boki, jak przy prostych rękach w nachwycie. */
+const POLE_CIAG = [-0.3, -1, 1];
 const SHRUG_STANIE = { al: 3, k: 12, x: 13 }; const SHRUG_UGIECIE = { al: 8, k: 26, x: 12 }; const SHRUG_Y = [78, 73];
 const SHRUG = 5; /* uniesienie barków (cm) w wzruszeniu: w granicach kontraktu (−3…+6) */ /* środek sztangi na podłodze (promień talerza) */
 
@@ -83,6 +87,10 @@ function ciag(o) {
     W.push(ext({ pitch: e.pitch, shrug: SHRUG, A: stopa(PE, 0.1, 1), bar: bar((sn ? 96 : 91) - 2.1, 18.5) })); /* wzruszenie na końcu: palce na podłodze (≤ 1 cm) */
     for (const w of W) w.shrug = w.shrug ?? 0; /* pole uniesienieBarkow w każdej klatce (brak pola = wartość z najbliższej klatki, nie zero) */
   }
+  const iE = W.indexOf(e);
+  for (const [i, w] of W.entries()) if (i < iE && w.ra.pole[1] === -1) w.ra.pole = POLE_CIAG; /* KO-182: ciąg (ręce proste) — łokieć w tył i na zewnątrz; klatka wyprostu bez zmian (obrót pod sztangę) */
+  /* RH1c (06.12.2026): klatki PO wyproście (wzruszenie barków w ciągu i wzruszeniu) mają biegun łokcia klatki wyprostu — zmiana bieguna między wyprostem a wzruszeniem
+   * (f1d5d97f) dokładała drogę łokcia w ostatnim odcinku, przesuwała klatkę wyprostu wcześniej (u 0,83 / 0,73) i uniesienie barków zaczynało się przed u = 0,9 (test olympic poprawka 2). */
   return W;
 }
 
@@ -124,12 +132,12 @@ function podSztangeNadMuscle(W, kon, z) {
   W.push(wp({ al: 13, k: 42, pod: 0, A: [0, 7], w: 0.15, bar: [14, 150], rel: [48, 16], pitch: 4, z, pole: [0, -0.3, 1], zs: kon.zbR }));
   W.push(kon);
 }
-const gotowe = (cw, sprz, W) => {
+const gotowe = (cw, sprz, W, n = 12) => {
   const tk = wczytajTeksty(); for (const c of bledyCwiczenia(cw)) POMINIETE_BLEDY[cw] = (POMINIETE_BLEDY[cw] ? POMINIETE_BLEDY[cw] + '; ' : '') + (tk[c] ? `błąd „${c}” (rząd błędu do wygenerowania — grupa błędu nieokreślona w danych sensu dla tego ćwiczenia)` : `błąd „${c}” bez opisu w lib/cues/text/pl.json — nie rysowany (reguła jakości etykieta_bledu); generator narysuje go po wdrożeniu tekstu`);
   const wagi = W.slice(1).map((w, i) => (W[i].ra.w === 1 && w.ra.w === 1 ? 2 : 1)); /* odcinki z prostymi rękami (sztanga w świecie): więcej klatek, bo kąt łokcia nieliniowo zależy od interpolacji */
   /* uniesienie barków (poza@2): barki jadą w górę, więc chwyt zakotwiczony w świecie unosi się o tyle samo (ręce zostają proste, sztanga wisi na rękach) */
   const buduj = (p0) => { const p = kor(p0); if (p.shrug === undefined) return P(p); if (!p.shrug) { const k0 = P(p); for (const s of ['R', 'L']) k0.rece[s].uniesienieBarkow = 0; return k0; } const ra = { ...p.ra, g: [p.ra.g[0], p.ra.g[1] + p.shrug], w: Math.min(p.ra.w, 0.998) }; /* w < 0,999: pochylenie tułowia z parametru, nie z zasięgu (P) */ const k = P({ ...p, ra, rl: ra }); for (const s of ['R', 'L']) k.rece[s].uniesienieBarkow = r1(p.shrug); return k; };
-  const r = ruch(W, buduj, { rodzina: RODZINA, cw, sprzet: sprz, wagiOdcinkow: wagi });
+  const r = ruch(W, buduj, { rodzina: RODZINA, cw, sprzet: sprz, wagiOdcinkow: wagi, n });
   if (process.env.DBG_OLY) console.error(cw, 'szczyt', r.szczyt.toFixed(1), 'droga', r.suma.toFixed(0), 'klatek', r.klatki.length);
   return zbuduj({ rodzina: RODZINA, cwiczenie: cw, sprzet: sprz, klatki: r.klatki, bledy: [] });
 };
@@ -147,7 +155,7 @@ const wLocieZ = (W, gl, nad) => {
   W.splice(W.length - 1, 0, m, l);
 };
 const LOT_PRZOD = 3; /* wysokość palców przedniej stopy w locie nad podłogą (cm) */
-function zarzut(cw, o) { const W = ciag({ ...o, koniec: 'rack' }); podSztanga(W, lapRack(o.glebokosc)); wLocieZ(W, o.glebokosc, false); return gotowe(cw, sprzetDla(o.start), W); }
+function zarzut(cw, o) { const W = ciag({ ...o, koniec: 'rack' }); podSztanga(W, lapRack(o.glebokosc, o.lap)); wLocieZ(W, o.glebokosc, false); return gotowe(cw, sprzetDla(o.start), W); }
 function rwanie(cw, o) { const W = ciag({ ...o, chwyt: 'szeroki', koniec: 'rack' }); podSztangeNad(W, lapNad(o.glebokosc, 40), 40); wLocieZ(W, o.glebokosc, true); return gotowe(cw, sprzetDla(o.start), W); }
 function ciagi(cw, o) { return gotowe(cw, SPRZ(), ciag({ ...o, start: 'podloga', koniec: 'wyprost' })); }
 function wzruszenie(cw, o) { const W = ciag({ ...o, start: 'zawis', koniec: 'wzrus' }); return gotowe(cw, SPRZ(), W); }
@@ -188,25 +196,40 @@ function snatchBalance(cw) {
   /* R1 Ś3: start z gryfem na górze pleców w styku (kapsuła tułowia 9,5 + gryf 1,6 → 11,1 cm za osią; wcześniej 14 cm i 2,9 cm szpary), ciało stoi prosto nad stopami; gryf jedzie prawie pionowo nad środek stopy (rozrzut poziomy ≤ 10 cm) */
   const sprz = SPRZ(RACK()); const z = 40; const kz = 0.9;
   const x0 = biodroZKostki([0, 7], -90 - 8 + 8, 8)[0];
-  const tyl = (o = {}) => wp({ al: 8, k: 8, pitch: 2, w: 0, rel: [2, -11.5], bar: [0, 0], z, pole: [0, -1, 0.8], zs: 18, kz, ...o }); /* R6: rozstaw stóp stały (18 cm) przez cały ruch */
-  const W = [tyl(), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
-    tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3, rel: [44, -11.5] }), /* gryf unosi się pionowo za głową, zanim pójdzie do przodu */
-    tyl({ al: 20, k: 70, pitch: 14, rel: [54, -3], zs: 18 }),
-    wp({ al: 30, k: 100, pitch: 12, A: [0, 7], w: 0, rel: [56, 1], bar: [0, 0], z, pole: [0, -0.5, 1], zs: 18, kz }), lapNad('pelny', z, { zs: 18, kz })];
+  const tyl = (o = {}) => wp({ al: 8, k: 8, pitch: 2, w: 0, rel: [2, -11.5], bar: [0, 0], z, plecy: true, zs: 18, kz, ...o }); /* KO-182: biegun łokcia sztangi na plecach z rigu przysiadu */ /* R6: rozstaw stóp stały (18 cm) przez cały ruch */
+  /* RK (KO-196, 06.12.2026, Ś1 RD2 podniesione do WYSOKIEGO): karta olympic.sbMove — krótkie ugięcie, wybicie nóg (gryf zeskakuje z pleców kilka cm w górę), szybkie wejście pod gryf
+   * do przysiadu: ciało schodzi pod sztangę, a ręce prostują się w tej samej fazie, w której schodzi miednica (gryf prawie w miejscu). Wcześniej gryf szedł 37 cm w górę przy stałym kolanie
+   * 142° i łokciu 104° (u 0,40–0,65), a dopiero potem przysiad — rysunek wyciskania zza karku i przysiadu nad głową (błąd karty olympic.mis.slowDrop). */
+  const A1 = stopa(SB_POD, -0.1, 1); /* palce przy podłodze (najniższy punkt stopy 0…0,22 cm, próg R6b 0,3 cm): Snatch Balance bez lotu */
+  const W = [tyl({ al: alPion(SB_KW, [0, 7], x0), k: SB_KW }), tyl({ al: alPion(40, [0, 7], x0), k: 40, pitch: 3 }),
+    tyl({ al: alPion(SB_KW, A1, x0), k: SB_KW, pod: SB_POD, A: A1, pitch: 3, rel: SB_WYBICIE, bar: SB_BAR[0], plecy: false, pole: SB_POLE_PLECY }), /* wybicie: nogi proste na palcach, gryf zeskakuje z pleców */
+    wp({ al: alPion(SB_ZEJSCIE[0].k, [0, 7], SB_ZEJSCIE[0].mx), k: SB_ZEJSCIE[0].k, pitch: SB_ZEJSCIE[0].pitch, w: 0.99, bar: SB_BAR[1], rel: SB_ZEJSCIE[0].rel, z, pole: SB_ZEJSCIE[0].pole, zs: 18, kz }), /* zejście pod gryf: miednica w dół, łokcie się prostują */
+    wp({ al: alPion(SB_ZEJSCIE[1].k, [0, 7], SB_ZEJSCIE[1].mx), k: SB_ZEJSCIE[1].k, pitch: SB_ZEJSCIE[1].pitch, w: 0.99, bar: SB_BAR[2], rel: SB_ZEJSCIE[1].rel, z, pole: SB_ZEJSCIE[1].pole, zs: 18, kz }),
+    lapNad('pelny', z, { zs: 18, kz })];
   return gotowe(cw, sprz, W);
 }
+const SB_POLE_PLECY = [-0.65, -0.97, 0.6]; /* biegun łokcia, jaki rig daje sztandze na plecach (klatki startu): wybicie zaczyna od niego liczbowo, bez przeskoku przy zmianie trybu */
+const SB_POD = -15; const SB_KW = 14; /* kolano po wybiciu (°): noga prawie prosta, ale nie w granicy IK — przy 8° kolano „przeskakuje” na starcie zejścia */ const SB_WYBICIE = [2.5, -11]; /* gryf w układzie tułowia po wybiciu [w górę, do przodu] (cm) */
+const SB_ZEJSCIE = [{ mx: -3, k: 70, pitch: 16, rel: [24, -8], pole: [-0.45, -1, 0.7] }, { mx: -8, k: 100, pitch: 16, rel: [39, -4], pole: [-0.15, -1, 0.5] }]; /* mx: x miednicy (zejście prawie pionowo, kolana w przód) */
+const SB_BAR = [[-2.5, 148], [-1, 147], [2.5, 145.5]]; /* gryf w świecie: po wybiciu i w punktach zejścia (cm); przechwyt 143 cm */ /* punkty zejścia: gryf w świecie ok. 150 → 147 → 143 cm */
 function muscleSnatch(cw) {
   const W = ciag({ start: 'zawis', chwyt: 'szeroki', koniec: 'rack', stopyWisza: true }); const kon = wp({ al: 3, k: 12, pitch: 3, w: 0, rel: nadGlowa(3, [59.2, 6.5]), bar: [0, 150], z: 40, pole: [0, -1, 0.3], zs: 14 });
   podSztangeNadMuscle(W, kon, 40); W[W.length - 2].k = 12; W[W.length - 2].al = 3; W[W.length - 3].k = 10;
   return gotowe(cw, SPRZ(), W);
 }
 function cleanJerk(cw) {
-  const W = ciag({ start: 'podloga', koniec: 'rack', extDy: 0.9 }); /* poprawka 3: wspięcie 0,9 cm nad stykiem (cały ciąg w 16% ruchu: interpolacja pięty przy 0,4 cm podcinała palce pod podłogę) */ podSztanga(W, lapRack("power")); W.splice(5, 1); W[5].ra.pole = [0.75, -0.3, -0.2]; W[5].ra.rel = [9.5, 11.4]; W[5].ra.g = [13.4, W[5].ra.g[1]]; /* C&J (bez pierwszego kroku wejścia): drugi krok bliżej przyjęcia, łokcie jak w zarzucie i gryf 1,8 cm dalej od tułowia: interpolacja do przyjęcia nie przecina ramienia ani tułowia (poprawka 3) */
+  /* KO-182 (03.12.2026, „1B”): zarzut jak Power Clean, z pełnym wejściem pod sztangę — podciągnięcie „łokcie wysoko i na boki” (biegun [0,2; −0,9; 0,3] → [0,7; −0,3; 0,9]), potem
+   * łokcie obracają się do przodu pod gryf. Wcześniej (limit 12 klatek) krok podciągnięcia był usunięty i biegun łokcia przechodził wprost z „w dół” do „przód i do środka”
+   * przez prawie prostą rękę → łokieć do 105° w złą stronę (RW2) i ramię przez gryf. Ruch z deklaracją „dynamiczne” ma limit klatek CONTRACT.frames.maxDynamic (20). */
+  const W = ciag({ start: 'podloga', koniec: 'rack', extDy: 0.9 }); /* poprawka 3: wspięcie 0,9 cm nad stykiem (interpolacja pięty przy 0,4 cm podcinała palce pod podłogę) */ podSztanga(W, lapRack('power'));
   const zs16 = (w) => { w.zbR = 16; w.zbL = 16; return w; }; /* R6: rozstaw stóp jak w przyjęciu zarzutu (16 cm) — stopy stoją, nie suną się na boki */
-  W.push(zs16(RACK_STOJ({ al: 4, k: 12, pitch: 2, pole: RACK_POLE }))); /* po zarzucie: wstanie ze sztangą na barkach (recenzja p4a: podrzut nie rusza wprost z przysiadu) */
+  /* po zarzucie: wstanie ze sztangą na barkach (recenzja p4a: podrzut nie rusza wprost z przysiadu); łokcie schodzą do ustawienia podrzutu już przy wstawaniu (jak w Power Jerk:
+   * RACK_POLE_PODRZUT) — razem z ruchem miednicy, nie osobno w ugięciu, żeby droga najszybszego punktu zmieściła się w limicie ciągłości (16 cm na 1/48 ruchu) */
+  W.push(zs16(RACK_STOJ({ al: 4, k: 12, pitch: 2 })));
   W.push(zs16(DIP(38)), zs16(WYBICIE()), lapNad('split', 25)); lotPodrzutu(W, 'split');
-  return gotowe(cw, SPRZ(), W);
+  return gotowe(cw, SPRZ(), W, CJ_KLATKI);
 }
+const CJ_KLATKI = 20; /* = CONTRACT.frames.maxDynamic; przy 16–18 klatkach skok 18–19 cm na 1/48 ruchu (pomiar 03.12.2026) */
 
 export function generuj() {
   const G = {};
@@ -215,7 +238,10 @@ export function generuj() {
   G['Split Clean'] = () => zarzut('Split Clean', { start: 'podloga', glebokosc: 'split' });
   G['Hang Clean'] = () => zarzut('Hang Clean', { start: 'zawis', glebokosc: 'pelny' });
   G['Block Clean'] = () => zarzut('Block Clean', { start: 'bloki', glebokosc: 'pelny' });
-  G['Block Power Clean'] = () => zarzut('Block Power Clean', { start: 'bloki', glebokosc: 'power' });
+  /* RH1c (06.12.2026): przyjęcie w płytkim przysiadzie (karta olympic.powerMove: nie niżej niż do równoległego ud) z kolanem 74° zamiast 78°. Przy 78° zakres kolana (75,0°)
+   * wyprzedzał zakres biodra (74,2°) o 0,8° i rysunek mierzył kolano zamiast biodra (test figures-v2-olympic-petla). Uwaga dla RD: na górze ciągu biodro zostaje zgięte ok. 8°
+   * (kolano ok. 2°), a karta olympic.triple mówi „pełny wyprost” — zmiana wspólnej klatki wyprostu łamie regułę rece_proste_do_wyprostu w kilku ćwiczeniach rodziny (próba RH1c: al 5 i 3 — 8 i 17 z 24 pozy nieważne). */
+  G['Block Power Clean'] = () => zarzut('Block Power Clean', { start: 'bloki', glebokosc: 'power', lap: { k: 74 } });
   G['Barbell Snatch'] = () => rwanie('Barbell Snatch', { start: 'podloga', glebokosc: 'pelny' });
   G['Power Snatch'] = () => rwanie('Power Snatch', { start: 'podloga', glebokosc: 'power' });
   G['Split Snatch'] = () => rwanie('Split Snatch', { start: 'podloga', glebokosc: 'split' });

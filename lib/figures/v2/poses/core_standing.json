@@ -64,25 +64,25 @@
       "R": {
        "chwyt": [
         -12.8,
-        141.8,
-        32
+        136.8,
+        42
        ],
        "biegunLokcia": [
-        -0.7,
+        -0.6,
         -1,
-        0.5
+        0.6
        ]
       },
       "L": {
        "chwyt": [
         -12.8,
-        141.8,
-        -32
+        136.8,
+        -42
        ],
        "biegunLokcia": [
-        -0.7,
+        -0.6,
         -1,
-        -0.5
+        -0.6
        ]
       }
      },
@@ -132,25 +132,25 @@
       "R": {
        "chwyt": [
         -12.8,
-        141.6,
-        35.9
+        136.6,
+        45.5
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        0.5
+        -0.6,
+        -1.042856517006838,
+        0.5219677048787277
        ]
       },
       "L": {
        "chwyt": [
         -12.8,
-        141.6,
-        -27.9
+        136.6,
+        -38.3
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        -0.5
+        -0.6,
+        -0.9513157476020953,
+        -0.6745356538866323
        ]
       }
      },
@@ -200,25 +200,25 @@
       "R": {
        "chwyt": [
         -12.8,
-        140.2,
-        43.6
+        135.4,
+        52.1
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        0.5
+        -0.6,
+        -1.115448863635797,
+        0.3402555401659302
        ]
       },
       "L": {
        "chwyt": [
         -12.8,
-        140.2,
-        -18.5
+        135.4,
+        -29.4
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        -0.5
+        -0.6,
+        -0.8251425889161959,
+        -0.8240993313652656
        ]
       }
      },
@@ -268,25 +268,25 @@
       "R": {
        "chwyt": [
         -12.8,
-        137.4,
-        50.2
+        132.8,
+        57.3
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        0.5
+        -0.6,
+        -1.1566372569790206,
+        0.14896394116714057
        ]
       },
       "L": {
        "chwyt": [
         -12.8,
-        137.4,
-        -8.5
+        132.8,
+        -19.6
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        -0.5
+        -0.6,
+        -0.6757386572552514,
+        -0.9504616073734224
        ]
       }
      },
@@ -336,25 +336,25 @@
       "R": {
        "chwyt": [
         -12.8,
-        135.7,
-        52.7
+        131.3,
+        59.1
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        0.5
+        -0.6,
+        -1.1646305305304614,
+        0.06029699292946539
        ]
       },
       "L": {
        "chwyt": [
         -12.8,
-        135.7,
-        -3.8
+        131.3,
+        -15
        ],
        "biegunLokcia": [
-        -0.7,
-        -1,
-        -0.5
+        -0.6,
+        -0.6012646551873926,
+        -0.9992401185012469
        ]
       }
      },
@@ -1457,7 +1457,7 @@
     {
      "rodzaj": "podloga",
      "x0": -110,
-     "x1": 100
+     "x1": 120
     },
     {
      "rodzaj": "bosu",
@@ -1477,39 +1477,39 @@
     {
      "u": 0,
      "miednica": [
-      0,
-      41,
+      43,
+      11,
       0
      ],
-     "pochylenieTulowia": -8,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": -4,
+     "pochylenieTulowia": -48,
+     "zgiecieKregoslupa": -15,
+     "pochylenieGlowy": -36.3,
      "nogi": {
       "R": {
        "kostka": [
-        36,
+        101,
         7,
         16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         0.1
        ]
       },
       "L": {
        "kostka": [
-        36,
+        101,
         7,
         -16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         -0.1
        ]
       }
@@ -1517,8 +1517,8 @@
      "rece": {
       "R": {
        "chwyt": [
-        -15.8,
-        110.5,
+        -13.4,
+        53.7,
         16
        ],
        "biegunLokcia": [
@@ -1529,8 +1529,8 @@
       },
       "L": {
        "chwyt": [
-        -15.8,
-        110.5,
+        -13.4,
+        53.7,
         -16
        ],
        "biegunLokcia": [
@@ -1545,39 +1545,39 @@
     {
      "u": 0.25,
      "miednica": [
-      0,
-      41,
+      43,
+      11,
       0
      ],
-     "pochylenieTulowia": -3,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": -1.5,
+     "pochylenieTulowia": -45.5,
+     "zgiecieKregoslupa": -8.7,
+     "pochylenieGlowy": -31.7,
      "nogi": {
       "R": {
        "kostka": [
-        36,
+        101,
         7,
         16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         0.1
        ]
       },
       "L": {
        "kostka": [
-        36,
+        101,
         7,
         -16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         -0.1
        ]
       }
@@ -1585,8 +1585,8 @@
      "rece": {
       "R": {
        "chwyt": [
-        -9.6,
-        110.4,
+        -10.9,
+        55.5,
         20.6
        ],
        "biegunLokcia": [
@@ -1597,8 +1597,8 @@
       },
       "L": {
        "chwyt": [
-        -9.8,
-        112.5,
+        -12.4,
+        57,
         -11.3
        ],
        "biegunLokcia": [
@@ -1613,39 +1613,39 @@
     {
      "u": 0.5,
      "miednica": [
-      0,
-      41,
+      43,
+      11,
       0
      ],
-     "pochylenieTulowia": 8,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 4,
+     "pochylenieTulowia": -40,
+     "zgiecieKregoslupa": 5,
+     "pochylenieGlowy": -21.5,
      "nogi": {
       "R": {
        "kostka": [
-        36,
+        101,
         7,
         16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         0.1
        ]
       },
       "L": {
        "kostka": [
-        36,
+        101,
         7,
         -16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         -0.1
        ]
       }
@@ -1653,8 +1653,8 @@
      "rece": {
       "R": {
        "chwyt": [
-        3.3,
-        107.3,
+        -4.1,
+        57.8,
         30.4
        ],
        "biegunLokcia": [
@@ -1665,8 +1665,8 @@
       },
       "L": {
        "chwyt": [
-        4.2,
-        113.9,
+        -8.3,
+        62.8,
         -0.9
        ],
        "biegunLokcia": [
@@ -1681,39 +1681,39 @@
     {
      "u": 0.75,
      "miednica": [
-      0,
-      41,
+      43,
+      11,
       0
      ],
-     "pochylenieTulowia": 19,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 9.5,
+     "pochylenieTulowia": -34.5,
+     "zgiecieKregoslupa": 18.8,
+     "pochylenieGlowy": -11.3,
      "nogi": {
       "R": {
        "kostka": [
-        36,
+        101,
         7,
         16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         0.1
        ]
       },
       "L": {
        "kostka": [
-        36,
+        101,
         7,
         -16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         -0.1
        ]
       }
@@ -1721,9 +1721,9 @@
      "rece": {
       "R": {
        "chwyt": [
-        14.2,
-        100.7,
-        39.6
+        3.9,
+        57.3,
+        39.3
        ],
        "biegunLokcia": [
         0,
@@ -1733,9 +1733,9 @@
       },
       "L": {
        "chwyt": [
-        17.8,
-        111.2,
-        9.6
+        -2.4,
+        66.4,
+        9.3
        ],
        "biegunLokcia": [
         0,
@@ -1749,39 +1749,39 @@
     {
      "u": 1,
      "miednica": [
-      0,
-      41,
+      43,
+      11,
       0
      ],
-     "pochylenieTulowia": 24,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 12,
+     "pochylenieTulowia": -32,
+     "zgiecieKregoslupa": 25,
+     "pochylenieGlowy": -6.7,
      "nogi": {
       "R": {
        "kostka": [
-        36,
+        101,
         7,
         16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         0.1
        ]
       },
       "L": {
        "kostka": [
-        36,
+        101,
         7,
         -16
        ],
        "podbicie": 0,
        "rotacjaStopy": 10,
        "biegunKolana": [
+        0.3,
         1,
-        0.4,
         -0.1
        ]
       }
@@ -1789,9 +1789,9 @@
      "rece": {
       "R": {
        "chwyt": [
-        18.3,
-        96.7,
-        43.5
+        7.7,
+        56.2,
+        42.9
        ],
        "biegunLokcia": [
         0,
@@ -1801,9 +1801,9 @@
       },
       "L": {
        "chwyt": [
-        23.5,
-        108.6,
-        14.3
+        0.8,
+        67.2,
+        13.7
        ],
        "biegunLokcia": [
         0,
@@ -6309,8 +6309,8 @@
     {
      "u": 0,
      "miednica": [
-      3,
-      86.7,
+      -1.5,
+      87.5,
       0
      ],
      "pochylenieTulowia": 0,
@@ -6350,19 +6350,19 @@
       "R": {
        "chwyt": [
         18,
-        144.1,
+        148.1,
         10
        ],
        "biegunLokcia": [
-        0.3341964365233238,
-        -0.9208950968351505,
-        -0.2006613127637978
+        0.4038318250323994,
+        -0.895719449984601,
+        -0.18602828819909506
        ]
       },
       "L": {
        "chwyt": [
-        3,
-        75.5,
+        -1.5,
+        76.2,
         -37.4
        ],
        "biegunLokcia": [
@@ -6379,83 +6379,13 @@
     {
      "u": 0.091,
      "miednica": [
-      1.9,
-      86.8,
+      -2.3,
+      87.4,
       0
      ],
-     "pochylenieTulowia": 1.5,
+     "pochylenieTulowia": 1.4,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 0.6,
-     "nogi": {
-      "R": {
-       "kostka": [
-        -12,
-        7,
-        16
-       ],
-       "podbicie": 0,
-       "rotacjaStopy": 20,
-       "biegunKolana": [
-        0.15,
-        0.2,
-        0.1
-       ]
-      },
-      "L": {
-       "kostka": [
-        0,
-        7,
-        -16
-       ],
-       "podbicie": 0,
-       "rotacjaStopy": 20,
-       "biegunKolana": [
-        0.15,
-        0.2,
-        -0.1
-       ]
-      }
-     },
-     "rece": {
-      "R": {
-       "chwyt": [
-        18.1,
-        144.5,
-        10.1
-       ],
-       "biegunLokcia": [
-        0.3390525285189524,
-        -0.920909617037128,
-        -0.1922728794017372
-       ]
-      },
-      "L": {
-       "chwyt": [
-        4.2,
-        75.2,
-        -37.3
-       ],
-       "biegunLokcia": [
-        0,
-        0,
-        -1
-       ]
-      }
-     },
-     "przesuniecieBoczne": 0.4,
-     "skretTulowia": 0.9,
-     "przechylTulowia": -0.8
-    },
-    {
-     "u": 0.182,
-     "miednica": [
-      -1.4,
-      86.9,
-      0
-     ],
-     "pochylenieTulowia": 5.6,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 2.2,
+     "pochylenieGlowy": 0.5,
      "nogi": {
       "R": {
        "kostka": [
@@ -6490,20 +6420,90 @@
       "R": {
        "chwyt": [
         18.5,
-        145.4,
-        10.3
+        148.5,
+        10
        ],
        "biegunLokcia": [
-        0.35626233153748016,
-        -0.9193347282159783,
-        -0.1670353514185905
+        0.406235052234924,
+        -0.8960320553618124,
+        -0.17916371870380077
        ]
       },
       "L": {
        "chwyt": [
-        6.9,
-        73.9,
-        -37.1
+        -0.2,
+        75.8,
+        -37.3
+       ],
+       "biegunLokcia": [
+        0,
+        0,
+        -1
+       ]
+      }
+     },
+     "przesuniecieBoczne": 0.4,
+     "skretTulowia": 0.9,
+     "przechylTulowia": -0.8
+    },
+    {
+     "u": 0.182,
+     "miednica": [
+      -4.7,
+      87.2,
+      0
+     ],
+     "pochylenieTulowia": 5.1,
+     "zgiecieKregoslupa": 0,
+     "pochylenieGlowy": 2,
+     "nogi": {
+      "R": {
+       "kostka": [
+        -12,
+        7,
+        16
+       ],
+       "podbicie": 0,
+       "rotacjaStopy": 20,
+       "biegunKolana": [
+        0.15,
+        0.2,
+        0.1
+       ]
+      },
+      "L": {
+       "kostka": [
+        0,
+        7,
+        -16
+       ],
+       "podbicie": 0,
+       "rotacjaStopy": 20,
+       "biegunKolana": [
+        0.15,
+        0.2,
+        -0.1
+       ]
+      }
+     },
+     "rece": {
+      "R": {
+       "chwyt": [
+        20,
+        149.4,
+        10
+       ],
+       "biegunLokcia": [
+        0.4173609522037223,
+        -0.894626926670719,
+        -0.15953838927137934
+       ]
+      },
+      "L": {
+       "chwyt": [
+        2.9,
+        74.3,
+        -37.2
        ],
        "biegunLokcia": [
         0,
@@ -6519,13 +6519,13 @@
     {
      "u": 0.273,
      "miednica": [
-      -8.6,
-      85.8,
+      -9.8,
+      85.6,
       0
      ],
-     "pochylenieTulowia": 11.7,
+     "pochylenieTulowia": 10.6,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 4.7,
+     "pochylenieGlowy": 4.2,
      "nogi": {
       "R": {
        "kostka": [
@@ -6559,21 +6559,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        19.1,
-        146.7,
-        10.5
+        22.1,
+        150.8,
+        10
        ],
        "biegunLokcia": [
-        0.4095182275252068,
-        -0.9038336644413789,
-        -0.12401422638988559
+        0.45674429495045266,
+        -0.8800411703989277,
+        -0.13004686629480666
        ]
       },
       "L": {
        "chwyt": [
-        8.6,
+        6,
         70.1,
-        -36.3
+        -36.5
        ],
        "biegunLokcia": [
         0,
@@ -6589,13 +6589,13 @@
     {
      "u": 0.364,
      "miednica": [
-      -18.7,
-      82.5,
+      -16.7,
+      82.8,
       0
      ],
-     "pochylenieTulowia": 19.3,
+     "pochylenieTulowia": 17.5,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 7.7,
+     "pochylenieGlowy": 7,
      "nogi": {
       "R": {
        "kostka": [
@@ -6629,21 +6629,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        19.8,
-        148.3,
-        10.6
+        24.3,
+        152.5,
+        9.8
        ],
        "biegunLokcia": [
-        0.5036568158236073,
-        -0.8602554503085441,
-        -0.07931186600294227
+        0.5200793039286714,
+        -0.8484694661718096,
+        -0.09806672523946659
        ]
       },
       "L": {
        "chwyt": [
-        8.8,
-        62.3,
-        -34.5
+        8.6,
+        63.2,
+        -34.9
        ],
        "biegunLokcia": [
         0,
@@ -6659,13 +6659,13 @@
     {
      "u": 0.455,
      "miednica": [
-      -28.4,
-      77.2,
+      -24.4,
+      78.5,
       0
      ],
-     "pochylenieTulowia": 27.7,
+     "pochylenieTulowia": 25.1,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 11.1,
+     "pochylenieGlowy": 10,
      "nogi": {
       "R": {
        "kostka": [
@@ -6699,21 +6699,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        20.6,
-        150.2,
-        10.3
+        25.9,
+        154.4,
+        9.1
        ],
        "biegunLokcia": [
-        0.6206389759365112,
-        -0.7830724438828343,
-        -0.04006006964352072
+        0.6064928388335032,
+        -0.7920960974200928,
+        -0.06892175923129999
        ]
       },
       "L": {
        "chwyt": [
-        9.5,
-        51,
-        -30.8
+        10.6,
+        53.2,
+        -31.5
        ],
        "biegunLokcia": [
         0,
@@ -6729,13 +6729,13 @@
     {
      "u": 0.545,
      "miednica": [
-      -35.1,
-      71.4,
+      -30.9,
+      73.1,
       0
      ],
-     "pochylenieTulowia": 36.3,
+     "pochylenieTulowia": 32.9,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 14.5,
+     "pochylenieGlowy": 13.2,
      "nogi": {
       "R": {
        "kostka": [
@@ -6769,21 +6769,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        21.4,
-        152.1,
-        9.5
+        26.5,
+        156.3,
+        7.9
        ],
        "biegunLokcia": [
-        0.7350850139067627,
-        -0.6779605081260958,
-        -0.004423997185842544
+        0.7041967668024747,
+        -0.70853451385661,
+        -0.04567008100407171
        ]
       },
       "L": {
        "chwyt": [
-        12.1,
-        38.6,
-        -25.1
+        12.8,
+        41.6,
+        -26.1
        ],
        "biegunLokcia": [
         0,
@@ -6799,13 +6799,13 @@
     {
      "u": 0.636,
      "miednica": [
-      -37.5,
-      66.8,
+      -34.6,
+      68,
       0
      ],
-     "pochylenieTulowia": 44.7,
+     "pochylenieTulowia": 40.5,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 17.9,
+     "pochylenieGlowy": 16.2,
      "nogi": {
       "R": {
        "kostka": [
@@ -6839,21 +6839,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        22.2,
-        153.9,
-        8.2
+        26.2,
+        158.2,
+        6.3
        ],
        "biegunLokcia": [
-        0.8303309292322532,
-        -0.5564075296279302,
-        0.031003369714389023
+        0.7990851779673805,
+        -0.6005313653775944,
+        -0.028722074273319347
        ]
       },
       "L": {
        "chwyt": [
-        16.7,
-        27.8,
-        -17.8
+        15.9,
+        30.6,
+        -19
        ],
        "biegunLokcia": [
         0,
@@ -6869,13 +6869,13 @@
     {
      "u": 0.727,
      "miednica": [
-      -36.4,
-      64.3,
+      -34.8,
+      64.5,
       0
      ],
-     "pochylenieTulowia": 52.3,
+     "pochylenieTulowia": 47.4,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 20.9,
+     "pochylenieGlowy": 19,
      "nogi": {
       "R": {
        "kostka": [
@@ -6909,21 +6909,21 @@
      "rece": {
       "R": {
        "chwyt": [
-        22.9,
-        155.6,
-        6.7
+        25.1,
+        159.9,
+        4.4
        ],
        "biegunLokcia": [
-        0.8984407718254525,
-        -0.4335646048040782,
-        0.06946879143017327
+        0.8771017006964723,
+        -0.4799608697275411,
+        -0.018170585178755264
        ]
       },
       "L": {
        "chwyt": [
+        20.3,
         22.4,
-        20.5,
-        -10.2
+        -11.7
        ],
        "biegunLokcia": [
         0,
@@ -6939,83 +6939,13 @@
     {
      "u": 0.818,
      "miednica": [
-      -32.8,
-      63.6,
+      -32.2,
+      63.1,
       0
      ],
-     "pochylenieTulowia": 58.4,
+     "pochylenieTulowia": 52.9,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 23.4,
-     "nogi": {
-      "R": {
-       "kostka": [
-        -12,
-        7,
-        16
-       ],
-       "podbicie": 0,
-       "rotacjaStopy": 20,
-       "biegunKolana": [
-        0.15,
-        0.2,
-        0.1
-       ]
-      },
-      "L": {
-       "kostka": [
-        0,
-        7,
-        -16
-       ],
-       "podbicie": 0,
-       "rotacjaStopy": 20,
-       "biegunKolana": [
-        0.15,
-        0.2,
-        -0.1
-       ]
-      }
-     },
-     "rece": {
-      "R": {
-       "chwyt": [
-        23.5,
-        156.9,
-        5.3
-       ],
-       "biegunLokcia": [
-        0.9398867843528635,
-        -0.32060594790844127,
-        0.11757830907341607
-       ]
-      },
-      "L": {
-       "chwyt": [
-        28.1,
-        16.7,
-        -3.9
-       ],
-       "biegunLokcia": [
-        0,
-        0,
-        -1
-       ]
-      }
-     },
-     "przesuniecieBoczne": 16.4,
-     "skretTulowia": 36.5,
-     "przechylTulowia": -31.9
-    },
-    {
-     "u": 0.909,
-     "miednica": [
-      -28.8,
-      63.8,
-      0
-     ],
-     "pochylenieTulowia": 62.5,
-     "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 25,
+     "pochylenieGlowy": 21.2,
      "nogi": {
       "R": {
        "kostka": [
@@ -7050,20 +6980,20 @@
       "R": {
        "chwyt": [
         23.9,
-        157.8,
-        4.4
+        161.3,
+        2.8
        ],
        "biegunLokcia": [
-        0.9559325196634423,
-        -0.23173448804412974,
-        0.18025577633137782
+        0.9330003316178809,
+        -0.359621428131975,
+        -0.013520711121937217
        ]
       },
       "L": {
        "chwyt": [
-        32.9,
-        15.2,
-        0.2
+        25.4,
+        17.9,
+        -5.5
        ],
        "biegunLokcia": [
         0,
@@ -7072,20 +7002,20 @@
        ]
       }
      },
-     "przesuniecieBoczne": 17.6,
-     "skretTulowia": 39.1,
-     "przechylTulowia": -34.2
+     "przesuniecieBoczne": 16.4,
+     "skretTulowia": 36.5,
+     "przechylTulowia": -31.9
     },
     {
-     "u": 1,
+     "u": 0.909,
      "miednica": [
-      -26.8,
-      64,
+      -28.2,
+      63.1,
       0
      ],
-     "pochylenieTulowia": 64,
+     "pochylenieTulowia": 56.6,
      "zgiecieKregoslupa": 0,
-     "pochylenieGlowy": 25.6,
+     "pochylenieGlowy": 22.7,
      "nogi": {
       "R": {
        "kostka": [
@@ -7119,21 +7049,91 @@
      "rece": {
       "R": {
        "chwyt": [
-        24,
-        158.1,
-        4
+        23,
+        162.2,
+        1.6
        ],
        "biegunLokcia": [
-        0.955510400735759,
-        -0.1943304790761032,
-        0.22189082673206986
+        0.9664684223368416,
+        -0.2560811202141432,
+        -0.019006538233091348
        ]
       },
       "L": {
        "chwyt": [
-        35,
-        14.8,
-        1.6
+        30.4,
+        16.2,
+        -1.4
+       ],
+       "biegunLokcia": [
+        0,
+        0,
+        -1
+       ]
+      }
+     },
+     "przesuniecieBoczne": 17.6,
+     "skretTulowia": 39.1,
+     "przechylTulowia": -34.2
+    },
+    {
+     "u": 1,
+     "miednica": [
+      -25.9,
+      63.4,
+      0
+     ],
+     "pochylenieTulowia": 58,
+     "zgiecieKregoslupa": 0,
+     "pochylenieGlowy": 23.2,
+     "nogi": {
+      "R": {
+       "kostka": [
+        -12,
+        7,
+        16
+       ],
+       "podbicie": 0,
+       "rotacjaStopy": 20,
+       "biegunKolana": [
+        0.15,
+        0.2,
+        0.1
+       ]
+      },
+      "L": {
+       "kostka": [
+        0,
+        7,
+        -16
+       ],
+       "podbicie": 0,
+       "rotacjaStopy": 20,
+       "biegunKolana": [
+        0.15,
+        0.2,
+        -0.1
+       ]
+      }
+     },
+     "rece": {
+      "R": {
+       "chwyt": [
+        22.7,
+        162.5,
+        1.2
+       ],
+       "biegunLokcia": [
+        -0.022251116910162225,
+        0.004029637899041958,
+        -0.9997442922140906
+       ]
+      },
+      "L": {
+       "chwyt": [
+        32.9,
+        15.9,
+        0
        ],
        "biegunLokcia": [
         0,

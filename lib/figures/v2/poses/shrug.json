@@ -1166,12 +1166,23 @@
      "rodzaj": "dzwignia",
      "tryb": "prosta",
      "x": 0,
-     "y": 72.2,
+     "y": 45,
      "z": 28.2,
      "kat": 90,
-     "dlugosc": 20,
+     "dlugosc": 45,
      "punkt": "dlonie",
      "trzyma": "R"
+    },
+    {
+     "rodzaj": "dzwignia",
+     "tryb": "prosta",
+     "x": 0,
+     "y": 45,
+     "z": -28.2,
+     "kat": 90,
+     "dlugosc": 45,
+     "punkt": "dlonie",
+     "trzyma": "L"
     }
    ],
    "klatki": [
@@ -1405,11 +1416,11 @@
      "rodzaj": "dzwignia",
      "tryb": "prosta",
      "x": 0,
-     "y": 72.2,
-     "z": 28.2,
+     "y": 146.2,
+     "z": 19,
      "kat": 90,
      "dlugosc": 20,
-     "punkt": "dlonie",
+     "punkt": "barki",
      "trzyma": "R"
     }
    ],

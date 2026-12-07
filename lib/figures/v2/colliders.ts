@@ -5,6 +5,7 @@
 import { distSegSeg, dist, sub, type V2, type V3 } from './math';
 import { BODY, GIRTH, SIDES, soleY, type Skeleton } from './skeleton';
 import { benchPolys, preacherPolys, hyperPolys, rollerAt, EQUIP } from './draw';
+import { TOWER_ARM_T } from './drawTower';
 import type { Collider, Frame, Prop } from './scene';
 
 export const TOL = {
@@ -67,7 +68,8 @@ export function equipColliders(props: Prop[]): Collider[] {
       case 'cable': { /* tylko linka z danych kontraktu (solid); ostatnie EQUIP.cableEnd cm przy osprzęcie (dłonie, kostka) bez kolidera */
         if (!p.solid) break; const d = sub(p.to, p.from); const l = Math.hypot(...d) || 1; const k = Math.max(0, l - (p.free ?? EQUIP.cableEnd)) / l;
         c.push({ k: 'capsule', id: 'cable', a: p.from, b: [p.from[0] + d[0] * k, p.from[1] + d[1] * k, p.from[2] + d[2] * k], r: EQUIP.cableR }); break; }
-      case 'tower': if (p.solid) c.push(prism('tower', rectPoly(p.x - EQUIP.towerW / 2, 0, p.x + EQUIP.towerW / 2, p.h), p.z - EQUIP.towerW / 2, p.z + EQUIP.towerW / 2)); break;
+      case 'tower': if (!p.solid) break; c.push(prism('tower', rectPoly(p.x - EQUIP.towerW / 2, 0, p.x + EQUIP.towerW / 2, p.h), p.z - EQUIP.towerW / 2, p.z + EQUIP.towerW / 2));
+        if (p.wysiegnik) { const t = EQUIP.towerW * TOWER_ARM_T, w = p.wysiegnik; c.push(prism('towerArm', rectPoly(Math.min(w.x, p.x), w.y, Math.max(w.x, p.x), w.y + t), p.z - t / 2, p.z + t / 2)); } break; /* wysięgnik do bloczka (KO-182 RF, 03.12.2026) */
       case 'ball': c.push({ k: 'capsule', id: p.held === false ? 'gymBall' : 'ball', a: p.c, b: p.c, r: p.r ?? (p.held === false ? EQUIP.gymBallR : EQUIP.medBallR) }); break;
       case 'dome': c.push({ k: 'capsule', id: 'gymBall', a: p.c, b: p.c, r: p.r }); break;
       case 'hyper': { const hp = hyperPolys(p); c.push(prism('hyperPad', hp.pad, -EQUIP.hyperW / 2, EQUIP.hyperW / 2)); if (p.roller) c.push({ k: 'capsule', id: 'hyperRoller', a: [p.roller[0], p.roller[1], -EQUIP.rollerHalf], b: [p.roller[0], p.roller[1], EQUIP.rollerHalf], r: EQUIP.rollerR }); break; }
@@ -168,7 +170,7 @@ export function holdChecks(f: Frame): { name: string; err: number; tol: number; 
   const out: { name: string; err: number; tol: number; hint?: string }[] = []; const sk = f.sk;
   const seg = (p: V3, a: V3, b: V3): number => distSegSeg(p, p, a, b);
   for (const p of f.props) {
-    if (p.k === 'barbell' && p.held !== false) for (const s of p.held === 'R' ? ['R' as const] : p.held === 'L' ? ['L' as const] : SIDES) out.push({ name: `gryf/${s}`, err: p.axis === 'x' ? seg(sk.arms[s].grip, [p.c[0] - 60, p.c[1], p.c[2]], [p.c[0] + 60, p.c[1], p.c[2]]) : seg(sk.arms[s].grip, [p.c[0], p.c[1], -60], [p.c[0], p.c[1], 60]), tol: 0.6 });
+    if (p.k === 'barbell' && p.held !== false) for (const s of p.held === 'R' ? ['R' as const] : p.held === 'L' ? ['L' as const] : SIDES) out.push({ name: `gryf/${s}`, err: p.axis === 'x' ? seg(sk.arms[s].grip, [p.c[0] - 60, p.c[1], p.c[2]], [p.c[0] + 60, p.c[1], p.c[2]]) : seg(sk.arms[s].grip, [p.c[0], p.c[1], p.c[2] - 60], [p.c[0], p.c[1], p.c[2] + 60]), tol: 0.6 }); /* KO-182 (03.12.2026): odcinek chwytu wokół środka sztangi (c[2]), nie wokół z = 0 — sztanga przesunięta w bok (Barbell Side Split Squat) z chwytem ±42 */
     if (p.k === 'trapbar') for (const s of SIDES) { const z = (s === 'R' ? 1 : -1) * (p.w ?? EQUIP.trapW); out.push({ name: `uchwyt/${s}`, err: seg(sk.arms[s].grip, [p.c[0] - 7, p.c[1], z], [p.c[0] + 7, p.c[1], z]), tol: 0.6, hint: `dłonie na uchwytach gryfu sześciokątnego: z = ±${p.w ?? EQUIP.trapW} cm, x i y wspólne dla obu dłoni (środek gryfu = środek między dłońmi)` }); }
     if (p.k === 'dumbbell' && p.held !== false) for (const s of p.vertical ? SIDES : [p.side]) out.push({ name: `hantel/${s}`, err: dist(sk.arms[s].grip, p.c), tol: p.vertical ? 6.5 : 0.6 });
     if (p.k === 'handle' && p.held !== false) out.push({ name: `uchwyt/${p.side}`, err: dist(sk.arms[p.side].grip, p.c), tol: 0.6 });

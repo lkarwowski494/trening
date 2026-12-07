@@ -5,6 +5,7 @@
 // właściciela 26.10.2026: ruch bez przemieszczenia punktu o ≥ 8 cm). Błędów rysowanych brak (jedyny błąd katalogu to szarpanie = tempo).
 import { lezyPrzodem } from './gora.mjs';
 import { Y_STOJ, SPRZET, poza, nogiStoj, buduj, rekaProsta, lerp, wyc, noga3, kier } from './gora.mjs';
+import { zPoprawkamiKO182 } from './poprawki-ko182.mjs'; /* KO-182 „1B” 03.12.2026 */
 
 export const RODZINA = 'shrug';
 const U3 = [0, 0.5, 1];
@@ -54,5 +55,5 @@ export function generuj() {
   G['Leverage Shrug'] = () => masz('Leverage Shrug');
   G['Calf-Machine Shoulder Shrug'] = () => masz('Calf-Machine Shoulder Shrug');
   G['Middle Back Shrug'] = () => sciaganieLopatek('Middle Back Shrug', { sprzet: [SPRZET.hantle()] });
-  return G;
+  return zPoprawkamiKO182(G);
 }

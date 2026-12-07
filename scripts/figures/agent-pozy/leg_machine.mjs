@@ -52,7 +52,7 @@ function okrag3(A, B, C) { const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - 
 /** Okrąg o promieniu rho przez punkty A i B (środek po stronie o większym y). */
 function srodekOkregu(A, B, rho) { const mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; const ch = Math.hypot(B[0] - A[0], B[1] - A[1]); const h = Math.sqrt(Math.max(0, rho * rho - (ch / 2) ** 2)); const n = [-(B[1] - A[1]) / ch, (B[0] - A[0]) / ch]; const P1 = [mid[0] + n[0] * h, mid[1] + n[1] * h], P2 = [mid[0] - n[0] * h, mid[1] - n[1] * h]; const ok = [P1, P2].filter((q) => q[1] >= 0); const cand = ok.length ? ok : [P1[1] > P2[1] ? P1 : P2]; return cand.reduce((a, b) => (a[0] < b[0] ? a : b)); }
 
-/** Promień łuku miednicy w wahadle (cm). Oparcie jest nieruchome i proste (styczne do łuku), więc promień musi być na tyle duży, by odchylenie łuku od prostej mieściło się w tolerancji styku pleców (1,5 cm): przy 100 cm odchylenie ±1,2 cm. Uproszczenie ilustracyjne (rzeczywiste ramię wahadła jest krótsze, a oparcie obraca się z nim) — PRZYBLIZENIA. */
+/** Promień łuku miednicy w wahadle (cm). Oparcie jest nieruchome i proste (styczne do łuku), więc promień musi być na tyle duży, by odchylenie łuku od prostej mieściło się w tolerancji styku pleców (1,5 cm): przy 100 cm odchylenie ±1,2 cm. Uproszczenie ilustracyjne: w maszynie oś jest wysoko w tylnej części ramy (KO-190), a oparcie obraca się z ramieniem — do czasu oparcia ruchomego (KO-193 wariant b, backlog docs/21) — PRZYBLIZENIA. */
 const RHO_WAHADLA = 100;
 /** Oparcie maszyny (recenzja 1.1, partia 2, nr 1–3): nieruchoma ławka (`lawka`) pod kątem 90° − alfa od poziomu, równoległa do osi tułowia, z powierzchnią 10,2 cm za osią tułowia (BENCH.padBack) w połowie rozrzutu ścieżki miednicy;
  * sięga od ok. 12 cm poniżej najniższej miednicy do 8 cm ponad barki w najwyższej pozycji (ale nie więcej niż 120 cm). Samo oparcie, bez siedziska (siedzisko = SEAT_LEN.min, 2 cm): siedzisko 20 cm przenikałoby golenie w przysiadzie leżąc. Sanie/ramię wahadła to w rysunku nieruchome oparcie, po którym ślizga się plecami osoba (przybliżenie). */
@@ -64,7 +64,9 @@ function oparcie(alfa, fr) {
   return { rodzaj: 'lawka', x: r1(H[0]), top: r1(H[1]), kat: r1(90 - alfa), siedzisko: v2().SEAT_LEN.min, dlugosc: r1(Math.min(120, tMax - tMin)) };
 }
 
-/** Hack squat i pochodne (leżąca/wahadło): plecy na pochylonej podkładce (alfa od pionu), podkładka jedzie w dół i do przodu, stopy płasko na platformie (pięty nieruchomo). pend: ruch po łuku (dźwignia obrotowa). */
+/** Hack squat i pochodne (leżąca/wahadło): plecy na pochylonej podkładce (alfa od pionu), podkładka jedzie w dół i do przodu, stopy płasko na platformie (pięty nieruchomo).
+ * Hack Squat i Lying Machine Squat (KO-188 RH1, RH1b; KO-189): sanie jako prowadnica „prosta” równoległa do oparcia (kąt −(90 − alfa)) z poduszką na barkach — od poduszki w klatce u = 0, skok = rzut toru poduszki na prowadnicę.
+ * pend (Pendulum Squat): ruch po łuku (dźwignia obrotowa z punktem na miednicy) i nieruchome oparcie — stan do czasu oparcia ruchomego (KO-193 wariant b, backlog docs/21). */
 export function hack(cw, o = {}) {
   const { alfa = 25, yb = 44, kb = 100, kt = 20, pend = false, bledy = true, odchBlad = KOLANO_DO_SRODKA_DOL } = o; const dz = HIP() - ZS; const a = alfa * R;
   const rb = rPlan(dNogi(kb), dz), rt = rPlan(dNogi(kt), dz); const dxB = Math.sqrt(rb * rb - (yb - 7) ** 2); const A = [dxB, 7]; const B = [0, yb];
@@ -76,24 +78,34 @@ export function hack(cw, o = {}) {
   const mk = (u) => { const m = pelv(u); const grip = (sg) => ({ g: [m[0] + 12, m[1] + 6, sg * 24], pole: [-0.2, -0.5, sg] });
     return K({ u, m, p: -alfa, head: -alfa * 0.8, R: { a: [A[0], 7, ZS], pod: 0, rot: 10, odch: 6 }, L: { a: [A[0], 7, -ZS], pod: 0, rot: 10, odch: 6 }, hr: grip(1), hl: grip(-1) }); };
   const fr = us.map(mk);
-  /* prowadnica jako łuk o bardzo dużym promieniu (≈ prosta): tryb „prosta” dopuszcza kąt prowadnicy tylko od −45° do 90° */
-  const dzw = { rodzaj: 'dzwignia', tryb: 'obrot', punkt: 'miednica', trzyma: 'R', x: r1(P[0]), y: r1(P[1]), z: 0, dlugosc: rho };
+  const spr0 = [PODLOGA(-90, 110), oparcie(alfa, fr)];
+  const dzw = pend ? { rodzaj: 'dzwignia', tryb: 'obrot', punkt: 'miednica', trzyma: 'R', x: r1(P[0]), y: r1(P[1]), z: 0, dlugosc: rho } : prowadnicaSan(cw, spr0, fr, alfa);
   const kn = bledy ? { cue: 'sq.mis.kneesIn', znacznik: 'knees', dotyczy: ['kneeLat'], klatki: us.map((u) => (u === 0 ? { u: 0 } : { u, nogi: { R: { odchylenieKolana: r1(odchBlad * u) }, L: { odchylenieKolana: r1(odchBlad * u) } } })) } : null;
-  const spr = [PODLOGA(-90, 110), oparcie(alfa, fr), dzw];
+  const spr = [...spr0, dzw];
   return zloz(cw, spr, fr, kn && /Hack Squat|Lying|Pendulum/.test(cw) && cw !== 'Hack Squat' ? [kn] : []);
 }
 
-/** Belt squat (przysiad z pasem na maszynie): przysiad bez sztangi, miednica po łuku w dół i do tyłu, tułów pochyla się, dźwignia obrotowa z punktem na miednicy. */
+/** Sanie hack squatu: prowadnica pod kątem −(90 − alfa) (równolegle do oparcia), punkt „barki” (poduszka liczona przez silnik, leverBodyFrom), od poduszki w u = 0; skok = rzut toru poduszki (u = 0 → 1) na prowadnicę. */
+function prowadnicaSan(cw, spr, klatki, alfa) {
+  const E = v2(); const pad = (u) => E.leverBodyFrom(E.keyframeFrame({ kontrakt: E.CONTRACT.id, rodzina: RODZINA, cwiczenie: cw, sprzet: spr, klatki, bledy: [] }, u).sk).shoulders.R;
+  const a = pad(0), b = pad(1); const kat = -(90 - alfa); const k = kat * R;
+  return { rodzaj: 'dzwignia', tryb: 'prosta', kat, punkt: 'barki', trzyma: 'R', x: r1(a[0]), y: r1(a[1]), z: r1(a[2]), dlugosc: r1((b[0] - a[0]) * Math.cos(k) + (b[1] - a[1]) * Math.sin(k)) };
+}
+
+/** Belt squat (przysiad z pasem na maszynie; KO-188 RH1b): przysiad bez sztangi, tułów pochyla się; pas na biodrach z łańcuchem wzdłuż prowadnicy (punkt „pas”) w dół i w tył do obciążenia.
+ * Miednica schodzi po prostej między górą i dołem (biodra w tył i w dół jednocześnie — warunek prowadnicy; wysokość miednicy i dłonie jak w modelu przysiadu po łuku).
+ * Prowadnica wzdłuż tej prostej: od punktu BELT_LANCUCH cm poniżej miednicy w dole, skok = łańcuch + droga miednicy + 1 cm zapasu. */
+const BELT_LANCUCH = 35;
 export function belt(cw, o = {}) {
   const { kb = 108, th1 = 58, bledy = true } = o; const us = [0, 0.25, 0.5, 0.75, 1];
   const hipXY = (K1, ths) => { const kn = [41 * Math.cos(ths * R), 7 + 41 * Math.sin(ths * R)]; return [kn[0] + 42 * Math.cos((ths + K1) * R), kn[1] + 42 * Math.sin((ths + K1) * R)]; };
   const ths = (u) => lerp(87, th1, ease(u)); const Ku = (u) => lerp(10, kb, ease(u));
-  const mk = (u, lift = 0) => { const h = hipXY(Ku(u), ths(u)); const m = [h[0], h[1] + lift]; const pit = lerp(4, 30, ease(u)); const Sx = S(m, pit);
+  const h0 = hipXY(Ku(0), ths(0)).map(r1), h1 = hipXY(Ku(1), ths(1)).map(r1); /* końce prostej = miednica klatek u = 0 i u = 1 (zaokrąglona jak w pliku) */ const naProstej = (h) => [h0[0] + ((h[1] - h0[1]) / (h1[1] - h0[1])) * (h1[0] - h0[0]), h[1]];
+  const mk = (u, lift = 0) => { const h = hipXY(Ku(u), ths(u)); const m = [naProstej(h)[0], h[1] + lift]; const pit = lerp(4, 30, ease(u)); const Sx = S([h[0], h[1] + lift], pit);
     const grip = (sg) => ({ g: [Sx[0] + 18, Sx[1] - 16, sg * 22], pole: [0, -1, sg * 0.5] }); const pod = lift ? -Math.asin(lift / 25) / R : 0;
     return K({ u, m, p: pit, head: pit * 0.4, R: { a: [0, 7 + lift, ZS], pod, rot: 10, odch: 6 }, L: { a: [0, 7 + lift, -ZS], pod, rot: 10, odch: 6 }, hr: lift ? { g: [grip(1).g[0], grip(1).g[1], grip(1).g[2]], pole: grip(1).pole } : grip(1), hl: grip(-1) }); };
-  const fr = us.map((u) => mk(u)); const pts = [0, 0.5, 1].map((u) => [fr[us.indexOf(u === 0.5 ? 0.5 : u)].miednica[0], fr[us.indexOf(u)].miednica[1]]);
-  const oc = okrag3(pts[0], pts[1], pts[2]); const Pc = oc.P; const rho = Math.min(150, Math.max(20, oc.r));
-  const spr = [PODLOGA(-90, 110), { rodzaj: 'dzwignia', tryb: 'obrot', punkt: 'miednica', trzyma: 'R', x: r1(Pc[0]), y: r1(Pc[1]), z: 0, dlugosc: r1(rho) }];
+  const fr = us.map((u) => mk(u)); const kat = r1(Math.atan2(h0[1] - h1[1], h0[0] - h1[0]) / R); const d = [Math.cos(kat * R), Math.sin(kat * R)];
+  const spr = [PODLOGA(-90, 110), { rodzaj: 'dzwignia', tryb: 'prosta', kat, punkt: 'pas', trzyma: 'R', x: r1(h1[0] - BELT_LANCUCH * d[0]), y: r1(h1[1] - BELT_LANCUCH * d[1]), z: 0, dlugosc: r1(BELT_LANCUCH + Math.hypot(h0[0] - h1[0], h0[1] - h1[1]) + 1) }];
   const heels = { cue: 'sq.mis.heels', znacznik: 'heels', dotyczy: ['heel'], klatki: us.map((u) => { if (u === 0) return { u: 0 }; const h = 5.7 * u; const sg = (x) => x; return { u, miednica: [0, r1(h), 0], nogi: { R: { kostka: [0, r1(h), 0], podbicie: r1(-Math.asin(h / 25) / R) }, L: { kostka: [0, r1(h), 0], podbicie: r1(-Math.asin(h / 25) / R) } }, rece: { R: { chwyt: [0, r1(h), 0] }, L: { chwyt: [0, r1(h), 0] } } }; }) };
   const knees = { cue: 'sq.mis.kneesIn', znacznik: 'knees', dotyczy: ['kneeLat'], klatki: us.map((u) => (u === 0 ? { u: 0 } : { u, nogi: { R: { odchylenieKolana: r1(KOLANO_DO_SRODKA_BELT * u) }, L: { odchylenieKolana: r1(KOLANO_DO_SRODKA_BELT * u) } } })) };
   return zloz(cw, spr, fr, bledy ? [knees, heels] : []);
@@ -104,9 +116,10 @@ export const WYJATKI = {
   'Calf Press (leg press)': 'figura nie modeluje platformy pod przodostopiem (ćwiczenie to wspięcie na kuli stopy na platformie suwnicy: stopa stoi na krawędzi platformy, pięta w powietrzu; w modelu stopa ma tylko pręt przez but, bez zaczepu „przodostopie”, więc platforma nie ma gdzie się oprzeć o stopę); decyzja koordynatora 28.10.2026 wg analogii (Smith Machine Leg Press, Inchworm); rozbudowa silnika w backlogu docs/50',
 };
 export const PRZYBLIZENIA = {
-  'Hack Squat': 'przybliżenie: oparcie maszyny jako nieruchoma ławka skośna (plecy ślizgają się po niej); sanie, poduszki barkowe i platforma pod stopami niemodelowane (stopy stoją na podłodze)',
-  'Pendulum Squat': 'przybliżenie: jak Hack Squat; łuk wahadła o promieniu 100 cm (rzeczywiste ramię krótsze) i nieruchome oparcie — pochylenie tułowia nie zmienia się wzdłuż łuku',
-  'Lying Machine Squat': 'przybliżenie: jak Hack Squat, oparcie pochylone 42° od poziomu (leżąc na pochyłym oparciu); sanie, poduszki barkowe i platforma niemodelowane',
+  'Hack Squat': 'przybliżenie: oparcie maszyny jako nieruchoma ławka skośna (plecy ślizgają się po niej), sanie jako prowadnica z poduszką na barkach; platforma pod stopami niemodelowana (stopy stoją na podłodze)',
+  'Pendulum Squat': 'przybliżenie: jak Hack Squat; miednica po łuku o promieniu 100 cm z osią nisko za plecami i nieruchome oparcie — pochylenie tułowia nie zmienia się wzdłuż łuku; w maszynie oś jest wysoko w tylnej części ramy, a oparcie obraca się z ramieniem (poprawka czeka na oparcie ruchome, backlog docs/21)',
+  'Lying Machine Squat': 'przybliżenie: jak Hack Squat, oparcie pochylone 42° od poziomu (leżąc na pochyłym oparciu); sanie jako prowadnica z poduszką na barkach, platforma niemodelowana',
+  'Belt Squat Machine': 'przybliżenie: konstrukcja maszyny (platforma, dźwignia pod platformą, uchwyty) niemodelowana — pas na biodrach i łańcuch wzdłuż prowadnicy do obciążenia; dłonie przed sobą bez uchwytu',
   'Leg Press': 'przybliżenie: suwnica pozioma (siad, platforma pionowa): stopa nie ma w modelu palców skierowanych do tyłu, więc platformy nachylonej 45° nie da się oprzeć o podeszwę',
   'Single Leg Press': 'przybliżenie: suwnica pozioma (siad, platforma pionowa); noga wolna stoi na podłodze obok',
 };

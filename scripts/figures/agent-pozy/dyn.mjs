@@ -2,7 +2,7 @@
 // Pozy liczone z modelu przez kinematykę PROSTĄ w płaszczyźnie strzałkowej (kąty uda i kolana → kostka; kąty ramienia i łokcia → chwyt), biegun kolana i łokcia z FK, długości kości z BODY.
 // Ruch dynamiczny (lot, przechwyt, wymach) = kilka punktów kluczowych, których u wyznacza DROGA najszybszego punktu (kontrakt: skok ≤ CONTRACT.maxJump cm na 1/CONTRACT.step ruchu).
 // Wejście: wyłącznie liczby z modelu i wskazówki z katalogu (docs/53, bramka 11); żadnych cudzych obrazów.
-import { v2, silnik, BODY, R, r1, up, front, klatka, bladZTrajektorii, zbuduj, barki, przeciecie, delta } from './model.mjs';
+import { v2, silnik, BODY, R, r1, up, front, klatka, bladZTrajektorii, zbuduj, barki, przeciecie, delta, chwytPlecy } from './model.mjs';
 import { wczytajTeksty } from '../v2-jakosc.mjs';
 import { powodWstrzymania } from './bledy-wstrzymane.mjs';
 import { bledyCwiczenia } from '../v2-validate.mjs';
@@ -68,9 +68,9 @@ export function F({ u, pel, pitch, bend = 0, head, nogi, rece, z0 = 0, zo = 0, b
     nog[s] = { k: [f.ankle[0], f.ankle[1], sg * (g.z ?? 12) + zo], pod, rot: g.rot ?? 10, pole: pole ? [pole[0], pole[1], sg * (g.kz ?? 0.12)] : undefined, odchylenie: g.odch };
     const a = rece[s] ?? rece.R;
     if (a.w !== undefined) { /* chwyt = w · punkt w świecie + (1 − w) · punkt w układzie tułowia (sztanga zakotwiczona na podłodze → przy barkach) */
-      const u2 = up(pitch), f2 = front(pitch); const gz = sg * (a.z ?? 30) + zo; const wx = a.g[0], wy = a.g[1]; const rx = S[0] + u2[0] * a.rel[0] + f2[0] * a.rel[1], ry = S[1] + u2[1] * a.rel[0] + f2[1] * a.rel[1];
-      rec[s] = { g: [lerp(rx, wx, a.w), lerp(ry, wy, a.w), gz], pole: a.pole ? [a.pole[0], a.pole[1], sg * a.pole[2]] : undefined }; continue; }
-    if (a.rel) { const u2 = up(pitch), f2 = front(pitch); const gz = sg * (a.z ?? 30) + zo; rec[s] = { g: [S[0] + u2[0] * a.rel[0] + f2[0] * a.rel[1], S[1] + u2[1] * a.rel[0] + f2[1] * a.rel[1], gz], pole: a.pole ?? [-0.5, -1, sg * 0.6] }; continue; } /* chwyt względem tułowia (a w górę, b do przodu klatki): sztanga na plecach, ciężar przy klatce */
+      const u2 = up(pitch), f2 = front(pitch); const gz = (a.plecy && a.z === undefined ? chwytPlecy(pitch, sg).z : sg * (a.z ?? 30)) + zo; const wx = a.g[0], wy = a.g[1]; const rx = S[0] + u2[0] * a.rel[0] + f2[0] * a.rel[1], ry = S[1] + u2[1] * a.rel[0] + f2[1] * a.rel[1];
+      rec[s] = { g: [lerp(rx, wx, a.w), lerp(ry, wy, a.w), gz], pole: a.plecy ? chwytPlecy(pitch, sg).pole : a.pole ? [a.pole[0], a.pole[1], sg * a.pole[2]] : undefined }; continue; } /* plecy: sztanga na plecach — biegun łokcia z rigu (KO-182) */
+    if (a.rel) { const u2 = up(pitch), f2 = front(pitch); const bb = a.plecy ? chwytPlecy(pitch, sg) : null; const gz = (bb ? bb.z : sg * (a.z ?? 30)) + zo; rec[s] = { g: [S[0] + u2[0] * a.rel[0] + f2[0] * a.rel[1], S[1] + u2[1] * a.rel[0] + f2[1] * a.rel[1], gz], pole: bb ? bb.pole : a.pole ?? [-0.5, -1, sg * 0.6] }; continue; } /* chwyt względem tułowia (a w górę, b do przodu klatki): sztanga na plecach, ciężar przy klatce */
     if (a.g) { rec[s] = { g: [a.g[0], a.g[1], a.g[2] + zo], pole: a.pole }; continue; }
     const r = ramieFK(S, a.psi, a.th); const z = sg * (a.z ?? SHZ()) + zo; rec[s] = { g: [r.grip[0], r.grip[1], z], pole: r.pole ? [r.pole[0], r.pole[1], sg * (a.pz ?? 0.25)] : undefined };
   }

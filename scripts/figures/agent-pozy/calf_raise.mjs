@@ -2,6 +2,7 @@
 // Pozy WYLICZONE z modelu: stopa obraca się wokół czubka palców stojących na podłodze (albo na brzegu stopnia): kostka z długości stopy i podbicia, miednica z odległości biodro–kostka (kolano IK).
 // Błąd z cue (calf.mis.partial): płytkie wspięcie — podbicie na górze tylko −12° (reguła wspiecie wymaga ≤ −15°); łamie wyłącznie grupę „zakres”.
 import { v2, BODY, R, r1, lerp, ease, HIP, SH, ZASIEG_R, hipY, tp, S, reka, K, poza, PODLOGA, kolano2D, katXY, bladZTrajektorii, delta } from './dol.mjs';
+import { chwytPlecy } from './model.mjs';
 
 export const RODZINA = 'calf_raise';
 const ZS = 10;
@@ -22,7 +23,7 @@ export const kostkaZPalcow = (xT, top, pod, xE = null) => {
 function rece(tryb, m, p, o = {}) {
   const Sx = S(m, p);
   switch (tryb) {
-    case 'sztanga': { const g = (sg) => ({ g: tp(m, p, BODY().trunk - 3, -12.8, sg * 32), pole: [-0.7, -1, sg * 0.5] }); return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
+    case 'sztanga': { const g = (sg) => { const c = chwytPlecy(p, sg); return { g: tp(m, p, BODY().trunk - 3, -12.8, c.z), pole: c.pole }; }; return { hr: g(1), hl: g(-1), sprzet: [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 220 }] }; }
     case 'hantle': { const f = reka(Sx, { z: 26, d: ZASIEG_R() - 1.5, dx: 2 }); return { hr: f(1), hl: f(-1), sprzet: [{ rodzaj: 'hantel' }] }; }
     case 'bok': { const f = reka(Sx, { z: 24, d: ZASIEG_R() - 3 }); return { hr: f(1), hl: f(-1), sprzet: [] }; }
     case 'biodra': { const g = (sg) => ({ g: [m[0] - 3, m[1] + 10, sg * 21], pole: [-0.5, 0, sg] }); return { hr: g(1), hl: g(-1), sprzet: [] }; }
@@ -56,21 +57,58 @@ export function stojac(cw, o = {}) {
   return poza(RODZINA, cw, spr, fr.map((r) => r.f), b);
 }
 
-/** Podest pod przodostopiem w siadzie (ACG-020, 31.10.2026; zatwierdzone pozy): blat 6 cm, krawędź 53,6 cm od osi miednicy, palce stoją na nim (xT = 61), pięta w dole poniżej blatu. */
-const PODEST_SIEDZ = { x0: 53.6, x1: 100, top: 6 };
+/** Dawny podest pod przodostopiem w siadzie (ACG-020, 31.10.2026): blat 6 cm, krawędź 53,6 cm od osi miednicy, palce stoją na nim (xT = 61), pięta w dole poniżej blatu.
+ *  Od RH1b (KO-188, 06.12.2026) już nie rysowany — zostaje jako odniesienie: dłonie i pozy błędu zatwierdzone na dawnym podeście przesuwamy na nowy (siedzac()). */
+const PODEST_DAWNY = { x0: 53.6, x1: 100, top: 6 };
+/** Podwyższenie w siadzie (RH1b, KO-188, 06.12.2026; karta calf.seatedEdge — przednia część stopy na podwyższeniu, pięta poza krawędzią): blat 10 cm (przy 6 cm pięta przy rozciągnięciu nie mieściła się nad podłogą). */
+const PODEST_SIEDZ = { x0: 54, x1: 100, top: 10 };
+/** Podstawa palców (73% długości stopy od pięty) w dole ruchu: 1 cm za krawędzią (bliżej podeszwa zgiętej stopy przenika krawędź — walidator), na blacie (+0,4 cm podeszwa). */
+const PODSTAWA_PALCOW = [PODEST_SIEDZ.x0 + 1, PODEST_SIEDZ.top + 0.4];
+/** Podbicie klatek u = 0…1 (RH1b): w dole pięta ok. 7 cm pod podstawą palców (rozciągnięcie, calf.move), u = 0,25 prawie płasko, dalej wspięcie do POD_GORA_SIEDZ. */
+const POD_SIEDZ = [22, 8, -8, -22, POD_GORA_SIEDZ];
+/** Kostka stopy siedzącej na podwyższeniu przy podbiciu pod — geometria stopy silnika (skeleton.ts: pięta 6, palce 19 cm od kostki, kostka 7 cm nad podeszwą, rotacja stopy 10°).
+ *  Pięta niżej niż palce (pod ≥ 0): stopa obraca się wokół podstawy palców na krawędzi; wspięcie (pod < 0): wokół czubka palców (stopa sztywna, bez stawu palców — uproszczenie silnika). */
+const kostkaSiedz = (pod) => {
+  const b = BODY(), f = pod * R, c = Math.cos(10 * R); const ball = 0.73 * (b.heelBack + b.toeFwd) - b.heelBack;
+  const [al, P] = pod >= 0 ? [ball, PODSTAWA_PALCOW] : [b.toeFwd, [PODSTAWA_PALCOW[0] + (b.toeFwd - ball) * c, PODSTAWA_PALCOW[1]]];
+  return [P[0] - (Math.cos(f) * al + Math.sin(f) * b.ankleH) * c, P[1] - (Math.sin(f) * al - Math.cos(f) * b.ankleH)];
+};
+/** Klatka + delta (pola jak w delta() z model.mjs: miednica, kostka, podbicie, chwyt). */
+const dodaj = (k, d) => {
+  const o = structuredClone(k); const add3 = (a, b) => a.map((x, i) => r1(x + b[i]));
+  if (d.miednica) o.miednica = add3(o.miednica, d.miednica);
+  for (const s of ['R', 'L']) { const n = d.nogi?.[s]; if (n?.kostka) o.nogi[s].kostka = add3(o.nogi[s].kostka, n.kostka); if (n?.podbicie !== undefined) o.nogi[s].podbicie = r1(o.nogi[s].podbicie + n.podbicie);
+    const r = d.rece?.[s]; if (r?.chwyt) o.rece[s].chwyt = add3(o.rece[s].chwyt, r.chwyt); }
+  return o;
+};
 /** Dół wspięcia w siadzie: goleń pionowo pod kolanem (kostka = miednica + [42, −41]), podbicie +10° (pięta ≥ 2 cm poniżej krawędzi podestu); wyższe klatki — stopa obraca się wokół palców na podeście. */
 const SIEDZ_DOL = { ankle: [42, 11.1], pod: 10 };
 /** Miednica na siedzisku: kostka dołu + goleń 41 cm (y = 11,1 + 41). */
 const SIEDZ_M = [0, 52.1];
 /** Ręce wariantów w siadzie zostają jak w wersji bez podestu (kolano liczone dla stopy na podłodze, miednica y 48), przesunięte o różnicę siedziska 5,3 cm (zatwierdzone pozy). */
 const SIEDZ_REKA_DY = 5.3;
+/** Hantel leży na udzie tuż nad kolanem, dłoń na hantlu, i porusza się z udem (KO-186, 03.12.2026; ustalenia badacza: docs/koordynacja/ko-182/hantel-wspiecia.md na gałęzi koordynacja).
+ *  Środek hantla na HANTEL_UDO_T długości uda od biodra, w odległości styku powierzchni od osi uda (bryły kolizji silnika: kapsuła uda o promieniu średnim z GIRTH.thigh + główka EQUIP.dbHeadR),
+ *  na górze uda i na zewnątrz jego osi (z = ±HANTEL_Z, oś uda przy kolanie ok. ±10,3): kapsuła uda ma stały promień, a rysunek zwęża udo przy kolanie — przy z = ±12 na rysunku zostawała ok. 1 cm szczeliny w dole ruchu (arkusz przed/po 06.12.2026).
+ *  Biodro i kolano z prawdziwego szkieletu silnika (ta sama klatka bez rąk). Ułożenie hantla (pionowo/płasko) OTWARTE w źródłach — bez zmian.
+ *  Było: chwyt liczony z kolana dawnego siedziska (ok. 1,5 cm szczeliny w bryłach, ok. 2,6 cm na rysunku; RW2). */
+const HANTEL_UDO_T = 0.88;
+const HANTEL_Z = 16;
+const nogaSilnika = (cw, f, s) => { const E = v2(); const kl = [{ ...f, u: 0 }, { ...f, u: 1 }]; return E.keyframeFrame({ kontrakt: E.CONTRACT.id, rodzina: RODZINA, cwiczenie: cw, sprzet: [PODLOGA()], klatki: kl, bledy: [] }, 0).sk.legs[s]; };
+const naUdzie = (L, sg) => {
+  const E = v2(); const styk = (E.GIRTH.thigh[0] + E.GIRTH.thigh[2]) / 2 + E.EQUIP.dbHeadR + 0.1;
+  const o = [0, 1, 2].map((i) => L.hip[i] + (L.knee[i] - L.hip[i]) * HANTEL_UDO_T); const dx = L.knee[0] - L.hip[0], dy = L.knee[1] - L.hip[1], d = Math.hypot(dx, dy);
+  const dz = sg * HANTEL_Z - o[2]; const D = Math.sqrt(Math.max(0, styk ** 2 - dz * dz));
+  return [r1(o[0] - (dy / d) * D), r1(o[1] + (dx / d) * D), sg * HANTEL_Z];
+};
 /** Dźwignia z poduszką na ciele (punkt „barki” albo „uda”, P1-CALF-1, 11.11.2026): prowadnica od poduszki w klatce u = 0 wzdłuż cięciwy toru poduszki (do klatki u = 1), z zapasem skoku. Punkt liczy silnik (leverBodyFrom). */
 const DZW_ZAPAS = 6;
 export function dzwigniaPoduszka(punkt, cw, spr, klatki) {
   const E = v2(); const pad = (u) => { const sk = E.keyframeFrame({ kontrakt: E.CONTRACT.id, rodzina: RODZINA, cwiczenie: cw, sprzet: spr, klatki, bledy: [] }, u).sk; const b = E.leverBodyFrom(sk); return (punkt === 'barki' ? b.shoulders : b.thighs).R; };
   const a = pad(0), c = pad(1); const kat0 = Math.atan2(c[1] - a[1], c[0] - a[0]) / R; const dl = Math.hypot(c[0] - a[0], c[1] - a[1]);
   /* tor bliski pionu (do 10°; kontrakt dopuszcza kat ≤ 90): prowadnica pionowa przez środek toru w poziomie, odchylenie poduszki od niej ≤ połowa przesunięcia (≤ 3 cm: tolerancja kolizji) */
-  const pion = Math.abs(kat0 - 90) < 10; const kat = pion ? 90 : kat0; const x = pion ? (a[0] + c[0]) / 2 : a[0];
+  /* tor odchylony do tyłu (kąt > 90, poza zakresem prowadnicy w kontrakcie; siedzące wspięcia na podwyższeniu 10 cm, RH1b 06.12.2026: ok. 101°) — też prowadnica pionowa przez środek toru (odchylenie poduszki ok. ±1 cm) */
+  const pion = Math.abs(kat0 - 90) < 10 || kat0 > 90; const kat = pion ? 90 : kat0; const x = pion ? (a[0] + c[0]) / 2 : a[0];
   return { rodzaj: 'dzwignia', tryb: 'prosta', kat: r1(kat), punkt, trzyma: 'R', x: r1(x), y: r1(a[1]), z: r1(a[2]), dlugosc: r1(dl + DZW_ZAPAS) };
 }
 
@@ -79,18 +117,31 @@ export function siedzac(cw, o = {}) {
   const { tryb = 'hantle', jednonoz = false, maszyna = false, bledy = true } = o;
   const [xp, yp] = SIEDZ_M; const xT = xp + 61; const us = [0, 0.25, 0.5, 0.75, 1]; const mOld = [0, 48];
   const mk = (u, podGora) => {
-    const pod = lerp(0, podGora, ease(u)); const a = u === 0 ? SIEDZ_DOL.ankle : kostkaZPalcow(xT, PODEST_SIEDZ.top, pod); const podK = u === 0 ? SIEDZ_DOL.pod : pod;
+    const pod = lerp(0, podGora, ease(u)); const a = u === 0 ? SIEDZ_DOL.ankle : kostkaZPalcow(xT, PODEST_DAWNY.top, pod); const podK = u === 0 ? SIEDZ_DOL.pod : pod;
     const aR = [a[0], a[1], ZS]; const aL = jednonoz ? [SIEDZ_DOL.ankle[0], SIEDZ_DOL.ankle[1], -ZS] : [a[0], a[1], -ZS];
-    const m = [xp, yp]; const aOld = kostkaZPalcow(xT, 0, pod); const kR = kolano2D(mOld, aOld, [1, 0.4]); const kL = kolano2D(mOld, jednonoz ? [xT - 19, 7] : aOld, [1, 0.4]);
-    const gr = (k, sg) => [k[0] - 5, k[1] + 13.9 + SIEDZ_REKA_DY, sg * 12];
+    const m = [xp, yp]; const aOld = kostkaZPalcow(xT, 0, pod); const kR = kolano2D(mOld, aOld, [1, 0.4]);
     let hr, hl, sprzet = [];
-    if (tryb === 'hantle') { hr = { g: gr(kR, 1), pole: [-0.3, -1, 0.6] }; hl = jednonoz ? { g: [xp + 22, mOld[1] + 10 + SIEDZ_REKA_DY, -14], pole: [-0.3, -1, -0.6] } : { g: gr(kL, -1), pole: [-0.3, -1, -0.6] };
+    if (tryb === 'hantle') { hl = jednonoz ? { g: [xp + 22, mOld[1] + 10 + SIEDZ_REKA_DY, -14], pole: [-0.3, -1, -0.6] } : null; const tmp = { g: [xp + 30, yp + 8, 15], pole: [-0.3, -1, 0.6] };
+      const f0 = K({ u, m, p: 0, head: 0, R: { a: aR, pod: podK, rot: 10, odch: 6, pole: [1, 0.4, 0.05] }, L: { a: aL, pod: jednonoz ? SIEDZ_DOL.pod : podK, rot: 10, odch: 6, pole: [1, 0.4, -0.05] }, hr: tmp, hl: { ...tmp, g: [tmp.g[0], tmp.g[1], -15] } });
+      hr = { g: naUdzie(nogaSilnika(cw, f0, 'R'), 1), pole: [-0.3, -1, 0.6] }; hl ??= { g: naUdzie(nogaSilnika(cw, f0, 'L'), -1), pole: [-0.3, -1, -0.6] };
       sprzet = jednonoz ? [{ rodzaj: 'hantel', trzyma: 'R' }] : [{ rodzaj: 'hantel' }]; }
     else if (tryb === 'sztanga') { const g = (sg) => ({ g: [kR[0] - 3, kR[1] + 10 + SIEDZ_REKA_DY, sg * 30], pole: [-0.3, -1, sg * 0.6] }); hr = g(1); hl = g(-1); sprzet = [{ rodzaj: 'sztanga', talerze: true, podazaZaChwytem: true, dlugosc: 120 }]; }
     else { const g = (sg) => ({ g: [xp + 30, yp + 8, sg * 15], pole: [-0.3, -1, sg * 0.6] }); hr = g(1); hl = g(-1); }
     return { f: K({ u, m, p: 0, head: 0, R: { a: aR, pod: podK, rot: 10, odch: 6, pole: [1, 0.4, 0.05] }, L: { a: aL, pod: jednonoz ? SIEDZ_DOL.pod : podK, rot: 10, odch: 6, pole: [1, 0.4, -0.05] }, hr, hl }), o: { sprzet } };
   };
-  const fr = us.map((u) => mk(u, POD_GORA_SIEDZ)); const zle = us.map((u) => mk(u, POD_PLYTKO));
+  /* RH1b (KO-188, 06.12.2026): nogi z kostkaSiedz (podstawa palców na krawędzi podwyższenia 10 cm); dłonie dawnej pozy przesunięte o zmianę kolana w silniku
+   * (także hantel: leży na udzie dawnej pozy — naUdzie — i przesuwa się z kolanem; tests/figury-anatomia-hantel.test.ts), pozy błędu: ta sama delta co na dawnym podeście (płytkie wspięcie, podbicie +24° w górze). */
+  const kolano = (f, s) => nogaSilnika(cw, f, s).knee;
+  const nowa = (u) => {
+    const i = us.indexOf(u); const st = mk(u, POD_GORA_SIEDZ).f; const pod = POD_SIEDZ[i]; const a = kostkaSiedz(pod); const a0 = kostkaSiedz(POD_SIEDZ[0]);
+    const R_ = { a: [a[0], a[1], ZS], pod, rot: 10, odch: 6, pole: [1, 0.4, 0.05] };
+    const L_ = jednonoz ? { a: [a0[0], a0[1], -ZS], pod: POD_SIEDZ[0], rot: 10, odch: 6, pole: [1, 0.4, -0.05] } : { ...R_, a: [a[0], a[1], -ZS], pole: [1, 0.4, -0.05] };
+    const f0 = K({ u, m: SIEDZ_M, p: 0, head: 0, R: R_, L: L_, hr: { g: st.rece.R.chwyt, pole: st.rece.R.biegunLokcia }, hl: { g: st.rece.L.chwyt, pole: st.rece.L.biegunLokcia } });
+    const przes = (s) => { const kn = kolano(f0, s), ko = kolano(st, s); return { ...st.rece[s], chwyt: st.rece[s].chwyt.map((x, j) => r1(x + (j < 2 ? kn[j] - ko[j] : 0))) }; };
+    return { ...f0, rece: { R: przes('R'), L: przes('L') } };
+  };
+  const fr = us.map((u) => ({ f: nowa(u), o: mk(u, POD_GORA_SIEDZ).o }));
+  const zle = us.map((u) => ({ f: dodaj(fr[us.indexOf(u)].f, delta(mk(u, POD_PLYTKO).f, mk(u, POD_GORA_SIEDZ).f)) }));
   const podloga = PODEST_SIEDZ; const podest = { rodzaj: 'skrzynia', x0: podloga.x0, x1: podloga.x1, top: podloga.top };
   const reszta = fr[0].o.sprzet; const bazowy = [PODLOGA(-80, 130), podest, ...reszta];
   const siedzisko = maszyna ? { rodzaj: 'lawka', x: r1(xp - 10.2), top: 41.9, kat: 90, siedzisko: 40, dlugosc: 75 } : { rodzaj: 'lawka', x: r1(xp - 10.2), top: 42.7, kat: 0, siedzisko: 40, dlugosc: 75 };

@@ -8,6 +8,8 @@ i nie przepisuje w nich skrótów (lekcja: wykonawca przepisał skróty `sha` w 
 1. Po recenzji partii zapisz plik `docs/research/recenzje/<partia>-r<N>.json` (`<partia>-r<N>.json`, np. `p2-r1.json`; N = numer rundy recenzji tej partii).
 2. Format: `{ "karty": { "<nazwa ćwiczenia>": { "werdykt", "data", "stan", "autor", "recenzent", "sha", "uwagi" } } }` — pola jak wpisy `karty` w
    `docs/research/figury-recenzja.json`; `sha` = 12 znaków hex skrótu treści karty, który recenzent zobaczył; `autor` ≠ `recenzent`.
+   Równoważnie (07.12.2026, KO-194): wypełniony szkielet `recenzja-szkielet@1` (`scripts/recenzja-szkielet.mjs`) albo plik zbiorczy z polem `rodziny`
+   (`{ "rodziny": { "<rodzina>": { "karty": { … } } } }`, np. `ko182-rd1-2026-12-06.json`) — strażnik czyta `karty` z każdej rodziny.
 3. Wykonawca przenosi do `figury-recenzja.json` wpis z identycznymi `sha`, `werdykt` i `recenzent` (kopia, nie nowa wartość).
 
 ## Strażnik
