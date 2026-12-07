@@ -128,6 +128,7 @@ Przegląd przepływu 2026-11-29 (14:00 UTC): sesje podrzędne BY (zarch.) + CA 5
 | RD4 session_01BM51odhKbkWC1YkMe4JojK | 07 audytor (recenzja: curl, triceps) | — (KO-185) | 4,04 | ~22 | 06.12 22:38 → 989dd8c8 przekazanie 22:55 | — | curl, triceps wyswietlana; zarchiwizowana 23:22 |
 | RD5 session_01BM51ofz6TnF3MVxKgCHmHG | 07 audytor (recenzja: delt_raise, rotator_cuff, shrug, dip) | — (KO-185) | 5,69 | ~27 | 06.12 22:40 → de4a4f9a przekazanie 23:02 | — | 4 rodziny wyswietlana, RD5-1→KO-197; zarchiwizowana 23:22 |
 | RD6 session_01BM51odND9ZTwqpygoDSQbH | 07 audytor (start nieudany: ref_not_found) | — | 0 | 0 | 06.12 22:41 → 23:54 | — | zarchiwizowana; L-NNN |
-| RD6 session_01BM51odMYyD9WnLYDgiiC9B | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | — | — | 06.12 23:54 → | — | w toku |
-| RK session_01BM51od7RuNSAmWbgY8Rp6H | 08 programista (Snatch Balance, Sumo DL KB — KO-196) | — (KO-185) | — | — | 06.12 22:42 → | — | w toku |
-| RD7 session_01BM51ogU2VGnJLfErpr23Rr | 07 audytor (recenzja różnicy Snatch Balance, Sumo DL KB po RK) | — (KO-185) | — | — | 06.12 23:57 → | — | w toku |
+| RD6 session_01BM51odMYyD9WnLYDgiiC9B | 07 audytor (recenzja: row, cable_row, pulldown, forearm, core_standing) | — (KO-185) | 5,98 | 25,5 | 06.12 23:54 → d5c146d1 → 07.12 00:21 | — | zarchiwizowana 00:26 |
+| RK session_01BM51od7RuNSAmWbgY8Rp6H | 08 programista (Snatch Balance, Sumo DL KB — KO-196) | — (KO-185) | 8,40 | — | 06.12 22:42 → 28dac785 | — | zarchiwizowana |
+| RD7 session_01BM51ogU2VGnJLfErpr23Rr | 07 audytor (recenzja różnicy Snatch Balance, Sumo DL KB po RK) | — (KO-185) | 2,72 | 18,9 | 06.12 23:57 → 3a5011b9 → 07.12 00:10 | — | zarchiwizowana 00:26 |
+| RP session_01BM51ogJXyPP2qPYmTRD6SA | 08 programista (przepisujący: wpisy RD1–RD7, testy, generowane — KO-194…198) | — (KO-185) | — | — | 07.12 00:21 → start potwierdzony 00:26 (RUNNING) | — | w toku |
