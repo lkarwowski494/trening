@@ -2,7 +2,7 @@
 Koordynator: session_01T66VBxhpXjLY3f3fQnUKdA (raporty, pytania i PRZEKAZANIE tylko przez send_message do tego ID; jeśli dostaniesz wiadomość o zmianie koordynatora, pisz do nowego). Gałąź stanu koordynatora: koordynacja (tylko do odczytu).
 
 1. Rola: 10-wydanie w trybie build. Prompt roli jest w twojej pierwszej wiadomości po linii `=== PROMPT ROLI ===`; przeczytaj go w całości, jesteś tą rolą. Biblioteki prompts nie dołączasz.
-2. Start: gałąź `wyd/w20-w26-1-1` utworzona od `integracja-1-1` @ 22dba8c5 (inny HEAD integracji: zgłoś). Instalacja: `npm ci`. Tożsamość commitów według CLAUDE.md (Claude <noreply@anthropic.com>), sprawdź przed pierwszym commitem.
+2. Start: gałąź `wyd/w20-w26-1-1` utworzona od `integracja-1-1` @ 22dba8c5 (inny HEAD integracji: zgłoś). Instalacja: `npm ci`. Tożsamość commitów według CLAUDE.md (Claude <adres noreply Anthropic>), sprawdź przed pierwszym commitem.
 3. Zadania (każde z kryterium „gotowe”):
    1. **W-20 zrobione** w `docs/49-wydanie-1-1.md` (kolumna stanu): właściciel 2026-11-15 ~20:05 UTC, słowa: „Wszystko działa”, po liście w czacie koordynatora z punktami: kopia JSON, AK-05, ZD-02 (RepsGoat iPhone i zegarek), PR-12/PR-17, ZD-01, W2-04 + ZB-039, ZD-03 + UX-01 (bez zgłoszenia UX-01), W2-05 (Apple Watch), US-08, US-13 skrócony (plan widoczny, przywrócenie). Wpis datowany w docs/18 z polem wdrożenia wg CLAUDE.md; `docs/fakty-wlasciciela.md`: ostatni test na telefonie i zegarku = build 1041, 15.11.2026. Gotowe: commit + `npm run check:decyzje` 0.
    2. **W-25 notatki dla recenzenta**: R-11-01 (rysunki ruchu w 1.1, nazwa RepsGoat) w `store/review-notes.md` i `store/review-notes.en.txt`; bez nazw innych firm i bez źródeł (CLAUDE.md). Gotowe: oba pliki, testy strażników store zielone.

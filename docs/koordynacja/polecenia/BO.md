@@ -2,7 +2,7 @@
 Koordynator: session_01BM51ofp4DMHDkCDaVVg49P (ta sesja jest utworzona przez koordynatora na polecenie właściciela; raporty, pytania i PRZEKAZANIE tylko przez send_message do tego ID).
 
 1. Rola: 08-programista w trybie build (prompt roli niżej po linii `=== PROMPT ROLI ===`).
-2. Start: repo lkarwowski494/techniqueatlas, gałąź `strona/przeklad-poprawki` od `main` (najnowsza głowa: mechanizm przekładu z PR #6). Kontekst: docs/przeklad/README.md; raporty z gałęzi strona/przeklad-api (`git fetch origin strona/przeklad-api`): docs/przeklad/dowodowy-2026-11-28.md, docs/przeklad/pelny-przebieg-2026-11-28.md. Tożsamość commitów według CLAUDE.md (Claude <noreply@anthropic.com>).
+2. Start: repo lkarwowski494/techniqueatlas, gałąź `strona/przeklad-poprawki` od `main` (najnowsza głowa: mechanizm przekładu z PR #6). Kontekst: docs/przeklad/README.md; raporty z gałęzi strona/przeklad-api (`git fetch origin strona/przeklad-api`): docs/przeklad/dowodowy-2026-11-28.md, docs/przeklad/pelny-przebieg-2026-11-28.md. Tożsamość commitów według CLAUDE.md (Claude <adres noreply Anthropic>).
 3. Zadania (każde: test czerwony przed zmianą):
    1. Wejście `jezyki` (lista kodów, walidacja wzorcem, przez env) w obu workflowach i opcja `--jezyki` w skryptach — przekład/przegląd tylko wskazanych języków; limit liczony dla nich.
    2. max_tokens: nazwy/el ucięte (35 900 nie wystarczyło). Mnożnik zależny od pisma (greka, cyrylica, CJK) albo podział dużych źródeł na części; górna granica kosztu dalej liczona i sprawdzana z limitem 6/80 USD.

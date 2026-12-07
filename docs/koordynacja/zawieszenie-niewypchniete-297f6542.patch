@@ -1,5 +1,5 @@
 From 297f654297db3f2e5994dbc1c8628f85dd60d8a4 Mon Sep 17 00:00:00 2001
-From: Claude <noreply@anthropic.com>
+From: Claude <adres noreply Anthropic>
 Date: Mon, 16 Nov 2026 09:08:28 +0000
 Subject: [PATCH] =?UTF-8?q?docs:=20decyzje=20KO-083=E2=80=A6KO-085=20(bez?=
  =?UTF-8?q?=20etapowania,=20wydanie=20automatyczne,=20zgoda=20na=20scaleni?=
@@ -8,7 +8,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude <adres noreply Anthropic>
 Claude-Session: https://claude.ai/code/session_01T66VBxhpXjLY3f3fQnUKdA
 ---
  docs/18-przekazanie.md |  3 +++
