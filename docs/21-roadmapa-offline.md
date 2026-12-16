@@ -389,6 +389,7 @@ Zadanie M1-audytor-generalny-037; do 1.0 weszły: wiersz „Pełna wersja”, do
 
 ### Backlog bez priorytetu (decyzja właściciela 08.10.2026)
 Wrócimy za jakiś czas; w rozmowie wymieniane tylko zbiorczo, dopóki właściciel nie poprosi o listę (CLAUDE.md).
+- Noce E2E 14–16.12.2026 czerwone (KO-203, właściciel 16.12.2026: backlog): `nightly.yml`, tylko wariant e2e-maly-ekran-ciemny, commit 2d9758149 zielony 13.12; 15.12 „Miejsca treningu i filtr ćwiczeń” („Pull-up bar.*”) i „Ustawienia, dostępność, Zdrowie, subskrypcja” (`effort-scale-rir`, padł 2×), 16.12 „Strażnik progresji” („Wednesday/Friday: Upper A” niewidoczne, padł 2×), 14.12 anulowane. Hipoteza niesprawdzona: element poza ekranem na małym ekranie albo zależność od dnia tygodnia — analiza tester-e2e (zrzuty, logi) przed naprawą.
 - Zdanie o progresji przy Ring Dips i Handstand Push Up (podpór na kółkach, nauka na klockach/miękkim podłożu; źródła szczebla 4 w `docs/research/wskazowki-obowiazkowe-1-1/mieszane.md`, gałąź `badania/obowiazkowe-1-1`) — właściciel 02.11.2026: nie w 1.1; przed wdrożeniem ocena badacza, czy to twierdzenie o zdrowiu.
 - Wydanie natywne — sekcja 4n niżej (przyciski przerwy na ekranie blokady, widżet, kontrolka w Centrum sterowania).
 - Wydanie Health — biblioteka `@kingstinct/react-native-healthkit` 8 → 16: odczyt aktywnych kcal, ocena wysiłku (`workoutEffortScore`; RPE → ocena **[OTWARTE]**),
